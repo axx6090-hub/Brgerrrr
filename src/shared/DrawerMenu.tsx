@@ -1,0 +1,149 @@
+import { AnimatePresence, motion } from 'motion/react';
+import { Flame, IceCreamCone, Pizza, Shirt, Volume2, VolumeX, X, ArrowLeft } from 'lucide-react';
+import { useAppStore } from './store';
+import { STUDIO_THEMES, type StudioId } from './types';
+import { playFoley } from './foley';
+
+const STUDIO_ITEMS: { id: StudioId; icon: typeof Flame; badge: string }[] = [
+  { id: 'burger', icon: Flame, badge: 'الأكثر طلباً' },
+  { id: 'apparel', icon: Shirt, badge: '360°' },
+  { id: 'pizza', icon: Pizza, badge: 'يدور' },
+  { id: 'icecream', icon: IceCreamCone, badge: 'عجلة ذكية' },
+];
+
+export function DrawerMenu() {
+  const open = useAppStore((s) => s.drawerOpen);
+  const setOpen = useAppStore((s) => s.setDrawerOpen);
+  const activeStudio = useAppStore((s) => s.activeStudio);
+  const setStudio = useAppStore((s) => s.setStudio);
+  const soundEnabled = useAppStore((s) => s.soundEnabled);
+  const toggleSound = useAppStore((s) => s.toggleSound);
+
+  const pickStudio = (id: StudioId) => {
+    playFoley('pop');
+    setStudio(id);
+  };
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
+          />
+
+          <motion.aside
+            role="dialog"
+            aria-label="قائمة الأقسام"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'spring', stiffness: 360, damping: 36 }}
+            className="fixed inset-y-0 right-0 z-50 flex w-[min(92vw,390px)] flex-col justify-between bg-[#14110F] p-6 text-[#FAF6F0] shadow-2xl"
+          >
+            <div>
+              <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-5">
+                <div>
+                  <div className="font-display text-2xl font-black tracking-tight">بغداد كرافت</div>
+                  <div className="text-xs text-white/60">مختبر التجارب التفاعلية 3D · AYM</div>
+                </div>
+                <button
+                  type="button"
+                  aria-label="إغلاق القائمة"
+                  onClick={() => {
+                    playFoley('tap');
+                    setOpen(false);
+                  }}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition hover:bg-white/15"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <p className="mb-3 text-xs font-semibold text-white/50">اختار العالم التفاعلي</p>
+
+              <nav className="space-y-2.5">
+                {STUDIO_ITEMS.map((entry, idx) => {
+                  const theme = STUDIO_THEMES[entry.id];
+                  const Icon = entry.icon;
+                  const active = activeStudio === entry.id;
+                  return (
+                    <motion.button
+                      key={entry.id}
+                      type="button"
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.05 + 0.05 }}
+                      onClick={() => pickStudio(entry.id)}
+                      className={`group flex w-full items-center gap-4 rounded-2xl border p-4 text-right transition ${
+                        active
+                          ? 'border-white/30 bg-white text-[#14110F] shadow-xl'
+                          : 'border-white/10 bg-white/[0.04] text-white hover:border-white/25 hover:bg-white/[0.09]'
+                      }`}
+                    >
+                      <span
+                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:scale-105"
+                        style={{
+                          backgroundColor: active ? theme.accent : 'rgba(255,255,255,0.1)',
+                          color: '#fff',
+                        }}
+                      >
+                        <Icon className="h-6 w-6" />
+                      </span>
+                      <span className="flex-1">
+                        <span className="flex items-center gap-2 font-ui text-base font-extrabold">
+                          {theme.nameAr}
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                              active ? 'bg-[#14110F] text-white' : 'bg-white/15 text-amber-300'
+                            }`}
+                          >
+                            {entry.badge}
+                          </span>
+                        </span>
+                        <span className={`block text-xs ${active ? 'text-[#5E554D]' : 'text-white/60'}`}>
+                          {theme.subtitleAr}
+                        </span>
+                      </span>
+                      <ArrowLeft
+                        className={`h-4 w-4 transition-transform group-hover:-translate-x-1 ${
+                          active ? 'text-[#14110F]' : 'text-white/40'
+                        }`}
+                      />
+                    </motion.button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="space-y-3 border-t border-white/10 pt-5">
+              <button
+                type="button"
+                onClick={() => {
+                  toggleSound();
+                  setTimeout(() => playFoley('tap'), 20);
+                }}
+                className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold transition hover:bg-white/10"
+              >
+                <span className="flex items-center gap-2.5">
+                  {soundEnabled ? <Volume2 className="h-4 w-4 text-emerald-400" /> : <VolumeX className="h-4 w-4 text-white/50" />}
+                  مؤثرات الصوت والاهتزاز
+                </span>
+                <span className={`text-xs font-bold ${soundEnabled ? 'text-emerald-400' : 'text-white/40'}`}>
+                  {soundEnabled ? 'مفعّلة' : 'صامت'}
+                </span>
+              </button>
+              <div className="rounded-2xl bg-white/[0.04] px-4 py-3 text-[11px] leading-relaxed text-white/55">
+                كل قسم مبني كوحدة مستقلة داخل <span className="font-mono text-white/80">src/modules/</span> — تكدر تفصل البرجر أو الملابس بأي وقت لمستودع جيت هاب لحاله.
+              </div>
+            </div>
+          </motion.aside>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}

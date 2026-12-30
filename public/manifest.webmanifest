@@ -1,0 +1,10 @@
+{
+  "name": "بغداد كرافت · AYM Interactive",
+  "short_name": "بغداد كرافت",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#D9381E",
+  "lang": "ar",
+  "dir": "rtl"
+}

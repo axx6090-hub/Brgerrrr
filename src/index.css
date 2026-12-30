@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+:root {
+  --surface-bg: #FAF6F0;
+  --surface-elevated: #FFFFFF;
+  --surface-muted: #EFE9DF;
+  --ink: #161210;
+  --ink-soft: #5E554D;
+  --accent: #D9381E;
+  --accent-soft: #FDEAE6;
+  --accent-2: #F09C28;
+  --border-hair: rgba(22, 18, 16, 0.1);
+  --font-display: "Alexandria", "Cairo", system-ui, sans-serif;
+  --font-ui: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+}
+
+/* Smooth Lenis baseline (never mix with scroll-behavior: smooth) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html,
+body {
+  background-color: var(--surface-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+/* Pure CSS Scroll-Driven progress bar (compositor-thread, zero JS overhead) */
+.scroll-progress-bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform-origin: right center;
+  z-index: 60;
+  pointer-events: none;
+  animation: progress-grow linear both;
+  animation-timeline: scroll(root);
+}
+@keyframes progress-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Real 3D stage helpers */
+.perspective-stage {
+  perspective: 1200px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Subtle dot/grain paper warmth */
+.studio-grain {
+  background-image: radial-gradient(rgba(22, 18, 16, 0.045) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Custom sleek horizontal scroll hiding */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Soft floating keyframes for hero visual icons */
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translate3d(0, -10px, 0) rotate(calc(var(--tilt, 0deg) + 4deg)); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+/* Slate plate sheen */
+.slate-plate {
+  background:
+    radial-gradient(circle at 35% 30%, #3a3531 0%, #1d1a18 52%, #110f0e 100%);
+  box-shadow:
+    0 26px 48px -18px rgba(17, 15, 14, 0.55),
+    0 8px 18px -6px rgba(17, 15, 14, 0.35),
+    inset 0 2px 3px rgba(255, 255, 255, 0.12),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+  .scroll-progress-bar {
+    display: none;
+  }
+}
+
+/* Touch ergonomics */
+.touch-pan-y {
+  touch-action: pan-y;
+}
+.touch-none-drag {
+  touch-action: none;
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
