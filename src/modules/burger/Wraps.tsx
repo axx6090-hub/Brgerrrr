@@ -30,20 +30,25 @@ function Spit({ chicken }: { chicken: boolean }) {
     // Interpolate the photographed silhouette. Move the surface across it without rotating the skewer itself.
     const profile = chicken
       ? [
-          [60, 65, 100],
-          [74, 39, 127],
-          [99, 39, 124],
-          [160, 44, 115],
-          [210, 48, 101],
-          [267, 52, 90],
+          [3, 65, 99],
+          [17, 41, 140],
+          [33, 20, 153],
+          [66, 17, 156],
+          [120, 21, 146],
+          [180, 22, 135],
+          [242, 23, 128],
+          [280, 25, 118],
+          [300, 26, 87],
         ]
       : [
-          [59, 58, 107],
-          [78, 37, 124],
-          [101, 38, 120],
-          [160, 41, 110],
-          [230, 41, 98],
-          [277, 39, 94],
+          [24, 57, 95],
+          [40, 40, 113],
+          [72, 33, 120],
+          [122, 36, 118],
+          [164, 41, 113],
+          [221, 46, 110],
+          [276, 51, 106],
+          [320, 55, 104],
         ];
     // Reproject each scan line as a cylinder. Mirror the unseen back of the spit.
     function init() {
@@ -81,10 +86,20 @@ function Spit({ chicken }: { chicken: boolean }) {
         last = t;
         for (const { offset, width, angles } of rows) {
           for (let i = 0; i < width; i++) {
+            // Keep the original photographer mark stationary.
+            const pos = offset + i;
+            const markRow = !chicken && pos >= 320 * 385 && pos < 320 * 420;
+            if (markRow && pos % 320 >= 173) continue;
             const x = Math.round(
-              (width - 1) * (0.5 + 0.5 * Math.sin(angles[i] + t * 0.00085)),
+              (width - 1) *
+                (0.5 + 0.5 * Math.sin(angles[i] + 0.52 * Math.sin(t * 0.0012))),
             );
-            data[offset + i] = source[offset + x];
+            data[offset + i] =
+              source[
+                markRow
+                  ? Math.min(offset + x, offset - (offset % 320) + 172)
+                  : offset + x
+              ];
           }
         }
         ctx.putImageData(pixels, 0, 0);
@@ -99,14 +114,14 @@ function Spit({ chicken }: { chicken: boolean }) {
     };
   }, [url, reduce, chicken]);
   return (
-    <div className="spit">
+    <div className={chicken ? "spit poultry" : "spit beef"}>
       <canvas
         ref={ref}
         width="320"
         height="640"
         aria-label={chicken ? "شيش كص دجاج" : "شيش كص لحم"}
       />
-      <img src={path + "cap.webp"} alt="ليّة" />
+      {chicken && <img src={path + "cap.webp"} alt="ليّة" />}
       <SteamEffect intensity="heavy" />
     </div>
   );
@@ -220,7 +235,10 @@ export default function Wraps({ children }: { children: ReactNode }) {
             </button>
           </div>
           <section className="wrap-panel">
-            <h1>{title}</h1>
+            <div className="wrap-heading">
+              <h1>{title}</h1>
+              <span>{saj ? "خبز صاج" : "عيش لبناني أبيض"}</span>
+            </div>
             <div className="cut-pick">
               {["دجاج", "لحم"].map((label, i) => (
                 <button
@@ -237,7 +255,9 @@ export default function Wraps({ children }: { children: ReactNode }) {
                 </button>
               ))}
             </div>
-            <h2>شنو نضيف للّفة؟</h2>
+            <h2>
+              إضافاتك <small>{selected.length || ""}</small>
+            </h2>
             <div className="garnishes">
               {extras.map(([name, img], k) => (
                 <button

@@ -363,3 +363,136 @@
     animation: none !important;
   }
 }
+.spit.poultry {
+  aspect-ratio: 656/1536;
+  left: 1%;
+  height: 90%;
+  bottom: 1%;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 14%,
+    #000 89%,
+    transparent
+  );
+}
+.spit.poultry > img {
+  width: 88%;
+  left: 8%;
+  top: -10%;
+  height: 22%;
+}
+.spit.beef {
+  aspect-ratio: 1154/1536;
+  height: 93%;
+  bottom: 3%;
+  left: -13%;
+  mask-image: linear-gradient(
+    to right,
+    transparent 10%,
+    #000 25%,
+    #000 95%,
+    transparent
+  );
+}
+.spit canvas {
+  mask-image: linear-gradient(transparent, #000 6%, #000 88%, transparent);
+}
+.grill-scene:has(.beef) .flatbread {
+  top: 40%;
+  width: min(54%, 26svh);
+}
+@media (max-width: 1023px) {
+  .spit.beef {
+    left: 0;
+    width: 59%;
+    height: auto;
+    bottom: 50%;
+    translate: -20% 50%;
+  }
+  .grill-scene:has(.beef) .flatbread {
+    right: 2%;
+  }
+}
+.wrap-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.wrap-heading span {
+  font-weight: 750;
+  font-size: 14px;
+  color: #78340e;
+  background: #ffeed7;
+  padding: 6px 12px;
+  border-radius: 40px;
+}
+.wrap-panel h2 small {
+  color: #ab3815;
+}
+.wrap-shop .grill-scene {
+  background-color: #301809;
+  background-blend-mode: normal, multiply;
+}
+.grill-scene .fold-btn {
+  background: #fff6df;
+  box-shadow: 0 3px 13px #15070040;
+  min-height: 42px;
+}
+.flatbread .carving {
+  width: 44%;
+  left: 28%;
+  height: 90%;
+}
+.flatbread.rolled .carving {
+  translate: 0 -12%;
+}
+.flatbread.rolled {
+  rotate: -11deg;
+}
+.flatbread {
+  transition:
+    rotate 0.6s,
+    clip-path 0.5s;
+}
+@media (max-width: 1023px) {
+  .wrap-shop .wrap-panel {
+    padding: 12px 0 20px;
+  }
+  .wrap-heading h1 {
+    font-size: clamp(21px, 6.1vw, 30px);
+  }
+  .wrap-heading span {
+    font-size: clamp(11px, 3vw, 14px);
+  }
+  .wrap-shop .cut-pick {
+    margin: 9px 0;
+  }
+  .wrap-shop .garnishes img {
+    height: clamp(30px, 4.8svh, 48px);
+    margin-bottom: 3px;
+  }
+  .wrap-shop .garnishes button {
+    font-size: 13px;
+    padding: 5px 1px;
+  }
+  .wrap-actions {
+    margin: 10px 0;
+  }
+  .wrap-shop .grill-scene {
+    height: min(36svh, 75vw);
+  }
+  .grill-scene .flatbread {
+    top: 41%;
+    width: min(59%, 26svh);
+    right: 4%;
+  }
+  .grill-scene:has(.beef) .flatbread {
+    width: min(54%, 25svh);
+  }
+  .spit.beef {
+    width: min(59%, 27svh);
+    left: 2%;
+  }
+}
