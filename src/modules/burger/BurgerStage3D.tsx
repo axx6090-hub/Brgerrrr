@@ -85,15 +85,26 @@ export function BurgerStage3D({
       {/* Live hot steam rising behind & around the burger! */}
       <SteamEffect intensity={layers.length >= 2 ? 'heavy' : 'medium'} />
 
-      {/* REAL matte black stone slate plate photograph */}
-      <img
-        src="./assets/layers/plate.png"
-        alt=""
-        draggable={false}
-        className={`pointer-events-none absolute -bottom-1 w-[310px] max-w-[96%] select-none object-contain transition-all duration-300 ${
-          isDragOver ? 'scale-105 brightness-110' : ''
+      {/* Spotless beveled matte black slate plate + soft contact shadow (Carte-exact!) */}
+      <div
+        className={`slate-plate pointer-events-none absolute bottom-1 rounded-[50%] transition-all duration-300 ${
+          isDragOver ? 'scale-105 ring-4 ring-amber-400/90' : ''
         }`}
-        style={{ zIndex: 0 }}
+        style={{
+          width: 300,
+          height: 58,
+          zIndex: 0,
+        }}
+      />
+      <div
+        className="pointer-events-none absolute rounded-[50%] bg-black/55"
+        style={{
+          bottom: 18,
+          width: 210,
+          height: 22,
+          filter: 'blur(7px)',
+          zIndex: 1,
+        }}
       />
 
       {/* Dropzone ring while dragging */}
