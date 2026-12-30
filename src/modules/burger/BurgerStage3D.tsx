@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { INGREDIENT_MAP } from './data';
-import { BunBottomArt, BunTopArt, BurgerLayerArt } from './BurgerVisuals';
-import { SteamEffect } from '../../shared/SteamEffect';
+import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { INGREDIENT_MAP } from "./data";
+import { BunBottomArt, BunTopArt, BurgerLayerArt } from "./BurgerVisuals";
+import { SteamEffect } from "../../shared/SteamEffect";
 
 interface BurgerStage3DProps {
   bunId: string;
@@ -30,13 +30,17 @@ export function BurgerStage3D({
   onDragOver,
   onDragLeave,
   onDropIngredient,
-  className = '',
+  className = "",
 }: BurgerStage3DProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ rx: 3, ry: -4 });
 
   const handleMove = (e: React.PointerEvent) => {
-    if (!stageRef.current) return;
+    if (
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !stageRef.current
+    )
+      return;
     const rect = stageRef.current.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -47,24 +51,30 @@ export function BurgerStage3D({
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
-    const ingId = e.dataTransfer.getData('text/plain');
+    const ingId = e.dataTransfer.getData("text/plain");
     if (ingId && onDropIngredient) onDropIngredient(ingId);
   };
 
   const gapExtra = exploded ? 22 : 0;
-  const hoverGap = sealed ? 0 : exploded ? 30 : layers.length === 0 ? 16 : 6;
+  const hoverGap = sealed ? -7 : exploded ? 30 : 3;
 
-  let accY = 20;
+  let accY = bunId === "bun-lettuce" ? 22 : 36;
   const positioned = layers.map((entry, idx) => {
     const meta = INGREDIENT_MAP.get(entry.id);
     const step = (meta ? meta.height : 14) + gapExtra;
     const y = accY;
-    accY += step * (exploded ? 0.88 : 0.62);
+    accY += step * (exploded ? 1 : 1.12);
     return { ...entry, meta, y, idx, side: idx % 2 === 0 ? 1 : -1 };
   });
 
   const topBunY = accY + 4 + hoverGap;
-  const totalHeight = Math.max(195, topBunY + 96);
+  const totalHeight = topBunY + (bunId === "bun-lettuce" ? 66 : 111);
+  const zoom = Math.min(
+    1,
+    (window.innerWidth < 1024
+      ? Math.min(218, window.innerHeight * 0.253)
+      : 372) / totalHeight,
+  );
 
   return (
     <div
@@ -80,18 +90,25 @@ export function BurgerStage3D({
       onDragLeave={onDragLeave}
       onDrop={handleDrop}
       className={`relative flex flex-col items-center justify-end overflow-visible select-none ${className}`}
-      style={{ paddingBottom: 22 }}
+      style={{
+        paddingBottom: 22,
+        height: Math.max(191, totalHeight * zoom + 24),
+      }}
     >
       {/* Live hot steam rising behind & around the burger! */}
-      <SteamEffect intensity={layers.length >= 2 ? 'heavy' : 'medium'} />
+      <SteamEffect intensity={layers.length >= 2 ? "heavy" : "medium"} />
 
       {/* Spotless beveled matte black slate plate + soft contact shadow (Carte-exact!) */}
       <div
-        className={`slate-plate pointer-events-none absolute bottom-1 rounded-[50%] transition-all duration-300 ${
-          isDragOver ? 'scale-105 ring-4 ring-amber-400/90' : ''
+        data-plate=""
+        className={`slate-plate pointer-events-none absolute bottom-1 transition-all duration-300 ${
+          isDragOver ? "scale-105 ring-4 ring-amber-400/90" : ""
         }`}
         style={{
           width: 300,
+          background:
+            "center / 100% 100% no-repeat url(./assets/studio/plate.png)",
+          filter: "drop-shadow(0 9px 6px #2f1b163a)",
           height: 58,
           zIndex: 0,
         }}
@@ -102,7 +119,7 @@ export function BurgerStage3D({
           bottom: 18,
           width: 210,
           height: 22,
-          filter: 'blur(7px)',
+          filter: "blur(7px)",
           zIndex: 1,
         }}
       />
@@ -120,12 +137,20 @@ export function BurgerStage3D({
       </AnimatePresence>
 
       {/* 3D Tilted Stack Wrapper */}
-      <div className="perspective-stage relative z-10 flex items-end justify-center">
+      <div
+        className="perspective-stage relative z-10 flex items-end justify-center"
+        style={{ height: 0 }}
+      >
         <motion.div
           className="preserve-3d relative origin-bottom"
           animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
-          transition={{ type: 'spring', stiffness: 170, damping: 20 }}
-          style={{ width: 248, height: totalHeight }}
+          transition={{ type: "spring", stiffness: 170, damping: 20 }}
+          style={{
+            width: 248,
+            height: totalHeight,
+            flexShrink: 0,
+            scale: zoom,
+          }}
         >
           {/* Real bottom brioche / pretzel bun */}
           <div className="absolute inset-x-0 bottom-2" style={{ zIndex: 2 }}>
@@ -151,9 +176,14 @@ export function BurgerStage3D({
                   rotate: 0,
                   scale: 1,
                 }}
-                exit={{ opacity: 0, scale: 0.72, x: -layer.side * 50, rotate: -10 }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.72,
+                  x: -layer.side * 50,
+                  rotate: -10,
+                }}
                 transition={{
-                  type: 'spring',
+                  type: "spring",
                   stiffness: 290,
                   damping: 22,
                   mass: 0.85,
@@ -174,7 +204,7 @@ export function BurgerStage3D({
               scale: sealed ? 1.02 : 1,
             }}
             transition={{
-              type: 'spring',
+              type: "spring",
               stiffness: sealed ? 420 : 210,
               damping: sealed ? 16 : 22,
             }}

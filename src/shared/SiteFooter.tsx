@@ -1,27 +1,28 @@
-import { useEffect, useState } from 'react';
-import { ArrowUp, Clock, ShieldCheck } from 'lucide-react';
-import { useLenis } from 'lenis/react';
-import { useAppStore } from './store';
-import { STUDIO_THEMES, type StudioId } from './types';
-import { playFoley } from './foley';
+import { sections } from "./sections";
+import { useEffect, useState } from "react";
+import { ArrowUp, Clock, ShieldCheck } from "lucide-react";
+import { useLenis } from "lenis/react";
+import { useAppStore } from "./store";
+import { STUDIO_THEMES, type StudioId } from "./types";
+import { playFoley } from "./foley";
 
 export function SiteFooter() {
   const lenis = useLenis();
   const setStudio = useAppStore((s) => s.setStudio);
-  const [baghdadTime, setBaghdadTime] = useState('');
+  const [baghdadTime, setBaghdadTime] = useState("");
 
   useEffect(() => {
     const update = () => {
       try {
         setBaghdadTime(
-          new Intl.DateTimeFormat('ar-IQ', {
-            timeZone: 'Asia/Baghdad',
-            hour: '2-digit',
-            minute: '2-digit',
-          }).format(new Date())
+          new Intl.DateTimeFormat("ar-IQ", {
+            timeZone: "Asia/Baghdad",
+            hour: "2-digit",
+            minute: "2-digit",
+          }).format(new Date()),
         );
       } catch {
-        setBaghdadTime('GMT+3');
+        setBaghdadTime("GMT+3");
       }
     };
     update();
@@ -30,7 +31,7 @@ export function SiteFooter() {
   }, []);
 
   const jumpTo = (id: StudioId) => {
-    playFoley('pop');
+    playFoley("pop");
     setStudio(id);
   };
 
@@ -41,20 +42,22 @@ export function SiteFooter() {
           <div className="md:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-bold text-amber-300">
               <ShieldCheck className="h-3.5 w-3.5" />
-              مبني بمعايير AYM v1.3.0 التفاعلية
+              الطلبات للمعاينة فقط
             </div>
             <h3 className="mt-4 font-display text-2xl font-black md:text-3xl">
-              كل تجربة بعالمها… وكل وحدة جاهزة تنفصل لحالها.
+              على ذوقك، من بغداد.
             </h3>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-white/60">
-              منصة تجريبية متكاملة تجمع البرجر ثلاثي الأبعاد، خزانة الملابس 360°، البيتزا والآيسكريم بسلة واحدة وحساب سعر موحّد.
+              جرّب الخيارات وشوف التفاصيل قبل ما تضيف اختياراتك للسلة.
             </p>
           </div>
 
           <div className="md:col-span-4">
-            <div className="mb-3 font-mono text-[11px] text-white/45">[ الأقسام التفاعلية ]</div>
+            <div className="mb-3 font-mono text-[11px] text-white/45">
+              [ الأقسام التفاعلية ]
+            </div>
             <div className="grid grid-cols-2 gap-2">
-              {(['burger', 'feast', 'apparel', 'pizza', 'icecream'] as StudioId[]).map((id) => (
+              {sections.map((id) => (
                 <button
                   key={id}
                   type="button"
@@ -75,8 +78,12 @@ export function SiteFooter() {
             <button
               type="button"
               onClick={() => {
-                playFoley('tap');
-                lenis?.scrollTo(0, { duration: 1.1 });
+                playFoley("tap");
+                lenis?.scrollTo(0, {
+                  immediate: matchMedia("(prefers-reduced-motion: reduce)")
+                    .matches,
+                  duration: 1.1,
+                });
               }}
               className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-black text-[#14110F] transition hover:scale-105"
             >
@@ -89,7 +96,7 @@ export function SiteFooter() {
         {/* Giant Full-Width Wordmark (footer.design + Sufra signature finale!) */}
         <div className="select-none overflow-hidden py-8 text-center md:py-10">
           <div
-            className="font-display text-[clamp(3.6rem,18vw,13rem)] font-black leading-[0.88] tracking-tight text-white/95"
+            className="font-display text-[clamp(3.6rem,13vw,13rem)] font-black leading-[0.88] tracking-tight text-white/95"
             aria-hidden="true"
           >
             بغداد كرافت
@@ -97,8 +104,8 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-2 border-t border-white/10 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 text-[11px] text-white/45 sm:flex-row">
-          <span>© 2026 بغداد كرافت · نسخة عرض تجريبية مجانية</span>
-          <span>بنية معيارية نظيفة · GSAP + Lenis + Motion</span>
+          <span>© 2026 بغداد كرافت</span>
+          <span>الأسعار بالدينار العراقي</span>
         </div>
       </div>
     </footer>

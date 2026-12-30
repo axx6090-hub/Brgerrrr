@@ -1,0 +1,10 @@
+.pie {
+  position: relative;
+  width: min(94cqw, 91cqh);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 15px 12px #57321147);
+  animation: spin-slow 48s linear infinite;
+}
+.pizza-stage img {
+  pointer-events: none;
+}

@@ -1,403 +1,223 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { Rotate3d, ShoppingBag, X } from 'lucide-react';
-import {
-  APPAREL_CATEGORIES,
-  APPAREL_ITEMS,
-  COLORWAYS,
-  SIZES,
-  SIZE_SPECS,
-  type ApparelItem,
-  type ApparelSize,
-} from './data';
-import { formatIQD } from '../../shared/pricing';
-import { useAppStore } from '../../shared/store';
-import { playFoley } from '../../shared/foley';
-
-function getHoodiePhoto(colorId: string): string {
-  const valid = ['ink', 'cobalt', 'forest', 'ash', 'oat', 'wine'];
-  const key = valid.includes(colorId) ? colorId : 'ink';
-  return `./assets/hoodies/hoodie-${key}.jpg`;
-}
-
+import "./style.css";
+import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { APPAREL_ITEMS, SIZES, SIZE_SPECS, type ApparelSize } from "./data";
+import { Studio, Tabs, photo } from "../../shared/Studio";
+import { playFoley } from "../../shared/foley";
+const groups = [
+  APPAREL_ITEMS.map((x) => ({
+    key: x.defaultColorId,
+    name: x.name,
+    price: x.price,
+    desc: x.fabric,
+    src: "./assets/hoodies/hoodie-" + x.defaultColorId + ".jpg",
+  })),
+  [
+    {
+      key: "cargo",
+      name: "بنطلون كارغو زيتي",
+      price: 38000,
+      desc: "جيوب جانبية واسعة",
+    },
+    {
+      key: "sweat",
+      name: "بنطلون سويت رمادي",
+      price: 32000,
+      desc: "خصر مطاطي ورباط قابل للتعديل",
+    },
+    {
+      key: "jeans",
+      name: "جينز أزرق",
+      price: 42000,
+      desc: "قصّة مستقيمة بلون النيلي",
+    },
+  ].map((x) => ({ ...x, src: photo(x.key, "jpg") })),
+  [
+    {
+      key: "burgundy",
+      name: "فستان سهرة عنابي",
+      price: 85000,
+      desc: "ساتان بلمعة ناعمة",
+    },
+    {
+      key: "cream",
+      name: "فستان سهرة كريمي",
+      price: 89000,
+      desc: "ثنيات جانبية وقصّة انسيابية",
+    },
+    {
+      key: "black",
+      name: "فستان سهرة أسود",
+      price: 94000,
+      desc: "دانتيل مع تنورة طويلة",
+    },
+  ].map((x) => ({ ...x, src: photo(x.key, "jpg") })),
+];
 export function ApparelStudio() {
-  const addToCart = useAppStore((s) => s.addToCart);
-  const [filterCat, setFilterCat] = useState<string>('all');
-  const [focusedId, setFocusedId] = useState<string>(APPAREL_ITEMS[0].id);
-  const [modalItem, setModalItem] = useState<ApparelItem | null>(null);
-  const [selectedColorId, setSelectedColorId] = useState<string>(APPAREL_ITEMS[0].defaultColorId);
-  const [selectedSize, setSelectedSize] = useState<ApparelSize>('M');
-  const [angleDeg, setAngleDeg] = useState(0);
-  const [swingDeg, setSwingDeg] = useState(0);
-  const [addingState, setAddingState] = useState<'idle' | 'adding' | 'done'>('idle');
-
-  const railRef = useRef<HTMLDivElement>(null);
-  const lastScrollX = useRef(0);
-  const swingTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const dragStart = useRef<{ x: number; startAngle: number } | null>(null);
-
-  const visibleItems =
-    filterCat === 'all' ? APPAREL_ITEMS : APPAREL_ITEMS.filter((it) => it.defaultColorId === filterCat);
-
-  const activeColor = COLORWAYS.find((c) => c.id === selectedColorId) || COLORWAYS[0];
-  const focusedItem = visibleItems.find((i) => i.id === focusedId) || visibleItems[0];
-
-  const handleRailScroll = () => {
-    const el = railRef.current;
-    if (!el) return;
-    const vx = el.scrollLeft - lastScrollX.current;
-    lastScrollX.current = el.scrollLeft;
-    if (Math.abs(vx) > 2) {
-      const clamped = Math.max(-13, Math.min(13, vx * -0.22));
-      setSwingDeg(clamped);
-      if (Math.abs(vx) > 16) playFoley('hanger');
-      if (swingTimeout.current) clearTimeout(swingTimeout.current);
-      swingTimeout.current = setTimeout(() => setSwingDeg(0), 140);
-    }
+  const [category, setCat] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [size, fit] = useState<ApparelSize>("L");
+  const [zoom, enlarge] = useState(false);
+  const [angle, turn] = useState(0);
+  const [swing, sway] = useState(0);
+  const reduce = useReducedMotion();
+  const group = groups[category],
+    item = group[index];
+  const choose = (i: number, v = 9) => {
+    enlarge(false);
+    setIndex(i);
+    turn(0);
+    sway(v);
+    playFoley("hanger");
   };
-
-  const handleGarmentTap = (item: ApparelItem) => {
-    if (focusedId !== item.id) {
-      playFoley('hanger');
-      setFocusedId(item.id);
-      setSelectedColorId(item.defaultColorId);
-      return;
-    }
-    playFoley('pop');
-    setSelectedColorId(item.defaultColorId);
-    setSelectedSize('M');
-    setAngleDeg(0);
-    setAddingState('idle');
-    setModalItem(item);
+  const spin = (delta: number) => {
+    turn((x) => x + delta);
+    playFoley("hanger");
   };
-
-  const onTurnStart = (e: React.PointerEvent) => {
-    dragStart.current = { x: e.clientX, startAngle: angleDeg };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-  const onTurnMove = (e: React.PointerEvent) => {
-    if (!dragStart.current) return;
-    const dx = e.clientX - dragStart.current.x;
-    setAngleDeg(dragStart.current.startAngle + dx * 0.9);
-  };
-  const onTurnEnd = () => {
-    dragStart.current = null;
-  };
-
-  const handleAddBag = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (!modalItem || addingState !== 'idle') return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    setAddingState('adding');
-    playFoley('pop');
-
-    setTimeout(() => {
-      addToCart(
-        {
-          id: `${modalItem.id}-${activeColor.id}-${selectedSize}`,
-          studio: 'apparel',
-          title: `${modalItem.name} (${selectedSize})`,
-          summary: `اللون: ${activeColor.name} · الصدر ${SIZE_SPECS[selectedSize].chest} · الطول ${SIZE_SPECS[selectedSize].length}`,
-          unitPrice: modalItem.price,
-          accentColor: activeColor.hex,
-          badgeText: selectedSize,
-        },
-        1,
-        { x: rect.left + rect.width / 2, y: rect.top }
-      );
-      playFoley('success');
-      setAddingState('done');
-      setTimeout(() => {
-        setModalItem(null);
-        setAddingState('idle');
-      }, 650);
-    }, 350);
-  };
-
-  const normAngle = ((angleDeg % 360) + 360) % 360;
-  const viewLabel =
-    normAngle > 90 && normAngle < 270 ? 'الخلف · اسحب للتدوير 360°' : 'الأمام · اسحب للتدوير 360°';
-
+  const spec = SIZE_SPECS[size];
+  const rear = photo(item.key + "-back", "jpg");
+  const angleShown = ((angle % 360) + 360) % 360;
   return (
-    <section className="min-h-[82dvh] px-4 pb-12 pt-24 md:px-8 md:pt-28">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-black/10 pb-6">
-          <div>
-            <div dir="ltr" className="inline-block font-mono text-xs font-bold tracking-widest text-black/45">
-              /// DROP 09 · HEAVYWEIGHT FLEECE · 470 GSM
-            </div>
-            <h1 className="mt-2 font-display text-3xl font-black leading-[1.25] md:text-5xl">
-              خزانة الأزياء <span dir="ltr" className="inline-block">360°</span>
-            </h1>
-            <p className="mt-2 text-sm text-[#5E554D]">
-              تصوير أزياء حقيقي 100% بخامة قطن ثقيل على علاكة خشب — اسحب الكنتور بتأرجح بندول حقيقي، واضغط مرتين لتجربة القياسات (S → 3XL) وتبديل الألوان!
-            </p>
-          </div>
-
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-            {APPAREL_CATEGORIES.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => {
-                  playFoley('tap');
-                  setFilterCat(c.id);
-                }}
-                className={`shrink-0 rounded-full px-4 py-2 text-xs font-extrabold transition ${
-                  filterCat === c.id
-                    ? 'bg-[#18181B] text-white shadow'
-                    : 'border border-black/10 bg-white text-black/70 hover:border-black/30'
-                }`}
+    <Studio
+      id="apparel"
+      title={item.name}
+      price={item.price}
+      label={category === 0 ? "470 GSM" : "BAGHDAD"}
+      summary={item.name + " · قياس " + size}
+      hint="اسحب القطعة للدوران أو اضغط على القطع الجانبية"
+      stage={
+        <div className={zoom ? "closet closeup" : "closet"}>
+          <div className="hanger-bar" />
+          {[-1, 1].map((dir) => {
+            const j = (index + dir + group.length) % group.length;
+            const neighbor = group[j];
+            return (
+              <motion.button
+                key={neighbor.key + dir}
+                className={"neighbor " + (dir < 0 ? "next" : "prev")}
+                aria-label={"عرض " + neighbor.name}
+                onClick={() => choose(j, dir * 14)}
+                initial={{ rotate: dir * 10 }}
+                animate={{ rotate: 0 }}
+                transition={{ type: "spring", stiffness: 86, damping: 6 }}
               >
-                {c.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* === HANGING CLOSET RAIL WITH 100% REAL HEAVYWEIGHT FLEECE PHOTOS === */}
-        <div className="relative mt-10 rounded-[2rem] border border-black/10 bg-white px-4 pb-8 pt-10 shadow-sm md:px-8">
-          <div className="pointer-events-none absolute inset-x-4 top-[78px] h-2 rounded-full bg-gradient-to-b from-zinc-300 via-zinc-500 to-zinc-700 shadow-md md:inset-x-8" />
-
-          <div
-            ref={railRef}
-            onScroll={handleRailScroll}
-            className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 pt-1 md:gap-8"
-          >
-            {visibleItems.map((item) => {
-              const isFocused = focusedId === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleGarmentTap(item)}
-                  className="group relative flex w-[195px] shrink-0 snap-center flex-col items-center focus:outline-none sm:w-[225px]"
-                >
-                  <motion.div
-                    animate={{
-                      rotateZ: swingDeg,
-                      rotateY: isFocused ? 0 : -18,
-                      scale: isFocused ? 1.07 : 0.92,
-                      y: isFocused ? -4 : 6,
-                    }}
-                    transition={{ type: 'spring', stiffness: 180, damping: 16 }}
-                    className="perspective-stage relative w-full origin-top"
-                  >
-                    <span className="absolute right-6 top-16 z-10 rotate-6 rounded-sm border border-amber-900/20 bg-[#EFE4CE] px-2 py-0.5 text-[10px] font-black text-stone-800 shadow">
-                      {Math.round(item.price / 1000)}k
-                    </span>
-
-                    <img
-                      src={getHoodiePhoto(item.defaultColorId)}
-                      alt={item.name}
-                      draggable={false}
-                      className="block aspect-[3/4] w-full select-none object-contain mix-blend-multiply"
-                    />
-                  </motion.div>
-
-                  <div className="mt-2 text-center">
-                    <div
-                      className={`font-ui text-sm font-extrabold transition ${
-                        isFocused ? 'text-[#18181B]' : 'text-black/45'
-                      }`}
-                    >
-                      {item.name}
-                    </div>
-                    <div className="text-xs font-bold text-black/50 tabular-nums">
-                      {formatIQD(item.price)}
-                    </div>
-                    <div
-                      className={`mt-1.5 inline-block rounded-full px-3 py-1 text-[10px] font-bold transition ${
-                        isFocused
-                          ? 'bg-[#18181B] text-white'
-                          : 'bg-black/5 text-black/45 group-hover:bg-black/10'
-                      }`}
-                    >
-                      {isFocused ? 'اضغط ثانية للفتح 360°' : 'اضغط للمواجهة'}
-                    </div>
-                  </div>
-                </button>
+                <img draggable={false} src={neighbor.src} alt="" />
+              </motion.button>
+            );
+          })}
+          <motion.div
+            key={item.key}
+            className="hanger"
+            style={{ touchAction: "pan-y" }}
+            initial={{ rotate: reduce ? 0 : swing }}
+            animate={{
+              rotate: 0,
+              scale: spec.scale * (zoom ? 1.73 : 1),
+              y: zoom ? "-15%" : "0%",
+            }}
+            transition={{
+              rotate: { type: "spring", stiffness: 95, damping: 6 },
+              scale: { duration: 0.32 },
+            }}
+            onPan={(_, info) => {
+              if (!reduce) turn((v) => v + info.delta.x * 0.9);
+            }}
+            onPanEnd={(_, info) => {
+              if (reduce && Math.abs(info.offset.x) > 35) {
+                spin(180);
+                return;
+              }
+              turn(
+                (v) =>
+                  Math.round(
+                    (v + Math.max(-60, Math.min(60, info.velocity.x * 0.08))) /
+                      180,
+                  ) * 180,
               );
-            })}
-          </div>
-
-          {focusedItem && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-5">
-              <div>
-                <span dir="ltr" className="inline-block font-mono text-[11px] font-bold text-black/45">
-                  {focusedItem.code}
-                </span>
-                <div className="font-display text-lg font-black">{focusedItem.name}</div>
-                <div className="text-xs text-[#5E554D]">{focusedItem.fabric}</div>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  playFoley('pop');
-                  setSelectedColorId(focusedItem.defaultColorId);
-                  setSelectedSize('M');
-                  setAngleDeg(0);
-                  setModalItem(focusedItem);
-                }}
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#18181B] px-6 py-3 text-xs font-black text-white shadow-lg transition hover:scale-105"
-              >
-                <span>
-                  افتح القياسات والألوان <span dir="ltr" className="inline-block">360°</span>
-                </span>
-                <Rotate3d className="h-4 w-4 shrink-0" />
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* === 360° REAL PHOTO DETAIL MODAL (S → 3XL + 6 REAL COLORWAYS + VISUAL SCALE!) === */}
-      <AnimatePresence>
-        {modalItem && (
-          <>
+            }}
+          >
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setModalItem(null)}
-              className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm"
-            />
-            <motion.div
-              role="dialog"
-              aria-label={modalItem.name}
-              initial={{ opacity: 0, scale: 0.92, y: 24 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 20 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-              className="fixed inset-4 z-50 m-auto flex max-h-[90dvh] max-w-4xl flex-col overflow-hidden rounded-[2rem] bg-[#FAF9F6] shadow-2xl md:grid md:grid-cols-12"
+              className="turntable"
+              animate={{ rotateY: angle }}
+              transition={{ type: "spring", stiffness: 100, damping: 19 }}
             >
-              <button
-                type="button"
-                aria-label="إغلاق"
-                onClick={() => setModalItem(null)}
-                className="absolute left-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#18181B] shadow-md transition hover:scale-105"
-              >
-                <X className="h-5 w-5" />
-              </button>
-
-              {/* Real Photo 3D Turntable + Vertical Swatches */}
-              <div className="perspective-stage relative flex flex-col items-center justify-center bg-white px-6 py-6 md:col-span-6">
-                <div className="absolute right-4 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2.5">
-                  {COLORWAYS.map((cw) => (
-                    <button
-                      key={cw.id}
-                      type="button"
-                      title={cw.name}
-                      onClick={() => {
-                        playFoley('tap');
-                        setSelectedColorId(cw.id);
-                      }}
-                      className={`h-7 w-7 rounded-full border-2 shadow transition ${
-                        selectedColorId === cw.id
-                          ? 'scale-110 border-[#18181B] ring-2 ring-white'
-                          : 'border-black/15 hover:scale-105'
-                      }`}
-                      style={{ backgroundColor: cw.hex }}
-                    />
-                  ))}
-                  <span className="mt-1 text-center text-[9px] font-black text-black/55">
-                    {activeColor.name}
-                  </span>
-                </div>
-
-                <div
-                  onPointerDown={onTurnStart}
-                  onPointerMove={onTurnMove}
-                  onPointerUp={onTurnEnd}
-                  onPointerCancel={onTurnEnd}
-                  className="touch-none-drag flex w-60 cursor-grab items-center justify-center active:cursor-grabbing sm:w-72"
-                >
-                  <motion.img
-                    key={selectedColorId}
-                    src={getHoodiePhoto(selectedColorId)}
-                    alt={`${modalItem.name} - ${activeColor.name}`}
-                    draggable={false}
-                    initial={{ opacity: 0.7 }}
-                    animate={{
-                      opacity: 1,
-                      rotateY: angleDeg,
-                      scale: SIZE_SPECS[selectedSize].scale,
-                    }}
-                    transition={{ type: 'spring', stiffness: 210, damping: 22 }}
-                    className="block aspect-[3/4] w-full select-none object-contain"
-                  />
-                </div>
-
-                <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#F4F2ED] px-3.5 py-1.5 text-[11px] font-bold text-[#18181B] shadow-sm">
-                  <Rotate3d className="h-3.5 w-3.5" />
-                  {viewLabel}
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-between overflow-y-auto bg-[#F4F2ED] p-6 md:col-span-6 md:p-8">
-                <div>
-                  <span dir="ltr" className="inline-block font-mono text-xs font-bold text-black/45">
-                    {modalItem.code}
-                  </span>
-                  <h2 className="mt-1 font-display text-2xl font-black">{modalItem.name}</h2>
-                  <div className="mt-1 font-display text-xl font-black tabular-nums" style={{ color: '#2563EB' }}>
-                    {formatIQD(modalItem.price)}
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[#5E554D]">{modalItem.fabric}</p>
-
-                  <div className="mt-6">
-                    <div className="mb-2 flex items-center justify-between text-xs font-bold">
-                      <span>القياس (S → 3XL)</span>
-                      <span className="text-black/55">
-                        الصدر {SIZE_SPECS[selectedSize].chest} · الطول {SIZE_SPECS[selectedSize].length}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-                      {SIZES.map((sz) => (
-                        <button
-                          key={sz}
-                          type="button"
-                          onClick={() => {
-                            playFoley('tap');
-                            setSelectedSize(sz);
-                          }}
-                          className={`rounded-full border py-2.5 text-xs font-black transition ${
-                            selectedSize === sz
-                              ? 'border-[#18181B] bg-[#18181B] text-white shadow'
-                              : 'border-black/15 bg-white text-[#18181B] hover:border-black/40'
-                          }`}
-                        >
-                          {sz}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-4">
-                  <button
-                    type="button"
-                    onClick={handleAddBag}
-                    className={`inline-flex w-full items-center justify-center gap-2 rounded-full py-4 text-sm font-black text-white shadow-xl transition active:scale-[0.98] ${
-                      addingState === 'done'
-                        ? 'bg-emerald-600'
-                        : addingState === 'adding'
-                          ? 'bg-zinc-500'
-                          : 'bg-[#18181B] hover:bg-black'
-                    }`}
-                  >
-                    <ShoppingBag className="h-4 w-4" />
-                    {addingState === 'adding'
-                      ? 'جاري الإضافة...'
-                      : addingState === 'done'
-                        ? 'تمت الإضافة للسلة ✓'
-                        : `أضف للحقيبة — ${formatIQD(modalItem.price)}`}
-                  </button>
-                </div>
-              </div>
+              <img
+                className="front"
+                src={item.src}
+                alt={item.name}
+                draggable={false}
+              />
+              <img
+                className="back"
+                src={rear}
+                alt={"ظهر " + item.name}
+                draggable={false}
+              />
             </motion.div>
-          </>
+          </motion.div>
+          <div className="rotate-buttons">
+            <button onClick={() => spin(180)}>
+              {angleShown > 90 && angleShown < 270 ? "الأمام" : "الخلف"}
+            </button>
+            <button aria-pressed={zoom} onClick={() => enlarge(!zoom)}>
+              {zoom ? "تصغير" : "تكبير"}
+            </button>
+            <button dir="ltr" onClick={() => spin(360)}>
+              360°
+            </button>
+          </div>
+        </div>
+      }
+    >
+      <p className="mt-3">{item.desc}</p>
+      <Tabs
+        choices={["هوديات", "بناطيل", "فساتين"]}
+        value={category}
+        onChange={(i) => {
+          setCat(i);
+          choose(0);
+        }}
+      />
+      <div className="rail" key={category}>
+        {group.map((g, i) => (
+          <motion.button
+            key={g.key}
+            aria-label={g.name}
+            aria-pressed={index === i}
+            onClick={() => choose(i, i > index ? -12 : 12)}
+            onPanEnd={(_, p) => {
+              if (Math.abs(p.offset.x) > 36)
+                choose(
+                  (i + (p.offset.x > 0 ? 1 : -1) + group.length) % group.length,
+                  Math.max(-22, Math.min(22, p.velocity.x / 28)),
+                );
+            }}
+          >
+            <img draggable={false} src={g.src} alt="" />
+          </motion.button>
+        ))}
+      </div>
+      <div className="my-5 flex items-center justify-between gap-3">
+        <h2 className="font-bold">القياس</h2>
+        {category === 0 && (
+          <span className="text-xs">
+            الصدر {spec.chest} · الطول {spec.length}
+          </span>
         )}
-      </AnimatePresence>
-    </section>
+        <b dir="ltr">
+          {String(index + 1).padStart(2, "0")} /{" "}
+          {String(group.length).padStart(2, "0")}
+        </b>
+      </div>
+      <div className="sizes" dir="ltr">
+        {SIZES.map((s) => (
+          <button key={s} aria-pressed={size === s} onClick={() => fit(s)}>
+            {s}
+          </button>
+        ))}
+      </div>
+    </Studio>
   );
 }
+
+export default ApparelStudio;

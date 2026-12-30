@@ -1,15 +1,16 @@
-import { AnimatePresence, motion } from 'motion/react';
-import { Flame, IceCreamCone, Pizza, Shirt, UtensilsCrossed, Volume2, VolumeX, X, ArrowLeft } from 'lucide-react';
-import { useAppStore } from './store';
-import { STUDIO_THEMES, type StudioId } from './types';
-import { playFoley } from './foley';
+import { sections } from "./sections";
+import { AnimatePresence, motion } from "motion/react";
+import { Volume2, VolumeX, X, ArrowLeft } from "lucide-react";
+import { useAppStore } from "./store";
+import { STUDIO_THEMES, type StudioId } from "./types";
+import { playFoley } from "./foley";
 
-const STUDIO_ITEMS: { id: StudioId; icon: typeof Flame; badge: string }[] = [
-  { id: 'burger', icon: Flame, badge: 'الأكثر طلباً' },
-  { id: 'feast', icon: UtensilsCrossed, badge: 'مدخّن' },
-  { id: 'apparel', icon: Shirt, badge: '360°' },
-  { id: 'pizza', icon: Pizza, badge: 'يدور' },
-  { id: 'icecream', icon: IceCreamCone, badge: 'عجلة ذكية' },
+const STUDIO_ITEMS: { id: StudioId; photo: string; badge: string }[] = [
+  { id: "burger", photo: "sig-classic.jpg", badge: "الأكثر طلباً" },
+  { id: "feast", photo: "studio/lamb.jpg", badge: "مدخّن" },
+  { id: "apparel", photo: "hoodies/hoodie-cobalt.jpg", badge: "360°" },
+  { id: "pizza", photo: "pizza-hero.jpg", badge: "يدور" },
+  { id: "icecream", photo: "studio/fl-strawberry.png", badge: "عجلة ذكية" },
 ];
 
 export function DrawerMenu() {
@@ -21,7 +22,7 @@ export function DrawerMenu() {
   const toggleSound = useAppStore((s) => s.toggleSound);
 
   const pickStudio = (id: StudioId) => {
-    playFoley('pop');
+    playFoley("pop");
     setStudio(id);
   };
 
@@ -38,25 +39,30 @@ export function DrawerMenu() {
           />
 
           <motion.aside
+            data-lenis-prevent
             role="dialog"
             aria-label="قائمة الأقسام"
-            initial={{ x: '100%' }}
+            initial={{ x: "100%" }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-            className="fixed inset-y-0 right-0 z-50 flex w-[min(92vw,390px)] flex-col justify-between bg-[#14110F] p-6 text-[#FAF6F0] shadow-2xl"
+            exit={{ x: "100%" }}
+            transition={{ type: "spring", stiffness: 360, damping: 36 }}
+            className="fixed overflow-y-auto inset-y-0 right-0 z-50 flex w-[min(92vw,390px)] flex-col justify-between bg-[#14110F] p-6 text-[#FAF6F0] shadow-2xl"
           >
             <div>
               <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-5">
                 <div>
-                  <div className="font-display text-2xl font-black tracking-tight">بغداد كرافت</div>
-                  <div className="text-xs text-white/60">مختبر التجارب التفاعلية 3D · AYM</div>
+                  <div className="font-display text-2xl font-black tracking-tight">
+                    بغداد كرافت
+                  </div>
+                  <div className="text-xs text-white/60">
+                    من سفرتك إلى خزانتك
+                  </div>
                 </div>
                 <button
                   type="button"
                   aria-label="إغلاق القائمة"
                   onClick={() => {
-                    playFoley('tap');
+                    playFoley("tap");
                     setOpen(false);
                   }}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition hover:bg-white/15"
@@ -65,59 +71,78 @@ export function DrawerMenu() {
                 </button>
               </div>
 
-              <p className="mb-3 text-xs font-semibold text-white/50">اختار العالم التفاعلي</p>
+              <p className="mb-3 text-xs font-semibold text-white/50">
+                اختار القسم
+              </p>
 
               <nav className="space-y-2.5">
-                {STUDIO_ITEMS.map((entry, idx) => {
-                  const theme = STUDIO_THEMES[entry.id];
-                  const Icon = entry.icon;
-                  const active = activeStudio === entry.id;
-                  return (
-                    <motion.button
-                      key={entry.id}
-                      type="button"
-                      initial={{ opacity: 0, x: 24 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.05 + 0.05 }}
-                      onClick={() => pickStudio(entry.id)}
-                      className={`group flex w-full items-center gap-4 rounded-2xl border p-4 text-right transition ${
-                        active
-                          ? 'border-white/30 bg-white text-[#14110F] shadow-xl'
-                          : 'border-white/10 bg-white/[0.04] text-white hover:border-white/25 hover:bg-white/[0.09]'
-                      }`}
-                    >
-                      <span
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:scale-105"
-                        style={{
-                          backgroundColor: active ? theme.accent : 'rgba(255,255,255,0.1)',
-                          color: '#fff',
-                        }}
+                {STUDIO_ITEMS.filter((item) => sections.includes(item.id)).map(
+                  (entry, idx) => {
+                    const theme = STUDIO_THEMES[entry.id];
+
+                    const active = activeStudio === entry.id;
+                    return (
+                      <motion.button
+                        key={entry.id}
+                        data-section={entry.id}
+                        type="button"
+                        initial={{ opacity: 0, x: 24 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.05 + 0.05 }}
+                        onClick={() => pickStudio(entry.id)}
+                        className={`group flex w-full items-center gap-4 rounded-2xl border p-4 text-right transition ${
+                          active
+                            ? "border-white/30 bg-white text-[#14110F] shadow-xl"
+                            : "border-white/10 bg-white/[0.04] text-white hover:border-white/25 hover:bg-white/[0.09]"
+                        }`}
                       >
-                        <Icon className="h-6 w-6" />
-                      </span>
-                      <span className="flex-1">
-                        <span className="flex items-center gap-2 font-ui text-base font-extrabold">
-                          <span className="leading-snug">{theme.nameAr}</span>
+                        <span
+                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform group-hover:scale-105"
+                          style={{
+                            backgroundColor: active
+                              ? theme.accent
+                              : "rgba(255,255,255,0.1)",
+                            color: "#fff",
+                          }}
+                        >
+                          <img
+                            alt=""
+                            className="w-full h-full rounded-xl bg-white object-cover"
+                            src={"./assets/" + entry.photo}
+                          />
+                        </span>
+                        <span className="flex-1">
+                          <span className="flex items-center gap-2 font-ui text-base font-extrabold">
+                            <span className="leading-snug">{theme.nameAr}</span>
+                            <span
+                              className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                                active
+                                  ? "bg-[#14110F] text-white"
+                                  : "bg-white/15 text-amber-300"
+                              }`}
+                            >
+                              <bdi
+                                dir={entry.id === "apparel" ? "ltr" : "auto"}
+                              >
+                                {entry.badge}
+                              </bdi>
+                            </span>
+                          </span>
                           <span
-                            className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                              active ? 'bg-[#14110F] text-white' : 'bg-white/15 text-amber-300'
-                            }`}
+                            className={`block text-xs ${active ? "text-[#5E554D]" : "text-white/60"}`}
                           >
-                            {entry.badge}
+                            {theme.subtitleAr}
                           </span>
                         </span>
-                        <span className={`block text-xs ${active ? 'text-[#5E554D]' : 'text-white/60'}`}>
-                          {theme.subtitleAr}
-                        </span>
-                      </span>
-                      <ArrowLeft
-                        className={`h-4 w-4 transition-transform group-hover:-translate-x-1 ${
-                          active ? 'text-[#14110F]' : 'text-white/40'
-                        }`}
-                      />
-                    </motion.button>
-                  );
-                })}
+                        <ArrowLeft
+                          className={`h-4 w-4 transition-transform group-hover:-translate-x-1 ${
+                            active ? "text-[#14110F]" : "text-white/40"
+                          }`}
+                        />
+                      </motion.button>
+                    );
+                  },
+                )}
               </nav>
             </div>
 
@@ -126,20 +151,26 @@ export function DrawerMenu() {
                 type="button"
                 onClick={() => {
                   toggleSound();
-                  setTimeout(() => playFoley('tap'), 20);
+                  setTimeout(() => playFoley("tap"), 20);
                 }}
                 className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold transition hover:bg-white/10"
               >
                 <span className="flex items-center gap-2.5">
-                  {soundEnabled ? <Volume2 className="h-4 w-4 text-emerald-400" /> : <VolumeX className="h-4 w-4 text-white/50" />}
+                  {soundEnabled ? (
+                    <Volume2 className="h-4 w-4 text-emerald-400" />
+                  ) : (
+                    <VolumeX className="h-4 w-4 text-white/50" />
+                  )}
                   مؤثرات الصوت والاهتزاز
                 </span>
-                <span className={`text-xs font-bold ${soundEnabled ? 'text-emerald-400' : 'text-white/40'}`}>
-                  {soundEnabled ? 'مفعّلة' : 'صامت'}
+                <span
+                  className={`text-xs font-bold ${soundEnabled ? "text-emerald-400" : "text-white/40"}`}
+                >
+                  {soundEnabled ? "مفعّلة" : "صامت"}
                 </span>
               </button>
               <div className="rounded-2xl bg-white/[0.04] px-4 py-3 text-[11px] leading-relaxed text-white/55">
-                جميع الطلبات والأسعار تُحسب مباشرة داخل سلتك الموحدة مع إمكانية التعديل والإلغاء قبل التحضير.
+                الأسعار تجريبية والطلبات للمعاينة فقط.
               </div>
             </div>
           </motion.aside>

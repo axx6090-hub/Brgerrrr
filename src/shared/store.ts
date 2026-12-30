@@ -1,6 +1,13 @@
-import { create } from 'zustand';
-import type { CartItem, FlyPayload, FulfillmentType, OrderRecord, StudioId } from './types';
-import { sumCartTotal } from './pricing';
+import { sections } from "./sections";
+import { create } from "zustand";
+import type {
+  CartItem,
+  FlyPayload,
+  FulfillmentType,
+  OrderRecord,
+  StudioId,
+} from "./types";
+import { sumCartTotal } from "./pricing";
 
 interface AppState {
   activeStudio: StudioId;
@@ -19,7 +26,11 @@ interface AppState {
   setDrawerOpen: (open: boolean) => void;
   setCartOpen: (open: boolean) => void;
   toggleSound: () => void;
-  addToCart: (item: Omit<CartItem, 'qty'>, qty?: number, origin?: { x: number; y: number }) => void;
+  addToCart: (
+    item: Omit<CartItem, "qty">,
+    qty?: number,
+    origin?: { x: number; y: number },
+  ) => void;
   updateQty: (id: string, delta: number) => void;
   removeItem: (id: string) => void;
   undoLastAdd: (itemId: string) => void;
@@ -39,7 +50,7 @@ interface AppState {
 let seq = 1;
 
 export const useAppStore = create<AppState>((set, get) => ({
-  activeStudio: 'burger',
+  activeStudio: sections[0],
   drawerOpen: false,
   cartOpen: false,
   soundEnabled: true,
@@ -51,7 +62,10 @@ export const useAppStore = create<AppState>((set, get) => ({
   nextOrderNumber: 5,
   bagPulse: 0,
 
-  setStudio: (studio) => set({ activeStudio: studio, drawerOpen: false }),
+  setStudio: (studio) => {
+    if (get().activeStudio === studio) window.scrollTo(0, 0);
+    set({ activeStudio: studio, drawerOpen: false });
+  },
   setDrawerOpen: (open) => set({ drawerOpen: open }),
   setCartOpen: (open) => set({ cartOpen: open }),
   toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
@@ -113,33 +127,37 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   undoLastAdd: (itemId) => {
     get().updateQty(itemId, -1);
-    set({ toast: { id: ++seq, text: 'تم التراجع عن الإضافة' } });
+    set({ toast: { id: ++seq, text: "تم التراجع عن الإضافة" } });
   },
 
   clearToast: () => set({ toast: null }),
-  consumeFly: (id) => set((s) => ({ flyQueue: s.flyQueue.filter((f) => f.id !== id) })),
+  consumeFly: (id) =>
+    set((s) => ({ flyQueue: s.flyQueue.filter((f) => f.id !== id) })),
 
   placeOrder: ({ fulfillment, customerName, customerPhone, note }) => {
     const state = get();
     if (state.items.length === 0) return;
     const now = new Date();
-    const timeStr = now.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+    const timeStr = now.toLocaleTimeString("ar-IQ", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
     const order: OrderRecord = {
       orderNumber: state.nextOrderNumber,
       items: state.items,
       total: sumCartTotal(state.items),
       fulfillment,
-      customerName: customerName.trim() || 'ضيفنا العزيز',
+      customerName: customerName.trim() || "ضيفنا العزيز",
       customerPhone: customerPhone.trim(),
       note: note.trim(),
-      status: 'sent',
+      status: "sent",
       createdAt: timeStr,
     };
     set({
       activeOrder: order,
       items: [],
       nextOrderNumber: state.nextOrderNumber + 1,
-      toast: { id: ++seq, text: `تم إرسال الطلب رقم #${order.orderNumber}` },
+      toast: { id: ++seq, text: `معاينة الطلب رقم #${order.orderNumber}` },
     });
   },
 
@@ -147,11 +165,11 @@ export const useAppStore = create<AppState>((set, get) => ({
     set((state) => {
       if (!state.activeOrder) return state;
       const nextStatus =
-        state.activeOrder.status === 'sent'
-          ? 'preparing'
-          : state.activeOrder.status === 'preparing'
-            ? 'ready'
-            : 'ready';
+        state.activeOrder.status === "sent"
+          ? "preparing"
+          : state.activeOrder.status === "preparing"
+            ? "ready"
+            : "ready";
       return { activeOrder: { ...state.activeOrder, status: nextStatus } };
     });
   },
@@ -159,7 +177,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   cancelActiveOrder: () => {
     set({
       activeOrder: null,
-      toast: { id: ++seq, text: 'تم إلغاء الطلب مجاناً قبل التحضير' },
+      toast: { id: ++seq, text: "تم إلغاء الطلب مجاناً قبل التحضير" },
     });
   },
 

@@ -1,15 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { formatIQD } from './pricing';
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { formatIQD } from "./pricing";
 
 interface PriceTickerProps {
   value: number;
   className?: string;
 }
 
-export function PriceTicker({ value, className = '' }: PriceTickerProps) {
+export function PriceTicker({ value, className = "" }: PriceTickerProps) {
   const prevRef = useRef(value);
-  const [delta, setDelta] = useState<{ id: number; amount: number } | null>(null);
+  const [delta, setDelta] = useState<{ id: number; amount: number } | null>(
+    null,
+  );
   const seqRef = useRef(0);
 
   useEffect(() => {
@@ -24,8 +26,11 @@ export function PriceTicker({ value, className = '' }: PriceTickerProps) {
   }, [value]);
 
   return (
-    <span className={`relative inline-flex items-center tabular-nums ${className}`}>
+    <span
+      className={`relative inline-flex items-center tabular-nums ${className}`}
+    >
       <motion.span
+        dir="ltr"
         key={value}
         initial={{ y: 8, opacity: 0.4 }}
         animate={{ y: 0, opacity: 1 }}
@@ -36,15 +41,18 @@ export function PriceTicker({ value, className = '' }: PriceTickerProps) {
       <AnimatePresence>
         {delta && (
           <motion.span
+            dir="ltr"
             key={delta.id}
             initial={{ opacity: 1, y: -4, scale: 0.85 }}
             animate={{ opacity: 0, y: -28, scale: 1.05 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.78, ease: 'easeOut' }}
+            transition={{ duration: 0.78, ease: "easeOut" }}
             className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[11px] font-bold shadow-md"
-            style={{ color: delta.amount > 0 ? '#15803D' : '#B91C1C' }}
+            style={{ color: delta.amount > 0 ? "#15803D" : "#B91C1C" }}
           >
-            {delta.amount > 0 ? `+${formatIQD(delta.amount)}` : `-${formatIQD(Math.abs(delta.amount))}`}
+            {delta.amount > 0
+              ? `+${formatIQD(delta.amount)}`
+              : `-${formatIQD(Math.abs(delta.amount))}`}
           </motion.span>
         )}
       </AnimatePresence>

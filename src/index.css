@@ -99,41 +99,6 @@ h1, h2, h3, .font-display {
   animation: spin-slow 24s linear infinite;
 }
 
-/* Slate plate sheen */
-.slate-plate {
-  background:
-    radial-gradient(circle at 35% 30%, #3a3531 0%, #1d1a18 52%, #110f0e 100%);
-  box-shadow:
-    0 26px 48px -18px rgba(17, 15, 14, 0.55),
-    0 8px 18px -6px rgba(17, 15, 14, 0.35),
-    inset 0 2px 3px rgba(255, 255, 255, 0.12),
-    inset 0 -4px 10px rgba(0, 0, 0, 0.65);
-}
-
-/* Live organic rising steam/smoke plumes for hot food photography */
-@keyframes steam-rise {
-  0% {
-    opacity: 0;
-    transform: translate3d(-50%, 14px, 0) scale(0.75, 0.7);
-  }
-  28% {
-    opacity: var(--steam-opacity, 0.42);
-  }
-  68% {
-    opacity: calc(var(--steam-opacity, 0.42) * 0.65);
-    transform: translate3d(calc(-50% + var(--steam-drift, 14px)), -58px, 0) scale(1.25, 1.35);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(calc(-50% - var(--steam-drift, 14px) * 0.5), -118px, 0) scale(1.65, 1.75);
-  }
-}
-.steam-plume {
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 42%, transparent 74%);
-  filter: blur(11px);
-  animation: steam-rise 4.2s ease-in-out infinite;
-  will-change: transform, opacity;
-}
 
 /* Magic UI-inspired infinite smooth marquee (RTL-safe, masked edges) */
 @keyframes magic-marquee {

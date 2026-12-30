@@ -1,0 +1,54 @@
+.sundae {
+  direction: ltr;
+  filter: drop-shadow(0 10px 7px #35150016);
+  transform: translateX(-4%);
+}
+.flavour-wheel {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 0;
+  display: grid;
+  gap: 8px;
+}
+.flavour-wheel button {
+  position: relative;
+  width: clamp(32px, 5.5vh, 56px);
+  aspect-ratio: 1;
+}
+.flavour-wheel b,
+.icecream .option b {
+  background: #ce2619;
+  width: 20px;
+  height: 20px;
+}
+@media (max-width: 820px) {
+  .flavour-wheel {
+    gap: 6px;
+  }
+}
+@media (max-width: 820px) {
+  .flavour-wheel button {
+    width: clamp(25px, 4.5svh, 42px);
+  }
+}
+.flavour-wheel {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.flavour-wheel button {
+  touch-action: none;
+}
+.mix-alert {
+  position: absolute;
+  bottom: 0;
+  max-width: 78%;
+  padding: 5px 11px;
+  font-size: 12px;
+  background: #fff3ed;
+  color: #9e2117;
+  font-weight: bold;
+  border-radius: 10px;
+  z-index: 22;
+}

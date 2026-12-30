@@ -1,18 +1,26 @@
-import { useMemo, useState } from 'react';
-import { motion } from 'motion/react';
-import { Dices, Flame, Layers, RotateCcw, ShoppingBag, Trash2 } from 'lucide-react';
+import { useMemo, useRef, useState } from "react";
+import { motion } from "motion/react";
+import {
+  Dices,
+  Flame,
+  Layers,
+  RotateCcw,
+  ShoppingBag,
+  Trash2,
+} from "lucide-react";
 import {
   BURGER_CATEGORIES,
+  recipe,
   BURGER_INGREDIENTS,
   INGREDIENT_MAP,
   calcBurgerPrice,
   type BurgerCategory,
-} from './data';
-import { IngredientThumb } from './BurgerVisuals';
-import { BurgerStage3D } from './BurgerStage3D';
-import { PriceTicker } from '../../shared/PriceTicker';
-import { useAppStore } from '../../shared/store';
-import { playFoley } from '../../shared/foley';
+} from "./data";
+import { IngredientThumb } from "./BurgerVisuals";
+import { BurgerStage3D } from "./BurgerStage3D";
+import { PriceTicker } from "../../shared/PriceTicker";
+import { useAppStore } from "../../shared/store";
+import { playFoley } from "../../shared/foley";
 
 export interface BurgerLayerEntry {
   uid: string;
@@ -43,21 +51,32 @@ export function BurgerBuilder({
   onReset,
   onSurprise,
 }: BurgerBuilderProps) {
-  const [activeCat, setActiveCat] = useState<BurgerCategory>('protein');
+  const [activeCat, setActiveCat] = useState<BurgerCategory>("protein");
   const [exploded, setExploded] = useState(false);
   const [sealed, setSealed] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
+  const [notice, warn] = useState("");
   const addToCart = useAppStore((s) => s.addToCart);
   const setCartOpen = useAppStore((s) => s.setCartOpen);
 
   // SINGLE SOURCE OF TRUTH price & summary
   const totalPrice = useMemo(
-    () => calcBurgerPrice(bunId, layers.map((l) => l.id)),
-    [bunId, layers]
+    () =>
+      calcBurgerPrice(
+        bunId,
+        layers.map((l) => l.id),
+      ),
+    [bunId, layers],
   );
 
   const countByCat = useMemo(() => {
-    const map: Record<BurgerCategory, number> = { bun: 1, protein: 0, cheese: 0, sauce: 0, veggie: 0 };
+    const map: Record<BurgerCategory, number> = {
+      bun: 1,
+      protein: 0,
+      cheese: 0,
+      sauce: 0,
+      veggie: 0,
+    };
     layers.forEach((l) => {
       const m = INGREDIENT_MAP.get(l.id);
       if (m) map[m.category] += 1;
@@ -74,111 +93,158 @@ export function BurgerBuilder({
   }, [layers]);
 
   const proteinCount = countByCat.protein;
-  const visibleIngredients = BURGER_INGREDIENTS.filter((i) => i.category === activeCat);
+  const visibleIngredients = BURGER_INGREDIENTS.filter(
+    (i) => i.category === activeCat,
+  );
 
   const tryAddIngredient = (ingId: string) => {
+    warn("");
     const meta = INGREDIENT_MAP.get(ingId);
     if (!meta) return;
-    if (meta.category === 'bun') {
-      playFoley('pop');
+    if (meta.category === "bun") {
+      playFoley("pop");
+      warn("");
       setSealed(false);
       onSetBun(ingId);
       return;
     }
     const catCfg = BURGER_CATEGORIES.find((c) => c.id === meta.category);
     if (catCfg?.max && countByCat[meta.category] >= catCfg.max) {
-      playFoley('remove');
+      warn("وصلت الحد الأعلى، احذف طبقة حتى تضيف غيرها");
+      playFoley("remove");
       return;
     }
+    warn("");
     setSealed(false);
-    playFoley('drop');
+    playFoley("drop");
     onAddLayer(ingId);
   };
 
+  const pointer = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    ghost?: HTMLImageElement;
+  } | null>(null);
+  const skipClick = useRef(false);
+  const overPlate = (x: number, y: number) =>
+    !!document.elementFromPoint(x, y)?.closest(".plate-area");
+  function finish(e: React.PointerEvent<HTMLButtonElement>, cancel = false) {
+    const p = pointer.current;
+    if (!p || p.id !== e.pointerId) return;
+    pointer.current = null;
+    if (!p.ghost) return;
+    p.ghost.remove();
+    skipClick.current = true;
+    setIsDragOver(false);
+    if (!cancel && overPlate(e.clientX, e.clientY))
+      tryAddIngredient(e.currentTarget.dataset.ingredient!);
+  }
+  function move(e: React.PointerEvent<HTMLButtonElement>) {
+    const p = pointer.current;
+    if (!p || p.id !== e.pointerId) return;
+    if (!p.ghost) {
+      if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < 8) return;
+      p.ghost = e.currentTarget
+        .querySelector("img")!
+        .cloneNode() as HTMLImageElement;
+      p.ghost.className = "touch-ingredient";
+      p.ghost.alt = "";
+      document.body.append(p.ghost);
+    }
+    p.ghost.style.transform =
+      "translate3d(" + (e.clientX - 47) + "px," + (e.clientY - 53) + "px,0)";
+    setIsDragOver(overPlate(e.clientX, e.clientY));
+  }
+
   const handleAddOrder = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (proteinCount === 0) {
-      playFoley('remove');
-      setActiveCat('protein');
+      playFoley("remove");
+      setActiveCat("protein");
       return;
     }
     const rect = e.currentTarget.getBoundingClientRect();
     // Carte signature: Top-Bun Slam seals the burger!
     setExploded(false);
     setSealed(true);
-    playFoley('slam');
+    playFoley("slam");
 
-    const bunName = INGREDIENT_MAP.get(bunId)?.name || 'خبز بريوش';
-    const summaryCounts: Record<string, number> = {};
-    layers.forEach((l) => {
-      const n = INGREDIENT_MAP.get(l.id)?.name || l.id;
-      summaryCounts[n] = (summaryCounts[n] || 0) + 1;
-    });
-    const summary = [
-      bunName,
-      ...Object.entries(summaryCounts).map(([n, c]) => (c > 1 ? `${n} ×${c}` : n)),
-    ].join(' · ');
-
+    const summary = recipe(
+      bunId,
+      layers.map((l) => l.id),
+    );
     addToCart(
       {
         id: `custom-burger-${Date.now()}`,
-        studio: 'burger',
-        title: 'برجر من تصميمك',
+        studio: "burger",
+        title: "برجر من تصميمك",
         summary,
         unitPrice: totalPrice,
-        accentColor: '#D9381E',
-        badgeText: 'خاص',
+        accentColor: "#D9381E",
+        badgeText: "خاص",
       },
       1,
-      { x: rect.left + rect.width / 2, y: rect.top }
+      { x: rect.left + rect.width / 2, y: rect.top },
     );
   };
 
   return (
-    <section id="burger-builder" className="scroll-mt-24 px-4 pt-12 md:px-8">
+    <section id="burger-builder" className="scroll-mt-28 px-4 pt-2 md:px-8">
       <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-black/10 bg-white shadow-[0_30px_80px_-40px_rgba(22,18,16,0.3)]">
         {/* Top Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 bg-[#FAF6F0] px-5 py-4 md:px-7">
           <div>
-            <div className="text-[11px] font-bold" style={{ color: 'var(--accent)' }}>
+            <div
+              className="text-[11px] font-bold"
+              style={{ color: "var(--accent)" }}
+            >
               اسحب الدوائر أو اضغط عليها مباشرة
             </div>
-            <h2 className="font-display text-xl font-black md:text-2xl">اصنع برجرك بنفسك</h2>
+            <h2 className="font-display text-xl font-black md:text-2xl">
+              اصنع برجرك بنفسك
+            </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => {
-                playFoley('pop');
+                playFoley("pop");
                 setExploded((v) => !v);
+                warn("");
                 setSealed(false);
               }}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-extrabold transition ${
                 exploded
-                  ? 'border-[#161210] bg-[#161210] text-white'
-                  : 'border-black/15 bg-white text-[#161210] hover:border-black/40'
+                  ? "border-[#161210] bg-[#161210] text-white"
+                  : "border-black/15 bg-white text-[#161210] hover:border-black/40"
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
-              {exploded ? 'جمّع البرجر' : 'فك الطبقات 3D'}
+              {exploded ? "جمّع البرجر" : "فك الطبقات 3D"}
             </button>
             <button
               type="button"
               onClick={() => {
-                playFoley('success');
+                playFoley("success");
+                warn("");
                 setSealed(false);
                 onSurprise();
               }}
               className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white px-3.5 py-2 text-xs font-extrabold text-[#161210] transition hover:border-black/40"
             >
-              <Dices className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+              <Dices
+                className="h-3.5 w-3.5"
+                style={{ color: "var(--accent)" }}
+              />
               فاجئني
             </button>
             <button
               type="button"
               aria-label="إعادة ضبط"
               onClick={() => {
-                playFoley('remove');
+                playFoley("remove");
+                warn("");
                 setSealed(false);
                 onReset();
               }}
@@ -192,16 +258,16 @@ export function BurgerBuilder({
         {/* Main Split Layout — min-w-0 prevents mobile horizontal grid blowout! */}
         <div className="grid min-w-0 lg:grid-cols-12">
           {/* 3D PLATE STAGE — Spotless white studio matching Carte video! */}
-          <div className="min-w-0 flex flex-col items-center justify-between border-b border-black/10 bg-[#FAF7F2] px-4 pb-6 pt-5 lg:col-span-5 lg:border-b-0 lg:border-l lg:p-7">
+          <div className="plate-area min-w-0 flex flex-col items-center justify-between border-b border-black/10 bg-[#FAF7F2] px-4 pb-6 pt-5 lg:col-span-5 lg:border-b-0 lg:border-l lg:p-7">
             <div className="relative z-30 mb-6 flex w-full items-center justify-between gap-2 text-xs font-bold">
               <span
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-white shadow"
-                style={{ backgroundColor: 'var(--accent)' }}
+                style={{ backgroundColor: "var(--accent)" }}
               >
                 <PriceTicker value={totalPrice} />
               </span>
               <span className="truncate rounded-full bg-black/5 px-3 py-1 text-[11px] font-bold text-black/60">
-                {layers.length} إضافات · حرّك للميل 3D
+                {layers.length} طبقات
               </span>
             </div>
 
@@ -221,9 +287,10 @@ export function BurgerBuilder({
             />
 
             <p className="mt-2 text-center text-[11px] font-semibold text-black/50">
-              {sealed
-                ? 'تم قفل البرجر وإضافته للسلة!'
-                : 'تلميح: اضغط أو اسحب أي دائرة من القائمة وأفلتها فوق الصحن الأسود'}
+              {notice ||
+                (sealed
+                  ? "تم قفل البرجر وإضافته للسلة!"
+                  : "اضغط على المكوّن أو اسحبه للصحن")}
             </p>
           </div>
 
@@ -234,32 +301,35 @@ export function BurgerBuilder({
               <div className="no-scrollbar mb-5 flex gap-2 overflow-x-auto pb-1">
                 {BURGER_CATEGORIES.map((cat) => {
                   const active = activeCat === cat.id;
-                  const cnt = cat.id === 'bun' ? 0 : countByCat[cat.id];
+                  const cnt = cat.id === "bun" ? 0 : countByCat[cat.id];
                   return (
                     <button
                       key={cat.id}
                       type="button"
                       onClick={() => {
-                        playFoley('tap');
+                        playFoley("tap");
+                        warn("");
                         setActiveCat(cat.id);
                       }}
                       className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-xs font-extrabold transition ${
                         active
-                          ? 'bg-[#161210] text-white shadow-md'
-                          : 'bg-[#FAF6F0] text-black/70 hover:bg-[#EFE8DC]'
+                          ? "bg-[#161210] text-white shadow-md"
+                          : "bg-[#FAF6F0] text-black/70 hover:bg-[#EFE8DC]"
                       }`}
                     >
                       <span>{cat.label}</span>
                       {cnt > 0 && (
                         <span
                           className="flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 text-[10px] font-black text-white"
-                          style={{ backgroundColor: 'var(--accent)' }}
+                          style={{ backgroundColor: "var(--accent)" }}
                         >
                           {cnt}
                         </span>
                       )}
-                      {cat.max && cnt === 0 && (
-                        <span className={`text-[10px] ${active ? 'text-white/55' : 'text-black/35'}`}>
+                      {false && cnt === 0 && (
+                        <span
+                          className={`text-[10px] ${active ? "text-white/55" : "text-black/35"}`}
+                        >
                           0/{cat.max}
                         </span>
                       )}
@@ -271,7 +341,7 @@ export function BurgerBuilder({
               {/* Circular Ingredient Grid — Draggable AND Tappable! */}
               <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5">
                 {visibleIngredients.map((ing) => {
-                  const isBun = ing.category === 'bun';
+                  const isBun = ing.category === "bun";
                   const selectedBun = isBun && bunId === ing.id;
                   const qty = countById[ing.id] || 0;
                   return (
@@ -283,16 +353,38 @@ export function BurgerBuilder({
                     >
                       <button
                         type="button"
+                        data-ingredient={ing.id}
                         draggable
-                        onDragStart={(e) => {
-                          e.dataTransfer.setData('text/plain', ing.id);
-                          playFoley('tap');
+                        aria-label={ing.name}
+                        style={{ touchAction: "none" }}
+                        onPointerDown={(e) => {
+                          skipClick.current = false;
+                          if (e.pointerType === "mouse" || !e.isPrimary) return;
+                          e.currentTarget.setPointerCapture(e.pointerId);
+                          pointer.current = {
+                            id: e.pointerId,
+                            x: e.clientX,
+                            y: e.clientY,
+                          };
                         }}
-                        onClick={() => tryAddIngredient(ing.id)}
+                        onPointerMove={move}
+                        onPointerUp={(e) => finish(e)}
+                        onPointerCancel={(e) => finish(e, true)}
+                        onLostPointerCapture={(e) => finish(e, true)}
+                        onContextMenu={(e) => e.preventDefault()}
+                        onDragStart={(e) => {
+                          e.dataTransfer.setData("text/plain", ing.id);
+                          playFoley("tap");
+                        }}
+                        onClick={(e) => {
+                          if (!skipClick.current || !e.detail)
+                            tryAddIngredient(ing.id);
+                          skipClick.current = false;
+                        }}
                         className={`relative flex h-20 w-20 cursor-grab flex-col items-center justify-center rounded-full border-2 p-2 shadow-sm transition active:cursor-grabbing ${
                           selectedBun || qty > 0
-                            ? 'border-[#D9381E] bg-[#FCE8E3]'
-                            : 'border-black/10 bg-[#FAF6F0] hover:border-black/30'
+                            ? "border-[#D9381E] bg-[#FCE8E3]"
+                            : "border-black/10 bg-[#FAF6F0] hover:border-black/30"
                         }`}
                       >
                         <IngredientThumb id={ing.id} />
@@ -316,17 +408,25 @@ export function BurgerBuilder({
                         )}
                       </button>
 
-                      <div className="line-clamp-1 text-[11px] font-extrabold text-[#161210]">{ing.name}</div>
+                      <div className="line-clamp-1 text-[11px] font-extrabold text-[#161210]">
+                        {ing.name}
+                      </div>
                       <div className="flex h-6 items-center gap-1.5">
-                        <span dir="ltr" className="text-[10px] font-bold text-black/50 tabular-nums">
-                          {ing.price === 0 ? 'مجاني' : `+${ing.price.toLocaleString('en-US')}`}
+                        <span
+                          dir="ltr"
+                          className="text-[10px] font-bold text-black/50 tabular-nums"
+                        >
+                          {ing.price === 0
+                            ? "مجاني"
+                            : `+${ing.price.toLocaleString("en-US")}`}
                         </span>
                         {qty > 0 && (
                           <button
                             type="button"
                             aria-label={`حذف ${ing.name}`}
                             onClick={() => {
-                              playFoley('remove');
+                              playFoley("remove");
+                              warn("");
                               setSealed(false);
                               onRemoveLastOf(ing.id);
                             }}
@@ -344,7 +444,9 @@ export function BurgerBuilder({
               {/* Active layer mini strip so user always sees exact stack order */}
               {layers.length > 0 && (
                 <div className="mt-6 rounded-2xl bg-[#FAF6F0] p-3.5">
-                  <div className="mb-2 text-[11px] font-bold text-black/50">الطبقات المختارة حالياً (من الأسفل للأعلى):</div>
+                  <div className="mb-2 text-[11px] font-bold text-black/50">
+                    الطبقات المختارة حالياً (من الأسفل للأعلى):
+                  </div>
                   <div className="flex flex-wrap gap-1.5">
                     {layers.map((l) => {
                       const m = INGREDIENT_MAP.get(l.id);
@@ -354,13 +456,17 @@ export function BurgerBuilder({
                           key={l.uid}
                           type="button"
                           onClick={() => {
-                            playFoley('remove');
+                            playFoley("remove");
+                            warn("");
                             setSealed(false);
                             onRemoveLastOf(l.id);
                           }}
                           className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-2.5 py-1 text-[11px] font-bold transition hover:border-red-400 hover:text-red-600"
                         >
-                          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: m.color }} />
+                          <span
+                            className="h-2 w-2 rounded-full"
+                            style={{ backgroundColor: m.color }}
+                          />
                           {m.name} ×
                         </button>
                       );
@@ -377,7 +483,8 @@ export function BurgerBuilder({
                   <button
                     type="button"
                     onClick={() => {
-                      playFoley('tap');
+                      playFoley("tap");
+                      warn("");
                       setSealed(false);
                       onReset();
                     }}
@@ -388,11 +495,11 @@ export function BurgerBuilder({
                   <button
                     type="button"
                     onClick={() => {
-                      playFoley('pop');
+                      playFoley("pop");
                       setCartOpen(true);
                     }}
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-full py-3.5 text-sm font-black text-white shadow-lg transition hover:brightness-110"
-                    style={{ backgroundColor: 'var(--accent)' }}
+                    style={{ backgroundColor: "var(--accent)" }}
                   >
                     <ShoppingBag className="h-4 w-4" />
                     شوف السلة الآن
@@ -401,13 +508,17 @@ export function BurgerBuilder({
               ) : (
                 <button
                   type="button"
+                  data-cart="burger"
                   onClick={handleAddOrder}
                   className="inline-flex w-full items-center justify-center gap-2.5 rounded-full py-4 text-sm font-black text-white shadow-xl transition hover:brightness-110 active:scale-[0.98]"
-                  style={{ backgroundColor: proteinCount === 0 ? '#A89F96' : 'var(--accent)' }}
+                  style={{
+                    backgroundColor:
+                      proteinCount === 0 ? "#A89F96" : "var(--accent)",
+                  }}
                 >
                   <ShoppingBag className="h-4 w-4" />
                   {proteinCount === 0 ? (
-                    'اختار قطعة لحم أو دجاج واحدة على الأقل'
+                    "اختار الحشوة أولاً"
                   ) : (
                     <>
                       <span>أضف للسلة —</span>
