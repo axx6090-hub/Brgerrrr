@@ -38,15 +38,7 @@ export function BurgerStudio() {
 
   const [version, refresh] = useState(0);
   const [bunId, setBunId] = useState("bun-brioche");
-  const [layers, setLayers] = useState<BurgerLayerEntry[]>([
-    { uid: "init-1", id: "veg-rings" },
-    { uid: "init-2", id: "patty-iraqi" },
-    { uid: "init-3", id: "cheese-cheddar" },
-    { uid: "init-4", id: "sauce-dynamite" },
-    { uid: "init-5", id: "veg-jalapeno" },
-    { uid: "init-6", id: "veg-tomato" },
-    { uid: "init-7", id: "veg-lettuce" },
-  ]);
+  const [layers, setLayers] = useState<BurgerLayerEntry[]>([]);
   const [slide, show] = useState(0);
   const featured = FIXED_BURGERS[slide - 1];
   const changeSlide = (step: number) => {
@@ -121,6 +113,13 @@ export function BurgerStudio() {
         : "smooth",
       block: "start",
     });
+  };
+
+  const startEmpty = () => {
+    refresh((n) => n + 1);
+    setBunId("bun-brioche");
+    setLayers([]);
+    requestAnimationFrame(scrollToBuilder);
   };
 
   const loadPresetIntoBuilder = (preset: FixedBurgerPreset) => {
@@ -212,7 +211,7 @@ export function BurgerStudio() {
             <ShimmerButton
               background="var(--accent)"
               onClick={() =>
-                featured ? loadPresetIntoBuilder(featured) : scrollToBuilder()
+                featured ? loadPresetIntoBuilder(featured) : startEmpty()
               }
             >
               {featured ? "عدّل عليه" : "اصنع برگرك"}
@@ -330,7 +329,7 @@ export function BurgerStudio() {
             </div>
             <button
               type="button"
-              onClick={scrollToBuilder}
+              onClick={startEmpty}
               className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-xs font-extrabold transition hover:border-black/40"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
