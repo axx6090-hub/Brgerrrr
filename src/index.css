@@ -110,11 +110,40 @@ h1, h2, h3, .font-display {
     inset 0 -4px 10px rgba(0, 0, 0, 0.65);
 }
 
+/* Live organic rising steam/smoke plumes for hot food photography */
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 14px, 0) scale(0.75, 0.7);
+  }
+  28% {
+    opacity: var(--steam-opacity, 0.42);
+  }
+  68% {
+    opacity: calc(var(--steam-opacity, 0.42) * 0.65);
+    transform: translate3d(calc(-50% + var(--steam-drift, 14px)), -58px, 0) scale(1.25, 1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% - var(--steam-drift, 14px) * 0.5), -118px, 0) scale(1.65, 1.75);
+  }
+}
+.steam-plume {
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 42%, transparent 74%);
+  filter: blur(11px);
+  animation: steam-rise 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 /* Respect reduced motion globally */
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
-  .animate-spin-slow {
+  .animate-spin-slow,
+  .steam-plume {
     animation: none !important;
+  }
+  .steam-plume {
+    display: none;
   }
   .scroll-progress-bar {
     display: none;

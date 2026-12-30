@@ -11,10 +11,15 @@ import {
   type ApparelItem,
   type ApparelSize,
 } from './data';
-import { GarmentSVG } from './GarmentSVG';
 import { formatIQD } from '../../shared/pricing';
 import { useAppStore } from '../../shared/store';
 import { playFoley } from '../../shared/foley';
+
+function getHoodiePhoto(colorId: string): string {
+  const valid = ['ink', 'cobalt', 'forest', 'ash', 'oat', 'wine'];
+  const key = valid.includes(colorId) ? colorId : 'ink';
+  return `./assets/hoodies/hoodie-${key}.jpg`;
+}
 
 export function ApparelStudio() {
   const addToCart = useAppStore((s) => s.addToCart);
@@ -38,7 +43,6 @@ export function ApparelStudio() {
   const activeColor = COLORWAYS.find((c) => c.id === selectedColorId) || COLORWAYS[0];
   const focusedItem = visibleItems.find((i) => i.id === focusedId) || visibleItems[0];
 
-  // Offday pendulum physics driven by rail scroll velocity!
   const handleRailScroll = () => {
     const el = railRef.current;
     if (!el) return;
@@ -53,7 +57,6 @@ export function ApparelStudio() {
     }
   };
 
-  // Two-tap reveal: tap 1 faces forward, tap 2 opens 360° modal!
   const handleGarmentTap = (item: ApparelItem) => {
     if (focusedId !== item.id) {
       playFoley('hanger');
@@ -69,7 +72,6 @@ export function ApparelStudio() {
     setModalItem(item);
   };
 
-  // Pointer-capture 360° swipe-to-turn inside modal
   const onTurnStart = (e: React.PointerEvent) => {
     dragStart.current = { x: e.clientX, startAngle: angleDeg };
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -119,7 +121,6 @@ export function ApparelStudio() {
   return (
     <section className="min-h-[82dvh] px-4 pb-12 pt-24 md:px-8 md:pt-28">
       <div className="mx-auto max-w-7xl">
-        {/* Editorial Header */}
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-black/10 pb-6">
           <div>
             <div dir="ltr" className="inline-block font-mono text-xs font-bold tracking-widest text-black/45">
@@ -129,7 +130,7 @@ export function ApparelStudio() {
               خزانة الأزياء <span dir="ltr" className="inline-block">360°</span>
             </h1>
             <p className="mt-2 text-sm text-[#5E554D]">
-              اسحب الكنتور يمين ويسار — أول لمسة تفتر القطعة لك، اللمسة الثانية تفتح القياسات (S → 3XL) وتبديل الألوان والدوران الكامل.
+              تصوير أزياء حقيقي 100% بخامة قطن ثقيل على علاكة خشب — اسحب الكنتور بتأرجح بندول حقيقي، واضغط مرتين لتجربة القياسات (S → 3XL) وتبديل الألوان!
             </p>
           </div>
 
@@ -145,7 +146,7 @@ export function ApparelStudio() {
                 className={`shrink-0 rounded-full px-4 py-2 text-xs font-extrabold transition ${
                   filterCat === c.id
                     ? 'bg-[#18181B] text-white shadow'
-                    : 'bg-white text-black/70 border border-black/10 hover:border-black/30'
+                    : 'border border-black/10 bg-white text-black/70 hover:border-black/30'
                 }`}
               >
                 {c.label}
@@ -154,50 +155,47 @@ export function ApparelStudio() {
           </div>
         </div>
 
-        {/* === HANGING CLOSET RAIL ("كنتور") WITH PENDULUM SWING === */}
+        {/* === HANGING CLOSET RAIL WITH 100% REAL HEAVYWEIGHT FLEECE PHOTOS === */}
         <div className="relative mt-10 rounded-[2rem] border border-black/10 bg-white px-4 pb-8 pt-10 shadow-sm md:px-8">
-          {/* Continuous Metal Hanging Rod */}
-          <div className="pointer-events-none absolute inset-x-4 top-[50px] h-2 rounded-full bg-gradient-to-b from-zinc-300 via-zinc-500 to-zinc-700 shadow-md md:inset-x-8" />
+          <div className="pointer-events-none absolute inset-x-4 top-[78px] h-2 rounded-full bg-gradient-to-b from-zinc-300 via-zinc-500 to-zinc-700 shadow-md md:inset-x-8" />
 
           <div
             ref={railRef}
             onScroll={handleRailScroll}
-            className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-4 pt-1 md:gap-10"
+            className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 pt-1 md:gap-8"
           >
             {visibleItems.map((item) => {
-              const cw = COLORWAYS.find((c) => c.id === item.defaultColorId) || COLORWAYS[0];
               const isFocused = focusedId === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => handleGarmentTap(item)}
-                  className="group relative flex w-[180px] shrink-0 snap-center flex-col items-center focus:outline-none sm:w-[205px]"
+                  className="group relative flex w-[195px] shrink-0 snap-center flex-col items-center focus:outline-none sm:w-[225px]"
                 >
-                  {/* Hanging pendulum wrapper anchored to hanger hook! */}
                   <motion.div
                     animate={{
                       rotateZ: swingDeg,
-                      rotateY: isFocused ? 0 : -26,
-                      scale: isFocused ? 1.08 : 0.9,
+                      rotateY: isFocused ? 0 : -18,
+                      scale: isFocused ? 1.07 : 0.92,
                       y: isFocused ? -4 : 6,
                     }}
                     transition={{ type: 'spring', stiffness: 180, damping: 16 }}
-                    className="w-full origin-top"
+                    className="perspective-stage relative w-full origin-top"
                   >
-                    {/* Tan hanging price tag */}
-                    <span className="absolute right-6 top-9 z-10 rotate-6 rounded-sm border border-amber-900/20 bg-[#EFE4CE] px-2 py-0.5 text-[10px] font-black text-stone-800 shadow">
+                    <span className="absolute right-6 top-16 z-10 rotate-6 rounded-sm border border-amber-900/20 bg-[#EFE4CE] px-2 py-0.5 text-[10px] font-black text-stone-800 shadow">
                       {Math.round(item.price / 1000)}k
                     </span>
 
-                    <GarmentSVG
-                      category={item.category}
-                      colorway={cw}
-                      angleDeg={isFocused ? 0 : 24}
+                    <img
+                      src={getHoodiePhoto(item.defaultColorId)}
+                      alt={item.name}
+                      draggable={false}
+                      className="block aspect-[3/4] w-full select-none object-contain mix-blend-multiply"
                     />
                   </motion.div>
 
-                  <div className="mt-4 text-center">
+                  <div className="mt-2 text-center">
                     <div
                       className={`font-ui text-sm font-extrabold transition ${
                         isFocused ? 'text-[#18181B]' : 'text-black/45'
@@ -223,11 +221,12 @@ export function ApparelStudio() {
             })}
           </div>
 
-          {/* Focused summary bar below rail (Offday parity) */}
           {focusedItem && (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-5">
               <div>
-                <span dir="ltr" className="inline-block font-mono text-[11px] font-bold text-black/45">{focusedItem.code}</span>
+                <span dir="ltr" className="inline-block font-mono text-[11px] font-bold text-black/45">
+                  {focusedItem.code}
+                </span>
                 <div className="font-display text-lg font-black">{focusedItem.name}</div>
                 <div className="text-xs text-[#5E554D]">{focusedItem.fabric}</div>
               </div>
@@ -242,7 +241,9 @@ export function ApparelStudio() {
                 }}
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#18181B] px-6 py-3 text-xs font-black text-white shadow-lg transition hover:scale-105"
               >
-                <span>افتح القياسات والألوان <span dir="ltr" className="inline-block">360°</span></span>
+                <span>
+                  افتح القياسات والألوان <span dir="ltr" className="inline-block">360°</span>
+                </span>
                 <Rotate3d className="h-4 w-4 shrink-0" />
               </button>
             </div>
@@ -250,7 +251,7 @@ export function ApparelStudio() {
         </div>
       </div>
 
-      {/* === 360° PRODUCT DETAIL MODAL (S → 3XL + COLORWAYS + VISUAL SIZE SCALING!) === */}
+      {/* === 360° REAL PHOTO DETAIL MODAL (S → 3XL + 6 REAL COLORWAYS + VISUAL SCALE!) === */}
       <AnimatePresence>
         {modalItem && (
           <>
@@ -270,7 +271,6 @@ export function ApparelStudio() {
               transition={{ type: 'spring', stiffness: 320, damping: 28 }}
               className="fixed inset-4 z-50 m-auto flex max-h-[90dvh] max-w-4xl flex-col overflow-hidden rounded-[2rem] bg-[#FAF9F6] shadow-2xl md:grid md:grid-cols-12"
             >
-              {/* Close */}
               <button
                 type="button"
                 aria-label="إغلاق"
@@ -280,9 +280,8 @@ export function ApparelStudio() {
                 <X className="h-5 w-5" />
               </button>
 
-              {/* Left: 360° Draggable Turntable + Color Swatches */}
-              <div className="relative flex flex-col items-center justify-center bg-[#F0EDE6] px-6 py-8 md:col-span-6">
-                {/* Vertical colorway swatch column (Offday signature!) */}
+              {/* Real Photo 3D Turntable + Vertical Swatches */}
+              <div className="perspective-stage relative flex flex-col items-center justify-center bg-white px-6 py-6 md:col-span-6">
                 <div className="absolute right-4 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2.5">
                   {COLORWAYS.map((cw) => (
                     <button
@@ -296,7 +295,7 @@ export function ApparelStudio() {
                       className={`h-7 w-7 rounded-full border-2 shadow transition ${
                         selectedColorId === cw.id
                           ? 'scale-110 border-[#18181B] ring-2 ring-white'
-                          : 'border-white/80 hover:scale-105'
+                          : 'border-black/15 hover:scale-105'
                       }`}
                       style={{ backgroundColor: cw.hex }}
                     />
@@ -306,44 +305,46 @@ export function ApparelStudio() {
                   </span>
                 </div>
 
-                {/* Drag area for 360° rotation */}
                 <div
                   onPointerDown={onTurnStart}
                   onPointerMove={onTurnMove}
                   onPointerUp={onTurnEnd}
                   onPointerCancel={onTurnEnd}
-                  className="touch-none-drag flex w-56 cursor-grab items-center justify-center active:cursor-grabbing sm:w-64"
+                  className="touch-none-drag flex w-60 cursor-grab items-center justify-center active:cursor-grabbing sm:w-72"
                 >
-                  <motion.div
-                    animate={{ scale: SIZE_SPECS[selectedSize].scale }}
-                    transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                    className="w-full"
-                  >
-                    <GarmentSVG
-                      category={modalItem.category}
-                      colorway={activeColor}
-                      angleDeg={angleDeg}
-                    />
-                  </motion.div>
+                  <motion.img
+                    key={selectedColorId}
+                    src={getHoodiePhoto(selectedColorId)}
+                    alt={`${modalItem.name} - ${activeColor.name}`}
+                    draggable={false}
+                    initial={{ opacity: 0.7 }}
+                    animate={{
+                      opacity: 1,
+                      rotateY: angleDeg,
+                      scale: SIZE_SPECS[selectedSize].scale,
+                    }}
+                    transition={{ type: 'spring', stiffness: 210, damping: 22 }}
+                    className="block aspect-[3/4] w-full select-none object-contain"
+                  />
                 </div>
 
-                <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-bold text-[#18181B] shadow-sm">
+                <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#F4F2ED] px-3.5 py-1.5 text-[11px] font-bold text-[#18181B] shadow-sm">
                   <Rotate3d className="h-3.5 w-3.5" />
                   {viewLabel}
                 </div>
               </div>
 
-              {/* Right: Details + S..3XL Measurements + Bag Button */}
-              <div className="flex flex-col justify-between overflow-y-auto p-6 md:col-span-6 md:p-8">
+              <div className="flex flex-col justify-between overflow-y-auto bg-[#F4F2ED] p-6 md:col-span-6 md:p-8">
                 <div>
-                  <span dir="ltr" className="inline-block font-mono text-xs font-bold text-black/45">{modalItem.code}</span>
+                  <span dir="ltr" className="inline-block font-mono text-xs font-bold text-black/45">
+                    {modalItem.code}
+                  </span>
                   <h2 className="mt-1 font-display text-2xl font-black">{modalItem.name}</h2>
                   <div className="mt-1 font-display text-xl font-black tabular-nums" style={{ color: '#2563EB' }}>
                     {formatIQD(modalItem.price)}
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[#5E554D]">{modalItem.fabric}</p>
 
-                  {/* Size Selector: S, M, L, XL, 2XL, 3XL */}
                   <div className="mt-6">
                     <div className="mb-2 flex items-center justify-between text-xs font-bold">
                       <span>القياس (S → 3XL)</span>

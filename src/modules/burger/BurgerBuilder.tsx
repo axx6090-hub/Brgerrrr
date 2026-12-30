@@ -191,8 +191,8 @@ export function BurgerBuilder({
 
         {/* Main Split Layout — min-w-0 prevents mobile horizontal grid blowout! */}
         <div className="grid min-w-0 lg:grid-cols-12">
-          {/* 3D PLATE STAGE */}
-          <div className="studio-grain min-w-0 flex flex-col items-center justify-between border-b border-black/10 bg-[#FCF9F4] px-4 pb-6 pt-5 lg:col-span-5 lg:border-b-0 lg:border-l lg:p-7">
+          {/* 3D PLATE STAGE — Real matte slate plate + real burger PNGs + live hot steam! */}
+          <div className="min-w-0 flex flex-col items-center justify-between border-b border-black/10 bg-[#EFE9DE] px-4 pb-6 pt-6 lg:col-span-5 lg:border-b-0 lg:border-l lg:p-7">
             <div className="flex w-full items-center justify-between gap-2 text-xs font-bold">
               <span
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-white shadow"

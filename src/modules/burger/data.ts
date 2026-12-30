@@ -18,6 +18,7 @@ export interface FixedBurgerPreset {
   tagline: string;
   calories: string;
   badge?: string;
+  photo: string; // Real commercial studio photograph!
   bunId: string;
   layers: string[]; // Exact ingredient ids (single source of truth!)
 }
@@ -85,8 +86,9 @@ export const FIXED_BURGERS: FixedBurgerPreset[] = [
     tagline: 'لحم عراقي مزدوج + جبن تشيدر + حلقات بصل + مايو باربكيو',
     calories: '780 سعرة',
     badge: 'الأكثر طلباً',
+    photo: './assets/sig-baghdad.jpg',
     bunId: 'bun-pretzel',
-    layers: ['patty-iraqi', 'cheese-cheddar', 'patty-iraqi', 'cheese-american', 'sauce-bbq', 'veg-rings', 'veg-pickles'],
+    layers: ['patty-iraqi', 'cheese-cheddar', 'patty-iraqi', 'sauce-bbq', 'veg-rings', 'veg-pickles'],
   },
   {
     id: 'sig-classic',
@@ -94,8 +96,9 @@ export const FIXED_BURGERS: FixedBurgerPreset[] = [
     tagline: 'لحم مشوي على الفحم + أمريكي + خس وطماطم ومخلل + صلصة كلاسيك',
     calories: '590 سعرة',
     badge: 'كلاسيك',
+    photo: './assets/sig-classic.jpg',
     bunId: 'bun-sesame',
-    layers: ['veg-lettuce', 'patty-iraqi', 'cheese-american', 'veg-tomato', 'veg-pickles', 'sauce-classic'],
+    layers: ['veg-lettuce', 'patty-iraqi', 'cheese-american', 'veg-tomato', 'sauce-classic'],
   },
   {
     id: 'sig-dynamite',
@@ -103,8 +106,9 @@ export const FIXED_BURGERS: FixedBurgerPreset[] = [
     tagline: 'صدر دجاج ذهبي مقرمش + هالابينو + كول سلو + صلصة ديناميت حارة',
     calories: '680 سعرة',
     badge: 'حار',
+    photo: './assets/sig-dynamite.jpg',
     bunId: 'bun-brioche',
-    layers: ['veg-lettuce', 'patty-crispy', 'cheese-cheddar', 'sauce-dynamite', 'veg-coleslaw', 'veg-jalapeno'],
+    layers: ['veg-lettuce', 'patty-crispy', 'cheese-cheddar', 'sauce-dynamite', 'veg-jalapeno'],
   },
   {
     id: 'sig-truffle',
@@ -112,6 +116,7 @@ export const FIXED_BURGERS: FixedBurgerPreset[] = [
     tagline: 'لحم عراقي + جبن سويسري مثقب + بصل أحمر + صلصة ترافل غنية',
     calories: '650 سعرة',
     badge: 'شيف',
+    photo: './assets/sig-truffle.jpg',
     bunId: 'bun-brioche',
     layers: ['patty-iraqi', 'cheese-swiss', 'sauce-truffle', 'veg-onion', 'veg-lettuce'],
   },
@@ -121,8 +126,9 @@ export const FIXED_BURGERS: FixedBurgerPreset[] = [
     tagline: 'طبقتين سماش مقرمش + دبل جبن + بيض مقلي + صلصة تشيدر',
     calories: '740 سعرة',
     badge: 'مقرمش',
+    photo: './assets/sig-smash.jpg',
     bunId: 'bun-potato',
-    layers: ['patty-smash', 'cheese-american', 'patty-smash', 'cheese-cheddar', 'sauce-cheddar', 'veg-egg'],
+    layers: ['patty-smash', 'cheese-american', 'patty-smash', 'sauce-cheddar', 'veg-egg'],
   },
   {
     id: 'sig-green',
@@ -130,8 +136,9 @@ export const FIXED_BURGERS: FixedBurgerPreset[] = [
     tagline: 'دجاج مشوي بالأعشاب + أفوكادو + طماطم + رانش داخل لفافة خس',
     calories: '410 سعرة',
     badge: 'صحي',
+    photo: './assets/sig-green.jpg',
     bunId: 'bun-lettuce',
-    layers: ['patty-grilled', 'cheese-swiss', 'veg-avocado', 'veg-tomato', 'sauce-ranch'],
+    layers: ['patty-grilled', 'veg-tomato', 'veg-lettuce', 'sauce-ranch'],
   },
 ];
 
