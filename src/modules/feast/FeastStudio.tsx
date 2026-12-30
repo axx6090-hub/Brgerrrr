@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Flame, Minus, Plus, ShoppingBag, UtensilsCrossed } from 'lucide-react';
 import { SteamEffect } from '../../shared/SteamEffect';
 import { PriceTicker } from '../../shared/PriceTicker';
@@ -179,6 +179,28 @@ export function FeastStudio() {
               />
               <SteamEffect intensity="heavy" />
             </motion.div>
+
+            {/* Live orbiting side bowls around the brass platter as user adds extras! */}
+            <AnimatePresence>
+              {TRAY_EXTRAS.filter((e) => (extraQty[e.id] || 0) > 0).map((ex, idx) => (
+                <motion.div
+                  key={ex.id}
+                  initial={{ scale: 0, opacity: 0, y: 12 }}
+                  animate={{ scale: 1, opacity: 1, y: 0 }}
+                  exit={{ scale: 0, opacity: 0 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 20 }}
+                  className="pointer-events-none hidden sm:flex absolute items-center gap-1.5 rounded-full border border-white/20 bg-[#161210]/90 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-xl backdrop-blur"
+                  style={{
+                    top: `${12 + (idx % 3) * 32}%`,
+                    [idx < 3 ? 'right' : 'left']: '-18px',
+                  }}
+                >
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: ex.color }} />
+                  <span>{ex.name}</span>
+                  <span dir="ltr" className="text-amber-300">{extraQty[ex.id]}×</span>
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
         </div>
       </motion.div>
