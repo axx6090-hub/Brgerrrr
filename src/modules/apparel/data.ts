@@ -1,4 +1,4 @@
-export type ApparelCategory = 'hoodie';
+export type ApparelCategory = 'hoodie' | 'pants' | 'dress';
 
 export type ApparelSize = 'S' | 'M' | 'L' | 'XL' | '2XL' | '3XL';
 
