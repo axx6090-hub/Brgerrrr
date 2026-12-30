@@ -31,7 +31,7 @@ import { playFoley } from "../../shared/foley";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-export function BurgerStudio() {
+function BurgerHome() {
   const scope = useRef<HTMLDivElement>(null);
   const heroTiltRef = useRef<HTMLDivElement>(null);
   const addToCart = useAppStore((s) => s.addToCart);
@@ -440,4 +440,12 @@ export function BurgerStudio() {
   );
 }
 
-export default BurgerStudio;
+import Wraps from "./Wraps";
+export default function BurgerStudio() {
+  return (
+    <Wraps>
+      <BurgerHome />
+    </Wraps>
+  );
+}
+export { BurgerHome };
