@@ -11,7 +11,7 @@ import {
   type FixedBurgerPreset,
 } from './data';
 import { BurgerStage3D } from './BurgerStage3D';
-import { BurgerLayerArt, BunTopArt } from './BurgerVisuals';
+import { IngredientThumb } from './BurgerVisuals';
 import { BurgerBuilder, makeLayerUid, type BurgerLayerEntry } from './BurgerBuilder';
 import { formatIQD } from '../../shared/pricing';
 import { useAppStore } from '../../shared/store';
@@ -46,14 +46,15 @@ export function BurgerStudio() {
           ease: 'power3.out',
         });
         gsap.from('.fixed-burger-card', {
-          y: 30,
+          y: 26,
           opacity: 0,
           duration: 0.55,
-          stagger: 0.07,
+          stagger: 0.06,
           ease: 'power2.out',
+          immediateRender: false,
           scrollTrigger: {
             trigger: '#fixed-burgers-menu',
-            start: 'top 82%',
+            start: 'top 92%',
             once: true,
           },
         });
@@ -128,9 +129,9 @@ export function BurgerStudio() {
               6 برجر ثابتة · + اصنع بنفسك 3D
             </div>
 
-            <h1 className="hero-word mt-4 font-display text-[clamp(2.4rem,5.2vw,4rem)] font-black leading-[1.08] tracking-tight text-[#161210]">
+            <h1 className="hero-word mt-4 font-display text-[clamp(2.3rem,5vw,3.9rem)] font-black leading-[1.3] tracking-tight text-[#161210]">
               اصنع بنفسك
-              <span className="block" style={{ color: 'var(--accent)' }}>
+              <span className="mt-1 block" style={{ color: 'var(--accent)' }}>
                 برجرك الطاير!
               </span>
             </h1>
@@ -171,18 +172,18 @@ export function BurgerStudio() {
               exploded={heroExploded}
               className="w-full"
             />
-            <span className="mt-2 rounded-full bg-black/5 px-3 py-1 text-[11px] font-bold text-black/50">
+            <span className="mt-5 rounded-full bg-black/5 px-3.5 py-1.5 text-[11px] font-bold text-black/55">
               مرّر أصبعك أو الماوس لتدوير البرجر 3D
             </span>
           </div>
 
           {/* Column 3: 10 ANIMATED GRAPHIC DISCS ("وعشرة رسوم بصفها") */}
-          <div className="lg:col-span-4">
+          <div className="min-w-0 lg:col-span-4">
             <div className="mb-3 flex items-center justify-between text-xs font-bold text-black/55">
               <span>10 رسوم تفاعلية — اضغط أي وحدة تضيفها</span>
-              <span className="font-mono text-[10px]">10 / 10</span>
+              <span dir="ltr" className="font-mono text-[10px]">10 / 10</span>
             </div>
-            <div className="grid grid-cols-5 gap-2.5 sm:grid-cols-5 lg:grid-cols-2 xl:grid-cols-2">
+            <div className="grid grid-cols-5 gap-2 lg:grid-cols-2">
               {HERO_TEN_GRAPHICS.map((g, idx) => (
                 <button
                   key={g.id}
@@ -202,12 +203,12 @@ export function BurgerStudio() {
                     animationDelay: `${idx * 0.25}s`,
                     ['--tilt' as string]: `${(idx % 2 === 0 ? -1 : 1) * 2}deg`,
                   }}
-                  className="animate-float-slow group flex flex-col items-center gap-1 rounded-2xl border border-black/10 bg-white/90 p-2 shadow-sm transition hover:scale-105 hover:border-[#D9381E]/50 hover:shadow-md lg:flex-row lg:gap-2.5 lg:px-3"
+                  className="animate-float-slow group flex h-full min-h-[76px] flex-col items-center justify-center gap-1 rounded-2xl border border-black/10 bg-white/95 p-2 shadow-sm transition hover:scale-105 hover:border-[#D9381E]/50 hover:shadow-md lg:min-h-[56px] lg:flex-row lg:justify-start lg:gap-2.5 lg:px-3"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FAF6F0]">
-                    {g.ingId.startsWith('bun-') ? <BunTopArt id={g.ingId} /> : <BurgerLayerArt id={g.ingId} />}
+                    <IngredientThumb id={g.ingId} />
                   </div>
-                  <span className="text-center text-[10px] font-extrabold text-[#161210] lg:text-right lg:text-xs">
+                  <span className="line-clamp-2 text-center text-[9.5px] font-extrabold leading-tight text-[#161210] lg:text-right lg:text-xs">
                     {g.label}
                   </span>
                 </button>
@@ -258,7 +259,7 @@ export function BurgerStudio() {
                       <span className="text-black/45">{burger.calories}</span>
                     </div>
 
-                    <div className="studio-grain my-3 flex items-center justify-center rounded-2xl bg-[#FAF6F0] px-2 py-2">
+                    <div className="studio-grain my-3 flex min-h-[196px] items-center justify-center rounded-2xl bg-[#FAF6F0] px-3 py-5">
                       <BurgerStage3D
                         bunId={burger.bunId}
                         layers={burger.layers.map((id, idx) => ({ uid: `${burger.id}-${idx}`, id }))}

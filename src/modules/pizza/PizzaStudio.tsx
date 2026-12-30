@@ -12,20 +12,17 @@ import { PriceTicker } from '../../shared/PriceTicker';
 import { useAppStore } from '../../shared/store';
 import { playFoley } from '../../shared/foley';
 
-// Deterministic polar coordinates so toppings distribute evenly with natural look
-const RING_COORDS = [
-  [0, -72],
-  [54, -48],
-  [74, 6],
-  [48, 56],
-  [-4, 72],
-  [-56, 52],
-  [-74, -4],
-  [-46, -54],
-  [0, -28],
-  [30, 14],
-  [-28, 18],
-];
+// Distinct multi-ring scatter coordinates per topping type (fills center + mid + outer pie — zero bullseye!)
+const TOPPING_SCATTERS: Record<string, [number, number][]> = {
+  'pt-pepperoni': [[-36, -54], [42, -46], [62, 16], [18, 62], [-48, 44], [-64, -8], [0, -8], [26, 20], [-22, 16]],
+  'pt-chicken': [[-16, -64], [52, -24], [44, 42], [-24, 62], [-60, 14], [-40, -28], [16, -24], [-8, 28]],
+  'pt-mushroom': [[12, -62], [60, -8], [28, 48], [-38, 56], [-58, -22], [8, -26], [30, 8], [-22, -6]],
+  'pt-olive': [[32, -60], [66, 28], [-8, 68], [-58, 36], [-48, -42], [20, -10], [-26, 22], [2, 34]],
+  'pt-pepper': [[-28, -58], [58, -32], [54, 28], [-2, 58], [-56, 22], [-18, -16], [24, 18]],
+  'pt-jalapeno': [[2, -56], [48, -12], [22, 42], [-42, 46], [-54, -14], [12, 12], [-26, -28]],
+  'pt-basil': [[-12, -38], [34, -30], [32, 32], [-28, 28], [-4, 4], [56, 0], [-56, 4]],
+  'pt-tomato': [[-44, -38], [46, -42], [50, 38], [-40, 48], [6, -64], [6, 60], [-8, -2]],
+};
 
 export function PizzaStudio() {
   const addToCart = useAppStore((s) => s.addToCart);
@@ -136,9 +133,9 @@ export function PizzaStudio() {
           </div>
         </div>
 
-        <div className="grid overflow-hidden rounded-[2rem] border border-black/10 bg-white shadow-[0_30px_80px_-40px_rgba(22,18,16,0.28)] lg:grid-cols-12">
-          {/* STICKY SPINNING PIZZA STAGE */}
-          <div className="studio-grain sticky top-[68px] z-20 flex flex-col items-center justify-center border-b border-black/10 bg-[#FCF8F0]/95 p-6 backdrop-blur-md lg:static lg:col-span-6 lg:border-b-0 lg:border-l">
+        <div className="grid min-w-0 overflow-hidden rounded-[2rem] border border-black/10 bg-white shadow-[0_30px_80px_-40px_rgba(22,18,16,0.28)] lg:grid-cols-12">
+          {/* SPINNING PIZZA STAGE (non-sticky on mobile so it never covers dough controls!) */}
+          <div className="studio-grain min-w-0 flex flex-col items-center justify-center border-b border-black/10 bg-[#FCF8F0] px-5 pb-10 pt-6 lg:col-span-6 lg:border-b-0 lg:border-l">
             <div className="mb-3 flex w-full items-center justify-between text-xs font-bold">
               <span
                 className="rounded-full px-3.5 py-1.5 text-white shadow"
@@ -189,20 +186,18 @@ export function PizzaStudio() {
                   </g>
                 )}
 
-                {/* Radially placed Toppings */}
+                {/* Multi-ring scattered Toppings (full pie coverage, zero bullseye!) */}
                 {toppings.map((tId, groupIdx) => {
                   const opt = PIZZA_TOPPINGS.find((x) => x.id === tId);
                   if (!opt) return null;
-                  const rotOffset = groupIdx * 23;
-                  return RING_COORDS.slice(0, 8).map(([x, y], i) => {
-                    const rad = (rotOffset * Math.PI) / 180;
-                    const rx = x * Math.cos(rad) - y * Math.sin(rad);
-                    const ry = x * Math.sin(rad) + y * Math.cos(rad);
+                  const pts = TOPPING_SCATTERS[tId] || [];
+                  return pts.map(([rx, ry], i) => {
                     if (tId === 'pt-pepperoni' || tId === 'pt-tomato') {
                       return (
-                        <g key={`${tId}-${i}`} transform={`translate(${rx.toFixed(1)}, ${ry.toFixed(1)})`}>
-                          <circle r={tId === 'pt-pepperoni' ? 11 : 8} fill={opt.color} stroke={opt.accent} strokeWidth="1.5" />
-                          {tId === 'pt-pepperoni' && <circle cx="-3" cy="-2" r="1.5" fill="#FCA5A5" opacity="0.6" />}
+                        <g key={`${tId}-${i}`} transform={`translate(${rx}, ${ry})`}>
+                          <circle r={tId === 'pt-pepperoni' ? 11.5 : 8.5} fill={opt.color} stroke={opt.accent} strokeWidth="1.5" />
+                          {tId === 'pt-pepperoni' && <circle cx="-3" cy="-2" r="1.6" fill="#FCA5A5" opacity="0.65" />}
+                          {tId === 'pt-tomato' && <circle cx="-2" cy="-2" r="2" fill="#FEE2E2" opacity="0.7" />}
                         </g>
                       );
                     }
@@ -212,7 +207,7 @@ export function PizzaStudio() {
                           key={`${tId}-${i}`}
                           cx={rx}
                           cy={ry}
-                          r="6.5"
+                          r="6.2"
                           fill="none"
                           stroke="#111827"
                           strokeWidth="4"
@@ -225,8 +220,8 @@ export function PizzaStudio() {
                           key={`${tId}-${i}`}
                           cx={rx}
                           cy={ry}
-                          rx="10"
-                          ry="5"
+                          rx="11"
+                          ry="5.5"
                           fill={opt.color}
                           transform={`rotate(${i * 45 + groupIdx * 12} ${rx} ${ry})`}
                         />
@@ -238,11 +233,19 @@ export function PizzaStudio() {
                           key={`${tId}-${i}`}
                           cx={rx}
                           cy={ry}
-                          r="6"
+                          r="6.5"
                           fill="#BEF264"
                           stroke={opt.color}
                           strokeWidth="2.5"
                         />
+                      );
+                    }
+                    if (tId === 'pt-mushroom') {
+                      return (
+                        <g key={`${tId}-${i}`} transform={`translate(${rx}, ${ry}) rotate(${i * 40})`}>
+                          <path d="M-7 1 C-7 -7, 7 -7, 7 1 Z" fill="#D6D3D1" stroke="#78716C" strokeWidth="1" />
+                          <rect x="-2.5" y="1" width="5" height="6" rx="1.5" fill="#E7E5E4" />
+                        </g>
                       );
                     }
                     return (
@@ -274,11 +277,11 @@ export function PizzaStudio() {
           </div>
 
           {/* RIGHT CONTROLS */}
-          <div className="flex flex-col justify-between space-y-5 p-6 lg:col-span-6 lg:p-8">
+          <div className="flex min-w-0 flex-col justify-between space-y-5 p-5 sm:p-6 lg:col-span-6 lg:p-8">
             <div className="space-y-5">
               {/* Crust */}
               <div>
-                <h3 className="mb-2 text-xs font-extrabold text-black/55">1 · نوع العجينة</h3>
+                <h3 className="mb-2 text-xs font-extrabold text-black/55">أولاً · نوع العجينة</h3>
                 <div className="grid grid-cols-3 gap-2">
                   {PIZZA_CRUSTS.map((c) => (
                     <button
@@ -305,7 +308,7 @@ export function PizzaStudio() {
 
               {/* Sauce */}
               <div>
-                <h3 className="mb-2 text-xs font-extrabold text-black/55">2 · الصلصة</h3>
+                <h3 className="mb-2 text-xs font-extrabold text-black/55">ثانياً · الصلصة</h3>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {PIZZA_SAUCES.map((s) => (
                     <button
@@ -330,7 +333,7 @@ export function PizzaStudio() {
 
               {/* Cheese */}
               <div>
-                <h3 className="mb-2 text-xs font-extrabold text-black/55">3 · الجبن</h3>
+                <h3 className="mb-2 text-xs font-extrabold text-black/55">ثالثاً · الجبن</h3>
                 <div className="grid grid-cols-3 gap-2">
                   {PIZZA_CHEESES.map((ch) => (
                     <button
@@ -354,7 +357,7 @@ export function PizzaStudio() {
 
               {/* Toppings */}
               <div>
-                <h3 className="mb-2 text-xs font-extrabold text-black/55">4 · الإضافات (اضغط للتفعيل أو الإزالة)</h3>
+                <h3 className="mb-2 text-xs font-extrabold text-black/55">رابعاً · الإضافات (اضغط للتفعيل أو الإزالة)</h3>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {PIZZA_TOPPINGS.map((t) => {
                     const active = toppings.includes(t.id);
@@ -374,7 +377,7 @@ export function PizzaStudio() {
                           style={{ backgroundColor: t.color }}
                         />
                         <span className="text-[11px] font-extrabold">{t.name}</span>
-                        <span className="text-[10px] font-bold text-black/45 tabular-nums">
+                        <span dir="ltr" className="text-[10px] font-bold text-black/45 tabular-nums">
                           +{t.price.toLocaleString('en-US')}
                         </span>
                       </button>

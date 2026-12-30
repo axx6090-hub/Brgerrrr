@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Dices, Plus, RotateCcw, ShoppingBag, Trash2, X } from 'lucide-react';
+import { Dices, Plus, RotateCcw, ShoppingBag } from 'lucide-react';
 import { ICE_CAT_LABELS, ICE_ITEMS, calcIcePrice, type IceItem } from './data';
 import { PriceTicker } from '../../shared/PriceTicker';
 import { useAppStore } from '../../shared/store';
@@ -346,27 +346,31 @@ export function IceCreamStudio() {
                     {ICE_CAT_LABELS[activeItem.category]}
                   </div>
                   <div className="font-ui text-base font-black">{activeItem.name}</div>
-                  <div className="text-xs text-black/55 tabular-nums">
-                    +{activeItem.price.toLocaleString('en-US')} د.ع
-                    {activeQty > 0 && ` · داخل طلبك (${activeQty}×)`}
+                  <div className="flex items-center gap-1.5 text-xs text-black/55 tabular-nums">
+                    <span dir="ltr">+{activeItem.price.toLocaleString('en-US')}</span>
+                    <span>د.ع</span>
+                    {activeQty > 0 && (
+                      <span className="font-bold text-[#1B55E2]">
+                        · مضاف <span dir="ltr">({activeQty}×)</span>
+                      </span>
+                    )}
                   </div>
                 </div>
 
                 {activeQty > 0 && activeItem.category !== 'vessel' ? (
                   <button
                     type="button"
-                    aria-label="إزالة"
                     onClick={() => removeOne(activeItem)}
-                    className="flex h-12 w-12 items-center justify-center rounded-full bg-red-600 text-white shadow-lg transition hover:scale-105"
+                    className="rounded-full border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-extrabold text-red-600 transition hover:bg-red-600 hover:text-white"
                   >
-                    <X className="h-5 w-5" />
+                    إزالة واحدة
                   </button>
                 ) : (
                   <button
                     type="button"
                     aria-label="إضافة"
                     onClick={() => toggleItem(activeItem)}
-                    className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1B55E2] text-white shadow-lg transition hover:scale-105"
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1B55E2] text-white shadow-lg transition hover:scale-105"
                   >
                     <Plus className="h-5 w-5" />
                   </button>
@@ -392,52 +396,59 @@ export function IceCreamStudio() {
             </div>
           </div>
 
-          {/* RIGHT-EDGE VERTICAL THUMB WHEEL (CRUST signature!) */}
-          <div className="no-scrollbar max-h-[560px] overflow-y-auto border-r border-black/10 bg-[#F4F7FC] px-2 py-4">
-            <div className="flex flex-col items-center gap-3">
-              {ICE_ITEMS.map((item) => {
-                const qty = getItemQty(item);
-                const isSelected = activeId === item.id;
-                return (
-                  <div key={item.id} className="relative flex flex-col items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => (qty > 0 && item.category !== 'vessel' && item.category !== 'flavour' ? removeOne(item) : toggleItem(item))}
-                      className={`relative flex h-14 w-14 items-center justify-center rounded-full border-2 shadow-sm transition ${
-                        qty > 0 && item.category !== 'vessel'
-                          ? 'border-red-600 bg-red-600 text-white'
-                          : isSelected
-                            ? 'scale-105 border-[#1B55E2] bg-white ring-4 ring-[#1B55E2]/20'
-                            : 'border-black/10 bg-white hover:border-[#1B55E2]/60'
-                      }`}
-                    >
-                      {qty > 0 && item.category !== 'vessel' ? (
-                        <Trash2 className="h-5 w-5" />
-                      ) : (
+          {/* RIGHT-EDGE VERTICAL THUMB WHEEL — keeps true flavor color visible + small corner badge! */}
+          <div className="relative border-r border-black/10 bg-[#F4F7FC]">
+            <div className="no-scrollbar max-h-[560px] overflow-y-auto px-2 pb-10 pt-4">
+              <div className="flex flex-col items-center gap-3">
+                {ICE_ITEMS.map((item) => {
+                  const qty = getItemQty(item);
+                  const isSelected = activeId === item.id;
+                  return (
+                    <div key={item.id} className="relative flex flex-col items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          qty > 0 && item.category !== 'vessel' && item.category !== 'flavour'
+                            ? removeOne(item)
+                            : toggleItem(item)
+                        }
+                        className={`relative flex h-14 w-14 items-center justify-center rounded-full border-2 bg-white shadow-sm transition ${
+                          isSelected
+                            ? 'scale-105 border-[#1B55E2] ring-4 ring-[#1B55E2]/20'
+                            : qty > 0
+                              ? 'border-[#1B55E2]/80'
+                              : 'border-black/10 hover:border-[#1B55E2]/60'
+                        }`}
+                      >
                         <span
                           className="h-9 w-9 rounded-full border border-black/15 shadow-inner"
                           style={{ backgroundColor: item.color }}
                         />
-                      )}
 
-                      {qty > 0 && item.category !== 'vessel' && (
-                        <span className="absolute -left-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#161210] px-1 text-[9px] font-black text-white">
-                          {qty}×
-                        </span>
-                      )}
-                      {qty > 0 && item.category === 'vessel' && (
-                        <span className="absolute -left-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[9px] font-black text-white">
-                          ✓
-                        </span>
-                      )}
-                    </button>
-                    <span className="max-w-[84px] truncate text-center text-[9px] font-bold text-black/65">
-                      {item.name}
-                    </span>
-                  </div>
-                );
-              })}
+                        {qty > 0 && item.category !== 'vessel' && (
+                          <span
+                            dir="ltr"
+                            className="absolute -left-1 -top-1 flex h-5 min-w-[22px] items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-black text-white shadow"
+                          >
+                            {qty}×
+                          </span>
+                        )}
+                        {qty > 0 && item.category === 'vessel' && (
+                          <span className="absolute -left-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[9px] font-black text-white shadow">
+                            ✓
+                          </span>
+                        )}
+                      </button>
+                      <span className="max-w-[88px] truncate text-center text-[10px] font-bold text-black/75">
+                        {item.name}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
+            {/* Bottom scroll fade hint */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#F4F7FC] to-transparent" />
           </div>
         </div>
       </div>

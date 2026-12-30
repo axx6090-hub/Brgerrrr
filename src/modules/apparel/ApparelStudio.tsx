@@ -122,11 +122,11 @@ export function ApparelStudio() {
         {/* Editorial Header */}
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-black/10 pb-6">
           <div>
-            <div className="font-mono text-xs font-bold tracking-widest text-black/45">
+            <div dir="ltr" className="inline-block font-mono text-xs font-bold tracking-widest text-black/45">
               /// DROP 09 · HEAVYWEIGHT FLEECE · 470 GSM
             </div>
-            <h1 className="mt-1 font-display text-3xl font-black md:text-5xl">
-              خزانة الأزياء 360°
+            <h1 className="mt-2 font-display text-3xl font-black leading-[1.25] md:text-5xl">
+              خزانة الأزياء <span dir="ltr" className="inline-block">360°</span>
             </h1>
             <p className="mt-2 text-sm text-[#5E554D]">
               اسحب الكنتور يمين ويسار — أول لمسة تفتر القطعة لك، اللمسة الثانية تفتح القياسات (S → 3XL) وتبديل الألوان والدوران الكامل.
@@ -193,7 +193,7 @@ export function ApparelStudio() {
                     <GarmentSVG
                       category={item.category}
                       colorway={cw}
-                      angleDeg={isFocused ? 0 : 42}
+                      angleDeg={isFocused ? 0 : 24}
                     />
                   </motion.div>
 
@@ -227,7 +227,7 @@ export function ApparelStudio() {
           {focusedItem && (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-5">
               <div>
-                <span className="font-mono text-[11px] font-bold text-black/45">{focusedItem.code}</span>
+                <span dir="ltr" className="inline-block font-mono text-[11px] font-bold text-black/45">{focusedItem.code}</span>
                 <div className="font-display text-lg font-black">{focusedItem.name}</div>
                 <div className="text-xs text-[#5E554D]">{focusedItem.fabric}</div>
               </div>
@@ -240,10 +240,10 @@ export function ApparelStudio() {
                   setAngleDeg(0);
                   setModalItem(focusedItem);
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#18181B] px-6 py-3 text-xs font-black text-white shadow-lg transition hover:scale-105"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#18181B] px-6 py-3 text-xs font-black text-white shadow-lg transition hover:scale-105"
               >
-                افتح القياسات والألوان 360°
-                <Rotate3d className="h-4 w-4" />
+                <span>افتح القياسات والألوان <span dir="ltr" className="inline-block">360°</span></span>
+                <Rotate3d className="h-4 w-4 shrink-0" />
               </button>
             </div>
           )}
@@ -336,7 +336,7 @@ export function ApparelStudio() {
               {/* Right: Details + S..3XL Measurements + Bag Button */}
               <div className="flex flex-col justify-between overflow-y-auto p-6 md:col-span-6 md:p-8">
                 <div>
-                  <span className="font-mono text-xs font-bold text-black/45">{modalItem.code}</span>
+                  <span dir="ltr" className="inline-block font-mono text-xs font-bold text-black/45">{modalItem.code}</span>
                   <h2 className="mt-1 font-display text-2xl font-black">{modalItem.name}</h2>
                   <div className="mt-1 font-display text-xl font-black tabular-nums" style={{ color: '#2563EB' }}>
                     {formatIQD(modalItem.price)}

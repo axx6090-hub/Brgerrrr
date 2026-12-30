@@ -96,9 +96,9 @@ export function DrawerMenu() {
                       </span>
                       <span className="flex-1">
                         <span className="flex items-center gap-2 font-ui text-base font-extrabold">
-                          {theme.nameAr}
+                          <span className="leading-snug">{theme.nameAr}</span>
                           <span
-                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                            className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                               active ? 'bg-[#14110F] text-white' : 'bg-white/15 text-amber-300'
                             }`}
                           >
@@ -138,7 +138,7 @@ export function DrawerMenu() {
                 </span>
               </button>
               <div className="rounded-2xl bg-white/[0.04] px-4 py-3 text-[11px] leading-relaxed text-white/55">
-                كل قسم مبني كوحدة مستقلة داخل <span className="font-mono text-white/80">src/modules/</span> — تكدر تفصل البرجر أو الملابس بأي وقت لمستودع جيت هاب لحاله.
+                جميع الطلبات والأسعار تُحسب مباشرة داخل سلتك الموحدة مع إمكانية التعديل والإلغاء قبل التحضير.
               </div>
             </div>
           </motion.aside>

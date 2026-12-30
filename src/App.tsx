@@ -35,7 +35,7 @@ export function App() {
       <div className="scroll-progress-bar" />
 
       {/* Glass Sticky Header with 3-line Hamburger Menu (☰) in Corner */}
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-black/[0.08] bg-white/75 backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-black/[0.08] bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-3 px-4 md:px-8">
           {/* Right corner (RTL start): 3-Lines Hamburger Menu + Brand */}
           <div className="flex items-center gap-3">

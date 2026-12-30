@@ -392,17 +392,218 @@ export function BurgerLayerArt({ id, className = '' }: LayerArtProps) {
   }
 }
 
+/**
+ * Rich, recognizable volumetric circular icon art for builder discs & the 10 hero badges.
+ * Unlike flat side-view slices, these fill the circle with unmistakable food silhouettes!
+ */
 export function IngredientThumb({ id }: { id: string }) {
-  if (id.startsWith('bun-')) {
-    return (
-      <div className="flex h-10 w-10 items-center justify-center">
-        <BunTopArt id={id} />
-      </div>
-    );
+  switch (id) {
+    case 'bun-brioche':
+    case 'bun-sesame':
+    case 'bun-pretzel':
+    case 'bun-potato': {
+      const fill =
+        id === 'bun-pretzel' ? '#70381C' : id === 'bun-potato' ? '#EAA83E' : id === 'bun-sesame' ? '#D6892E' : '#E59A38';
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <circle cx="32" cy="32" r="24" fill={fill} />
+          <ellipse cx="26" cy="22" rx="10" ry="5" fill="white" opacity="0.24" />
+          {id === 'bun-pretzel' ? (
+            <g stroke="#F0D09E" strokeWidth="3.2" strokeLinecap="round">
+              <line x1="20" y1="22" x2="32" y2="34" />
+              <line x1="44" y1="22" x2="32" y2="34" />
+            </g>
+          ) : (
+            <g fill="#FFF4D6" opacity={id === 'bun-sesame' ? '0.96' : '0.55'}>
+              <ellipse cx="22" cy="28" rx="3" ry="1.6" transform="rotate(-20 22 28)" />
+              <ellipse cx="34" cy="20" rx="3" ry="1.6" transform="rotate(15 34 20)" />
+              <ellipse cx="42" cy="30" rx="3" ry="1.6" transform="rotate(25 42 30)" />
+              <ellipse cx="30" cy="38" rx="3" ry="1.6" transform="rotate(-10 30 38)" />
+              <ellipse cx="40" cy="42" rx="2.8" ry="1.5" transform="rotate(12 40 42)" />
+            </g>
+          )}
+        </svg>
+      );
+    }
+    case 'bun-lettuce':
+    case 'veg-lettuce':
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <path
+            d="M32 8 C42 6, 48 16, 54 22 C60 28, 52 38, 52 46 C46 54, 38 52, 32 56 C24 52, 16 56, 12 46 C10 38, 6 28, 12 20 C18 14, 24 8, 32 8Z"
+            fill="#66B836"
+            stroke="#3B7E1C"
+            strokeWidth="2"
+          />
+          <path d="M32 14 L32 48 M32 28 L20 22 M32 34 L44 26 M32 40 L22 44" stroke="#B6EE7E" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      );
+    case 'patty-iraqi':
+    case 'patty-smash':
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <circle cx="32" cy="33" r="23" fill={id === 'patty-smash' ? '#431C10' : '#5B2818'} stroke="#2C1108" strokeWidth="2" />
+          <g stroke="#291007" strokeWidth="3.5" strokeLinecap="round" opacity="0.65">
+            <line x1="18" y1="26" x2="36" y2="16" />
+            <line x1="18" y1="38" x2="46" y2="22" />
+            <line x1="26" y1="48" x2="48" y2="35" />
+          </g>
+          <ellipse cx="26" cy="24" rx="8" ry="3" fill="#B56E4C" opacity="0.35" />
+        </svg>
+      );
+    case 'patty-crispy':
+    case 'patty-grilled':
+    case 'patty-veggie': {
+      const bg = id === 'patty-crispy' ? '#DA8B26' : id === 'patty-grilled' ? '#B97336' : '#65853B';
+      const stroke = id === 'patty-crispy' ? '#9B5112' : id === 'patty-grilled' ? '#7A4218' : '#3E5720';
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <path d="M12 34 C10 18, 22 10, 34 12 C48 10, 56 22, 52 38 C50 50, 36 56, 22 50 C14 46, 12 40, 12 34Z" fill={bg} stroke={stroke} strokeWidth="2" />
+          {id === 'patty-crispy' && (
+            <g fill="#FAD074" opacity="0.68">
+              <circle cx="24" cy="24" r="3.5" />
+              <circle cx="38" cy="26" r="4" />
+              <circle cx="28" cy="38" r="3.5" />
+              <circle cx="40" cy="40" r="2.8" />
+            </g>
+          )}
+          {id === 'patty-grilled' && (
+            <g stroke="#5B2E10" strokeWidth="3" strokeLinecap="round" opacity="0.6">
+              <line x1="20" y1="26" x2="38" y2="18" />
+              <line x1="20" y1="38" x2="44" y2="28" />
+            </g>
+          )}
+          {id === 'patty-veggie' && (
+            <g fill="#A3E635">
+              <circle cx="24" cy="28" r="2.5" />
+              <circle cx="38" cy="24" r="2.5" />
+              <circle cx="34" cy="40" r="2.5" />
+            </g>
+          )}
+        </svg>
+      );
+    }
+    case 'cheese-american':
+    case 'cheese-cheddar':
+    case 'cheese-swiss': {
+      const col = id === 'cheese-swiss' ? '#F6E499' : id === 'cheese-cheddar' ? '#F59A1D' : '#FFC533';
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <path d="M12 18 L52 14 L54 44 L10 48 Z" fill={col} stroke="#C97A0C" strokeWidth="1.5" />
+          <path d="M18 47 C20 56, 26 56, 28 46 M38 45 C40 55, 46 55, 48 44" fill={col} />
+          {id === 'cheese-swiss' && (
+            <g fill="#C6AD52" opacity="0.7">
+              <circle cx="26" cy="28" r="4" />
+              <circle cx="40" cy="32" r="5" />
+              <circle cx="32" cy="40" r="2.8" />
+            </g>
+          )}
+        </svg>
+      );
+    }
+    case 'sauce-classic':
+    case 'sauce-dynamite':
+    case 'sauce-cheddar':
+    case 'sauce-bbq':
+    case 'sauce-garlic':
+    case 'sauce-buffalo':
+    case 'sauce-truffle':
+    case 'sauce-honey':
+    case 'sauce-ranch': {
+      const col: Record<string, string> = {
+        'sauce-classic': '#E98B5B',
+        'sauce-dynamite': '#E5421D',
+        'sauce-cheddar': '#F7B41C',
+        'sauce-bbq': '#632317',
+        'sauce-garlic': '#F5EDD8',
+        'sauce-buffalo': '#C82323',
+        'sauce-truffle': '#837362',
+        'sauce-honey': '#E6AA1E',
+        'sauce-ranch': '#F3F0E7',
+      };
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <circle cx="32" cy="32" r="22" fill="#FFFFFF" stroke="rgba(0,0,0,0.12)" strokeWidth="2" />
+          <circle cx="32" cy="32" r="17" fill={col[id] || '#F5A623'} />
+          <path d="M22 26 Q32 20 42 26" stroke="white" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.55" />
+          <circle cx="24" cy="36" r="2.2" fill="white" opacity="0.4" />
+        </svg>
+      );
+    }
+    case 'veg-tomato':
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <circle cx="32" cy="32" r="23" fill="#DC2626" stroke="#991B1B" strokeWidth="2.5" />
+          <circle cx="32" cy="32" r="17" fill="#EF4444" />
+          <g fill="#FEE2E2" opacity="0.85">
+            <ellipse cx="26" cy="24" rx="2.5" ry="4" transform="rotate(-25 26 24)" />
+            <ellipse cx="38" cy="24" rx="2.5" ry="4" transform="rotate(25 38 24)" />
+            <ellipse cx="26" cy="40" rx="2.5" ry="4" transform="rotate(25 26 40)" />
+            <ellipse cx="38" cy="40" rx="2.5" ry="4" transform="rotate(-25 38 40)" />
+          </g>
+        </svg>
+      );
+    case 'veg-jalapeno':
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <circle cx="32" cy="32" r="22" fill="#4B8E2C" stroke="#285B12" strokeWidth="3" />
+          <circle cx="32" cy="32" r="14" fill="#9BD163" />
+          <circle cx="27" cy="28" r="2.3" fill="#FEF3C7" />
+          <circle cx="37" cy="29" r="2.3" fill="#FEF3C7" />
+          <circle cx="32" cy="38" r="2.3" fill="#FEF3C7" />
+        </svg>
+      );
+    case 'veg-onion':
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <circle cx="32" cy="32" r="22" fill="none" stroke="#8C2F6B" strokeWidth="5.5" />
+          <circle cx="32" cy="32" r="15" fill="none" stroke="#D98BBF" strokeWidth="4" />
+          <circle cx="32" cy="32" r="8" fill="none" stroke="#8C2F6B" strokeWidth="3.5" />
+        </svg>
+      );
+    case 'veg-rings':
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <circle cx="32" cy="32" r="20" fill="none" stroke="#D98B20" strokeWidth="11" />
+          <circle cx="32" cy="32" r="20" fill="none" stroke="#FAD074" strokeWidth="3" strokeDasharray="6 5" />
+        </svg>
+      );
+    case 'veg-pickles':
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <circle cx="32" cy="32" r="22" fill="#7D9834" stroke="#4B6216" strokeWidth="3" strokeDasharray="4 2" />
+          <circle cx="32" cy="32" r="14" fill="#A6C153" />
+          <circle cx="28" cy="29" r="2" fill="#ECFCCB" />
+          <circle cx="36" cy="35" r="2" fill="#ECFCCB" />
+        </svg>
+      );
+    case 'veg-coleslaw':
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <circle cx="32" cy="32" r="21" fill="#F2EAD0" stroke="#C8B986" strokeWidth="2" />
+          <g strokeWidth="3.2" strokeLinecap="round">
+            <line x1="20" y1="26" x2="34" y2="20" stroke="#F97316" />
+            <line x1="26" y1="36" x2="44" y2="30" stroke="#A855F7" />
+            <line x1="22" y1="42" x2="38" y2="44" stroke="#22C55E" />
+          </g>
+        </svg>
+      );
+    case 'veg-avocado':
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <path d="M16 42 Q32 6 48 42 Q32 54 16 42Z" fill="#A6CE4C" stroke="#486E1D" strokeWidth="3" />
+          <circle cx="32" cy="34" r="7" fill="#6E3B1E" />
+        </svg>
+      );
+    case 'veg-egg':
+      return (
+        <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
+          <path d="M12 34 C10 18, 28 12, 40 16 C54 20, 56 38, 44 48 C30 56, 14 48, 12 34Z" fill="#FFFDF5" stroke="#DDD2BA" strokeWidth="2" />
+          <circle cx="32" cy="32" r="10" fill="#FBBF24" />
+          <circle cx="29" cy="29" r="3" fill="#FEF3C7" />
+        </svg>
+      );
+    default:
+      return <BurgerLayerArt id={id} />;
   }
-  return (
-    <div className="flex h-10 w-10 items-center justify-center">
-      <BurgerLayerArt id={id} />
-    </div>
-  );
 }

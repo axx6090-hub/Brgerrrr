@@ -24,8 +24,8 @@ export function GarmentSVG({
   const norm = ((angleDeg % 360) + 360) % 360;
   const isBack = norm > 90 && norm < 270;
   const cos = Math.cos((norm * Math.PI) / 180);
-  // Prevent razor-thin zero-width collapse at 90°/270° (shows realistic side profile width!)
-  const widthScale = Math.max(0.28, Math.abs(cos));
+  // Prevent skinny collapse at side angles while preserving natural 360° turn
+  const widthScale = Math.max(0.56, Math.abs(cos));
 
   return (
     <div className={`relative flex flex-col items-center select-none ${className}`}>

@@ -189,19 +189,19 @@ export function BurgerBuilder({
           </div>
         </div>
 
-        {/* Main Split Layout: Sticky preview TOP on mobile / LEFT-RIGHT side-by-side on desktop */}
-        <div className="grid lg:grid-cols-12">
-          {/* STICKY 3D PLATE STAGE */}
-          <div className="studio-grain sticky top-[68px] z-20 flex flex-col items-center justify-between border-b border-black/10 bg-[#FCF9F4]/95 px-4 pb-6 pt-5 backdrop-blur-md lg:static lg:col-span-5 lg:border-b-0 lg:border-l lg:p-7">
-            <div className="flex w-full items-center justify-between text-xs font-bold">
+        {/* Main Split Layout — min-w-0 prevents mobile horizontal grid blowout! */}
+        <div className="grid min-w-0 lg:grid-cols-12">
+          {/* 3D PLATE STAGE */}
+          <div className="studio-grain min-w-0 flex flex-col items-center justify-between border-b border-black/10 bg-[#FCF9F4] px-4 pb-6 pt-5 lg:col-span-5 lg:border-b-0 lg:border-l lg:p-7">
+            <div className="flex w-full items-center justify-between gap-2 text-xs font-bold">
               <span
-                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-white shadow"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-white shadow"
                 style={{ backgroundColor: 'var(--accent)' }}
               >
                 <PriceTicker value={totalPrice} />
               </span>
-              <span className="rounded-full bg-black/5 px-3 py-1 text-[11px] font-bold text-black/60">
-                {layers.length} إضافات · حرّك المؤشر للميل 3D
+              <span className="truncate rounded-full bg-black/5 px-3 py-1 text-[11px] font-bold text-black/60">
+                {layers.length} إضافات · حرّك للميل 3D
               </span>
             </div>
 
@@ -217,18 +217,18 @@ export function BurgerBuilder({
                 setIsDragOver(false);
                 tryAddIngredient(ingId);
               }}
-              className="my-2 w-full"
+              className="my-3 w-full"
             />
 
-            <p className="text-center text-[11px] font-semibold text-black/45">
+            <p className="mt-2 text-center text-[11px] font-semibold text-black/50">
               {sealed
                 ? 'تم قفل البرجر وإضافته للسلة!'
-                : 'تلميح: اسحب أي دائرة من الأسفل وأفلتها فوق الصحن الأسود'}
+                : 'تلميح: اضغط أو اسحب أي دائرة من القائمة وأفلتها فوق الصحن الأسود'}
             </p>
           </div>
 
           {/* CONTROLS & CIRCULAR INGREDIENT DISCS */}
-          <div className="flex flex-col justify-between p-5 lg:col-span-7 lg:p-7">
+          <div className="flex min-w-0 flex-col justify-between p-4 sm:p-6 lg:col-span-7 lg:p-7">
             <div>
               {/* Category Tabs with live red count badges (Carte pattern!) */}
               <div className="no-scrollbar mb-5 flex gap-2 overflow-x-auto pb-1">
@@ -317,9 +317,9 @@ export function BurgerBuilder({
                       </button>
 
                       <div className="line-clamp-1 text-[11px] font-extrabold text-[#161210]">{ing.name}</div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-bold text-black/50 tabular-nums">
-                          {ing.price === 0 ? 'مجاني' : `${ing.price.toLocaleString('en-US')}+`}
+                      <div className="flex h-6 items-center gap-1.5">
+                        <span dir="ltr" className="text-[10px] font-bold text-black/50 tabular-nums">
+                          {ing.price === 0 ? 'مجاني' : `+${ing.price.toLocaleString('en-US')}`}
                         </span>
                         {qty > 0 && (
                           <button
