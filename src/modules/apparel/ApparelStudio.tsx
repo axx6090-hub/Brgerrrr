@@ -7,7 +7,6 @@ import {
   COLORWAYS,
   SIZES,
   SIZE_SPECS,
-  type ApparelCategory,
   type ApparelItem,
   type ApparelSize,
 } from './data';
@@ -23,7 +22,7 @@ function getHoodiePhoto(colorId: string): string {
 
 export function ApparelStudio() {
   const addToCart = useAppStore((s) => s.addToCart);
-  const [filterCat, setFilterCat] = useState<ApparelCategory | 'all'>('all');
+  const [filterCat, setFilterCat] = useState<string>('all');
   const [focusedId, setFocusedId] = useState<string>(APPAREL_ITEMS[0].id);
   const [modalItem, setModalItem] = useState<ApparelItem | null>(null);
   const [selectedColorId, setSelectedColorId] = useState<string>(APPAREL_ITEMS[0].defaultColorId);
@@ -38,7 +37,7 @@ export function ApparelStudio() {
   const dragStart = useRef<{ x: number; startAngle: number } | null>(null);
 
   const visibleItems =
-    filterCat === 'all' ? APPAREL_ITEMS : APPAREL_ITEMS.filter((it) => it.category === filterCat);
+    filterCat === 'all' ? APPAREL_ITEMS : APPAREL_ITEMS.filter((it) => it.defaultColorId === filterCat);
 
   const activeColor = COLORWAYS.find((c) => c.id === selectedColorId) || COLORWAYS[0];
   const focusedItem = visibleItems.find((i) => i.id === focusedId) || visibleItems[0];

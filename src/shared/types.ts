@@ -59,9 +59,9 @@ export const STUDIO_THEMES: Record<StudioId, StudioTheme> = {
   },
   apparel: {
     id: 'apparel',
-    nameAr: 'خزانة الأزياء 360°',
-    shortAr: 'الملابس',
-    subtitleAr: 'هوديات، بنطلونات، وفساتين بتأرجح ودوران كامل',
+    nameAr: 'خزانة الهوديات 360°',
+    shortAr: 'الهوديات',
+    subtitleAr: '6 هوديات حقيقية 470gsm بتأرجح ودوران كامل',
     surfaceBg: '#F4F2ED',
     surfaceMuted: '#E8E4DC',
     accent: '#18181B',
