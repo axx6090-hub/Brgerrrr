@@ -54,7 +54,7 @@ export function SiteFooter() {
           <div className="md:col-span-4">
             <div className="mb-3 font-mono text-[11px] text-white/45">[ الأقسام التفاعلية ]</div>
             <div className="grid grid-cols-2 gap-2">
-              {(['burger', 'apparel', 'pizza', 'icecream'] as StudioId[]).map((id) => (
+              {(['burger', 'feast', 'apparel', 'pizza', 'icecream'] as StudioId[]).map((id) => (
                 <button
                   key={id}
                   type="button"

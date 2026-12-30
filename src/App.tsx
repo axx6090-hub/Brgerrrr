@@ -10,11 +10,12 @@ import { SiteFooter } from './shared/SiteFooter';
 import { playFoley } from './shared/foley';
 
 import { BurgerStudio } from './modules/burger/BurgerStudio';
+import { FeastStudio } from './modules/feast/FeastStudio';
 import { ApparelStudio } from './modules/apparel/ApparelStudio';
 import { PizzaStudio } from './modules/pizza/PizzaStudio';
 import { IceCreamStudio } from './modules/icecream/IceCreamStudio';
 
-const NAV_TABS: StudioId[] = ['burger', 'apparel', 'pizza', 'icecream'];
+const NAV_TABS: StudioId[] = ['burger', 'feast', 'apparel', 'pizza', 'icecream'];
 
 export function App() {
   const activeStudio = useAppStore((s) => s.activeStudio);
@@ -142,6 +143,7 @@ export function App() {
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
             {activeStudio === 'burger' && <BurgerStudio />}
+            {activeStudio === 'feast' && <FeastStudio />}
             {activeStudio === 'apparel' && <ApparelStudio />}
             {activeStudio === 'pizza' && <PizzaStudio />}
             {activeStudio === 'icecream' && <IceCreamStudio />}

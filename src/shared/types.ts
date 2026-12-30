@@ -1,4 +1,4 @@
-export type StudioId = 'burger' | 'apparel' | 'pizza' | 'icecream';
+export type StudioId = 'burger' | 'feast' | 'apparel' | 'pizza' | 'icecream';
 
 export type FulfillmentType = 'delivery' | 'pickup' | 'dine-in';
 
@@ -56,6 +56,17 @@ export const STUDIO_THEMES: Record<StudioId, StudioTheme> = {
     accent: '#D9381E',
     accentSoft: '#FCE8E3',
     accent2: '#F09C28',
+  },
+  feast: {
+    id: 'feast',
+    nameAr: 'سُفرة المندي والمنسف',
+    shortAr: 'المندي والمنسف',
+    subtitleAr: 'صواني مندي ومنسف ودجاج مدخّن وبخار حي',
+    surfaceBg: '#F6F1E7',
+    surfaceMuted: '#EAE0CE',
+    accent: '#B86E1D',
+    accentSoft: '#F8ECD8',
+    accent2: '#D9381E',
   },
   apparel: {
     id: 'apparel',

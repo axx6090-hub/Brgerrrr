@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { Flame, IceCreamCone, Pizza, Shirt, Volume2, VolumeX, X, ArrowLeft } from 'lucide-react';
+import { Flame, IceCreamCone, Pizza, Shirt, UtensilsCrossed, Volume2, VolumeX, X, ArrowLeft } from 'lucide-react';
 import { useAppStore } from './store';
 import { STUDIO_THEMES, type StudioId } from './types';
 import { playFoley } from './foley';
 
 const STUDIO_ITEMS: { id: StudioId; icon: typeof Flame; badge: string }[] = [
   { id: 'burger', icon: Flame, badge: 'الأكثر طلباً' },
+  { id: 'feast', icon: UtensilsCrossed, badge: 'مدخّن' },
   { id: 'apparel', icon: Shirt, badge: '360°' },
   { id: 'pizza', icon: Pizza, badge: 'يدور' },
   { id: 'icecream', icon: IceCreamCone, badge: 'عجلة ذكية' },

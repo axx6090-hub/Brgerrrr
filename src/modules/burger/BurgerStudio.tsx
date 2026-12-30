@@ -173,7 +173,7 @@ export function BurgerStudio() {
               <button
                 type="button"
                 onClick={scrollToBuilder}
-                className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-black text-white shadow-xl transition hover:brightness-110 active:scale-95"
+                className="btn-shimmer inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-black text-white shadow-xl transition hover:brightness-110 active:scale-95"
                 style={{ backgroundColor: 'var(--accent)' }}
               >
                 ابدأ صمّم برجرك
@@ -257,6 +257,33 @@ export function BurgerStudio() {
           </div>
         </div>
       </section>
+
+      {/* === MAGIC UI-INSPIRED INFINITE MARQUEE RIBBON === */}
+      <div className="marquee-mask overflow-hidden border-y border-black/10 bg-[#161210] py-3.5 text-white">
+        <div className="animate-magic-marquee items-center gap-8 text-xs font-extrabold tracking-wide md:text-sm">
+          {[
+            'لحم عراقي 100% مشوي على الفحم',
+            'بخار حي يتحرك قدامك',
+            '6 برجر ثابتة بتوقيع الشيف',
+            'سُفرة مندي ومنسف ودجاج مدخّن',
+            'بيتزا فرن الحجر الإيطالي',
+            'هوديات ثقيلة 470gsm تدور 360°',
+            'سعر موحّد شفاف بالدينار العراقي',
+            'لحم عراقي 100% مشوي على الفحم',
+            'بخار حي يتحرك قدامك',
+            '6 برجر ثابتة بتوقيع الشيف',
+            'سُفرة مندي ومنسف ودجاج مدخّن',
+            'بيتزا فرن الحجر الإيطالي',
+            'هوديات ثقيلة 470gsm تدور 360°',
+            'سعر موحّد شفاف بالدينار العراقي',
+          ].map((text, idx) => (
+            <span key={idx} className="inline-flex shrink-0 items-center gap-3 whitespace-nowrap">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+              {text}
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* === 6 FIXED SIGNATURE BURGERS MENU (100% REAL STUDIO PHOTOGRAPHY + STEAM!) === */}
       <section id="fixed-burgers-menu" className="px-4 py-12 md:px-8">

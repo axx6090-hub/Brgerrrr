@@ -135,10 +135,47 @@ h1, h2, h3, .font-display {
   will-change: transform, opacity;
 }
 
+/* Magic UI-inspired infinite smooth marquee (RTL-safe, masked edges) */
+@keyframes magic-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(50%, 0, 0); }
+}
+.animate-magic-marquee {
+  display: flex;
+  width: max-content;
+  animation: magic-marquee 26s linear infinite;
+}
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+/* Magic UI-inspired shimmer sweep on primary CTA buttons */
+@keyframes magic-shimmer {
+  0% { transform: translateX(120%) skewX(-18deg); }
+  100% { transform: translateX(-220%) skewX(-18deg); }
+}
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+  animation: magic-shimmer 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
 /* Respect reduced motion globally */
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-spin-slow,
+  .animate-magic-marquee,
+  .btn-shimmer::after,
   .steam-plume {
     animation: none !important;
   }
