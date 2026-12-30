@@ -191,9 +191,9 @@ export function BurgerBuilder({
 
         {/* Main Split Layout — min-w-0 prevents mobile horizontal grid blowout! */}
         <div className="grid min-w-0 lg:grid-cols-12">
-          {/* 3D PLATE STAGE — Real matte slate plate + real burger PNGs + live hot steam! */}
-          <div className="min-w-0 flex flex-col items-center justify-between border-b border-black/10 bg-[#EFE9DE] px-4 pb-6 pt-6 lg:col-span-5 lg:border-b-0 lg:border-l lg:p-7">
-            <div className="flex w-full items-center justify-between gap-2 text-xs font-bold">
+          {/* 3D PLATE STAGE — Spotless white studio matching Carte video! */}
+          <div className="min-w-0 flex flex-col items-center justify-between border-b border-black/10 bg-[#FAF7F2] px-4 pb-6 pt-5 lg:col-span-5 lg:border-b-0 lg:border-l lg:p-7">
+            <div className="relative z-30 mb-6 flex w-full items-center justify-between gap-2 text-xs font-bold">
               <span
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-white shadow"
                 style={{ backgroundColor: 'var(--accent)' }}

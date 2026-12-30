@@ -51,20 +51,20 @@ export function BurgerStage3D({
     if (ingId && onDropIngredient) onDropIngredient(ingId);
   };
 
-  const gapExtra = exploded ? 24 : 0;
-  const hoverGap = sealed ? 0 : exploded ? 38 : layers.length === 0 ? 22 : 12;
+  const gapExtra = exploded ? 22 : 0;
+  const hoverGap = sealed ? 0 : exploded ? 30 : layers.length === 0 ? 16 : 6;
 
-  let accY = 30;
+  let accY = 20;
   const positioned = layers.map((entry, idx) => {
     const meta = INGREDIENT_MAP.get(entry.id);
-    const step = (meta ? meta.height : 18) + gapExtra;
+    const step = (meta ? meta.height : 14) + gapExtra;
     const y = accY;
-    accY += step * (exploded ? 0.92 : 0.72);
+    accY += step * (exploded ? 0.88 : 0.62);
     return { ...entry, meta, y, idx, side: idx % 2 === 0 ? 1 : -1 };
   });
 
-  const topBunY = accY + 8 + hoverGap;
-  const totalHeight = Math.max(230, topBunY + 120);
+  const topBunY = accY + 4 + hoverGap;
+  const totalHeight = Math.max(195, topBunY + 96);
 
   return (
     <div
