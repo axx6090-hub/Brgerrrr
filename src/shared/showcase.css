@@ -1,0 +1,274 @@
+.reel {
+  position: relative;
+  --bar: 69px;
+}
+.reel > section {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5vw;
+  padding: var(--bar) 5% 0;
+  overflow: hidden;
+  transition:
+    background-color 0.55s,
+    color 0.35s;
+  touch-action: pan-y pinch-zoom;
+}
+.reel-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48%;
+  height: 78%;
+  background: radial-gradient(closest-side, #fff4, transparent);
+  isolation: isolate;
+}
+.reel-product {
+  position: absolute;
+  width: 78%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(7px 22px 13px #31100033);
+  user-select: none;
+}
+.reel-art button {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 22px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff9ed;
+  color: #301811;
+}
+.reel-art button:last-child {
+  left: auto;
+  right: 0;
+}
+.chunks {
+  position: absolute;
+  width: 42%;
+  top: 0;
+  right: 12%;
+  rotate: 14deg;
+}
+.reel-panel {
+  position: relative;
+  width: min(40%, 490px);
+  min-width: 0;
+}
+.reel-id,
+.reel-picker,
+.cookie-pack {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.reel-id {
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+.reel-id strong {
+  font: 900 25px Georgia;
+}
+.reel-panel h1 {
+  font-size: clamp(32px, 4vw, 68px);
+  line-height: 1.3;
+  font-weight: 950;
+  margin: 18px 0 8px;
+}
+.reel-panel p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.reel-picker {
+  margin: 24px 0;
+  gap: 4px;
+}
+.reel-picker button {
+  flex: 1;
+  min-width: 0;
+  max-width: 68px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: 0.3s;
+}
+.reel-picker button[aria-pressed="true"] {
+  border-color: currentColor;
+  transform: translateY(-5px);
+  background: #fff4;
+}
+.reel-picker img,
+.cookie-pack img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  min-height: 0;
+  grid-area: 1/1;
+}
+.reel-picker button,
+.cookie-pack button {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.reel-buy {
+  border-radius: 32px;
+  padding: 13px 24px;
+  margin-inline-end: 7px;
+  background: #321a12;
+  color: white;
+  font-weight: 800;
+}
+.cookies-reel section[style*="67, 35, 24"] .reel-buy {
+  color: #432318;
+  background: #fff3dc;
+}
+.cookie-pack {
+  background: #70380620;
+  border-radius: 16px;
+  padding: 7px;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+.cookie-pack button {
+  display: grid;
+  place-items: center;
+  border: 1px dashed currentColor;
+  aspect-ratio: 1;
+  flex: 1;
+  border-radius: 50%;
+  max-width: 56px;
+}
+.cookie-pack button:disabled {
+  opacity: 0.4;
+}
+.azbari-reel .reel-panel {
+  background: #fffcfa;
+  border-radius: 42px;
+  padding: 34px;
+  box-shadow: 0 30px 60px #57143410;
+}
+.azbari-reel .reel-buy {
+  background: #171311;
+  width: 100%;
+}
+.heart {
+  position: absolute;
+  left: 9%;
+  top: 21%;
+  font-size: 31px;
+  color: #d01730;
+}
+.azbari-reel .reel-picker button {
+  aspect-ratio: 0.79;
+  border-radius: 30px;
+}
+.azbari-reel .reel-picker button[aria-pressed="true"] {
+  background: #faefeb;
+}
+.feast-reel .reel-product,
+.feast-reel .reel-picker img {
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+}
+.feast-reel .reel-product {
+  width: min(75%, 59svh);
+}
+.feast-reel .reel-art {
+  order: 2;
+}
+@media (max-width: 1023px) {
+  .reel {
+    --bar: 109px;
+  }
+  .reel > section {
+    flex-direction: column;
+    gap: 0;
+    padding-inline: 0;
+  }
+  .reel-art {
+    width: min(94%, 490px);
+    flex: 1;
+    min-height: 0;
+  }
+  .feast-reel .reel-art {
+    order: 0;
+  }
+  .feast-reel .reel-product {
+    width: min(72%, 42svh);
+  }
+  .reel-panel {
+    width: min(100%, 510px);
+    padding: 8px 6% 24px;
+  }
+  .reel-panel h1 {
+    font-size: clamp(23px, 3.7svh, 34px);
+    margin: 6px 0;
+  }
+  .reel-panel p {
+    font-size: 13px;
+  }
+  .reel-picker {
+    margin: 15px 0;
+  }
+  .reel-id strong {
+    font-size: 19px;
+  }
+  .reel-buy {
+    font-size: 14px;
+  }
+  .azbari-reel .reel-panel {
+    padding: 22px 6%;
+    border-radius: 50% 50% 0 0/26px 26px 0 0;
+  }
+  .azbari-reel .reel-product {
+    height: 97%;
+  }
+  .reel-art button {
+    width: 38px;
+    height: 38px;
+  }
+  .cookie-pack button {
+    max-width: 41px;
+  }
+  .chunks {
+    width: auto;
+    height: 42%;
+    right: 18%;
+  }
+}
+@media (max-height: 690px) and (max-width: 1023px) {
+  .reel-panel,
+  .azbari-reel .reel-panel {
+    padding-block: 10px;
+  }
+  .reel-picker {
+    margin: 9px 0;
+  }
+  .reel-picker button {
+    max-width: 40px;
+  }
+  .cookie-pack {
+    margin-bottom: 7px;
+    padding: 3px;
+  }
+  .cookie-pack button {
+    max-width: 30px;
+  }
+  .feast-reel .reel-product {
+    width: min(66%, 34svh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel * {
+    transition: none !important;
+  }
+}

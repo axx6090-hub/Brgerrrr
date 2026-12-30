@@ -1,3 +1,5 @@
+import Showcase from "../../shared/Showcase";
+import Clay from "./Clay";
 import "./style.css";
 import { useState } from "react";
 import { motion } from "motion/react";
@@ -16,7 +18,7 @@ const dishes = [
     id: "chicken",
     name: "مندي دجاج كامل",
     price: 18500,
-    desc: "دجاجة كاملة محمّرة بالهيل والزعفران فوق رز المندي",
+    desc: "دجاجة كاملة مشوية فوق تمن أصفر بالزعفران",
   },
   {
     id: "mansaf",
@@ -57,124 +59,144 @@ export function FeastStudio() {
     set((q) => ({ ...q, [id]: Math.min(6, Math.max(0, (q[id] || 0) + d)) }));
   };
   return (
-    <Studio
-      id="feast"
-      title={main.name}
-      label="سُفرة"
-      price={computeLayeredPrice(
-        main.price,
-        chosen.map((x) => qty[x.id] * x.price),
-      )}
-      summary={[
-        main.name,
-        ...chosen.map((x) => x.name + " ×" + qty[x.id]),
-      ].join(" · ")}
-      stage={
-        <div
-          className="tray"
-          style={{
-            background:
-              "radial-gradient(closest-side," +
-              ["#dda45b75", "#d1894f70", "#fff7db", "#a94a2c50", "#d7ac7966"][
-                idx
-              ] +
-              ",transparent)",
-          }}
-        >
-          <motion.img
-            className={"main-dish " + main.id}
-            draggable={false}
-            key={main.id}
-            alt={main.name}
-            src={img(main.id)}
-            initial={{ opacity: 0, rotate: -24, scale: 0.8 }}
-            animate={{ opacity: 1, rotate: 0, scale: 1 }}
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            onDragEnd={(_, p) =>
-              Math.abs(p.offset.x) > 38 &&
-              select(
-                (idx + (p.offset.x > 0 ? 1 : -1) + dishes.length) %
-                  dishes.length,
-              )
-            }
-          />
-          <SteamEffect intensity="heavy" />
-          {chosen.map((x, i) => {
-            const a = Math.PI / 4 + (i * 2 * Math.PI) / chosen.length;
-            return (
-              <motion.button
-                key={x.id}
-                className="satellite"
-                aria-label={"أنقص " + x.name}
-                onClick={() => change(x.id, -1)}
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  left: 40 + 40 * Math.cos(a) + "%",
-                  top: 40 + 40 * Math.sin(a) + "%",
-                }}
-              >
-                <img src={img(x.id)} alt={x.name} />
-                <b>{qty[x.id]}</b>
-                {x.id === "kunafa" && <SteamEffect intensity="soft" />}
-              </motion.button>
-            );
-          })}
-        </div>
-      }
-    >
-      <p className="mt-2">{main.desc}</p>
-      {main.id === "mansaf" && (
-        <a
-          href="./credits.html"
-          className="text-xs underline"
-          target="_blank"
-          rel="noreferrer"
-        >
-          تصوير المنسف · Jktab
-        </a>
-      )}
-      <div className="dish-list">
-        {dishes.map((x, i) => (
-          <button key={x.id} onClick={() => select(i)} aria-pressed={idx === i}>
-            <img src={img(x.id)} alt="" />
-            {x.name}
-            <small dir="ltr">{formatIQD(x.price)}</small>
-          </button>
-        ))}
-      </div>
-      <h2 className="font-bold mb-3">شنو نضيف للسُفرة؟</h2>
-      <div className="sides">
-        {sides.map((x) => (
-          <div key={x.id}>
-            <img src={img(x.id)} alt="" />
-            <div>
-              {x.name}
-              <small dir="ltr">+{x.price.toLocaleString("en-US")}</small>
-            </div>
-            <div className="adjust">
-              <button
-                aria-label={"زيادة " + x.name}
-                disabled={qty[x.id] === 6}
-                onClick={() => change(x.id, 1)}
-              >
-                +
-              </button>
-              {qty[x.id] || 0}
-              <button
-                aria-label={"إنقاص " + x.name}
-                disabled={!qty[x.id]}
-                onClick={() => change(x.id, -1)}
-              >
-                −
-              </button>
-            </div>
+    <>
+      {" "}
+      <Showcase
+        id="feast"
+        slides={dishes.map((d, j) => [
+          d.name,
+          d.desc,
+          ["#e5b673", "#efc487", "#f2e1b9", "#da986c", "#f2bd80"][j],
+          d.id === "mix" ? "mandi-tray.jpg" : "studio/" + d.id + ".jpg",
+        ])}
+        onChange={select}
+      >
+        {() => <SteamEffect intensity="heavy" />}
+      </Showcase>
+      <Clay />
+      <Studio
+        id="feast"
+        title={main.name}
+        label="سُفرة"
+        price={computeLayeredPrice(
+          main.price,
+          chosen.map((x) => qty[x.id] * x.price),
+        )}
+        summary={[
+          main.name,
+          ...chosen.map((x) => x.name + " ×" + qty[x.id]),
+        ].join(" · ")}
+        stage={
+          <div
+            className="tray"
+            style={{
+              background:
+                "radial-gradient(closest-side," +
+                ["#dda45b75", "#d1894f70", "#fff7db", "#a94a2c50", "#d7ac7966"][
+                  idx
+                ] +
+                ",transparent)",
+            }}
+          >
+            <motion.img
+              className={"main-dish " + main.id}
+              draggable={false}
+              key={main.id}
+              alt={main.name}
+              src={img(main.id)}
+              initial={{ opacity: 0, rotate: -24, scale: 0.8 }}
+              animate={{ opacity: 1, rotate: 0, scale: 1 }}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              onDragEnd={(_, p) =>
+                Math.abs(p.offset.x) > 38 &&
+                select(
+                  (idx + (p.offset.x > 0 ? 1 : -1) + dishes.length) %
+                    dishes.length,
+                )
+              }
+            />
+            <SteamEffect intensity="heavy" />
+            {chosen.map((x, i) => {
+              const a = Math.PI / 4 + (i * 2 * Math.PI) / chosen.length;
+              return (
+                <motion.button
+                  key={x.id}
+                  className="satellite"
+                  aria-label={"أنقص " + x.name}
+                  onClick={() => change(x.id, -1)}
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{
+                    opacity: 1,
+                    scale: 1,
+                    left: 40 + 40 * Math.cos(a) + "%",
+                    top: 40 + 40 * Math.sin(a) + "%",
+                  }}
+                >
+                  <img src={img(x.id)} alt={x.name} />
+                  <b>{qty[x.id]}</b>
+                  {x.id === "kunafa" && <SteamEffect intensity="soft" />}
+                </motion.button>
+              );
+            })}
           </div>
-        ))}
-      </div>
-    </Studio>
+        }
+      >
+        <p className="mt-2">{main.desc}</p>
+        {main.id === "mansaf" && (
+          <a
+            href="./credits.html"
+            className="text-xs underline"
+            target="_blank"
+            rel="noreferrer"
+          >
+            تصوير المنسف · Jktab
+          </a>
+        )}
+        <div className="dish-list">
+          {dishes.map((x, i) => (
+            <button
+              key={x.id}
+              onClick={() => select(i)}
+              aria-pressed={idx === i}
+            >
+              <img src={img(x.id)} alt="" />
+              {x.name}
+              <small dir="ltr">{formatIQD(x.price)}</small>
+            </button>
+          ))}
+        </div>
+        <h2 className="font-bold mb-3">شنو نضيف للسُفرة؟</h2>
+        <div className="sides">
+          {sides.map((x) => (
+            <div key={x.id}>
+              <img src={img(x.id)} alt="" />
+              <div>
+                {x.name}
+                <small dir="ltr">+{x.price.toLocaleString("en-US")}</small>
+              </div>
+              <div className="adjust">
+                <button
+                  aria-label={"زيادة " + x.name}
+                  disabled={qty[x.id] === 6}
+                  onClick={() => change(x.id, 1)}
+                >
+                  +
+                </button>
+                {qty[x.id] || 0}
+                <button
+                  aria-label={"إنقاص " + x.name}
+                  disabled={!qty[x.id]}
+                  onClick={() => change(x.id, -1)}
+                >
+                  −
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Studio>
+    </>
   );
 }
 

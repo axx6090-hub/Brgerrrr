@@ -1,4 +1,4 @@
-export type StudioId = 'burger' | 'feast' | 'apparel' | 'pizza' | 'icecream';
+export type StudioId = 'burger' | 'feast' | 'apparel' | 'pizza' | 'icecream' | 'azbari' | 'cookies';
 
 export type FulfillmentType = 'delivery' | 'pickup' | 'dine-in';
 
@@ -101,4 +101,6 @@ export const STUDIO_THEMES: Record<StudioId, StudioTheme> = {
     accentSoft: '#E3ECFD',
     accent2: '#E84D7B',
   },
+  azbari:{id:'azbari',nameAr:'الأزبري',shortAr:'الأزبري',subtitleAr:'ميلك شيك',surfaceBg:'#f9e0e5',surfaceMuted:'#fff',accent:'#a41943',accentSoft:'#ffdce5',accent2:'#953254'},
+  cookies:{id:'cookies',nameAr:'كوكيز',shortAr:'كوكيز',subtitleAr:'علبة كوكيز',surfaceBg:'#f7ead4',surfaceMuted:'#fff',accent:'#512819',accentSoft:'#f7ddba',accent2:'#953254'},
 };

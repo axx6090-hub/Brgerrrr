@@ -1,0 +1,247 @@
+import { useState, useRef, useEffect, type ReactNode } from "react";
+import { useLenis } from "lenis/react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { useAppStore } from "./store";
+import { playFoley } from "./foley";
+import "./showcase.css";
+
+type Slide = [string, string, string, string];
+export default function Showcase({
+  id,
+  slides,
+  children,
+  onChange,
+}: {
+  id: "cookies" | "azbari" | "feast";
+  slides: Slide[];
+  onChange?: (i: number) => void;
+  children?: (index: number) => ReactNode;
+}) {
+  const shell = useRef<HTMLDivElement>(null),
+    start = useRef(0),
+    lenis = useLenis(),
+    reduce = useReducedMotion();
+  const [i, set] = useState(0),
+    [box, pack] = useState<number[]>([]),
+    [likes, like] = useState<number[]>([]);
+  const shake = id === "azbari",
+    food = id === "feast",
+    n = slides.length;
+  const [name, desc, color, file] = slides[i],
+    src = (f: string) => "./assets/" + f;
+  const add = useAppStore((s) => s.addToCart);
+  function unit() {
+    return (
+      (shell.current!.offsetHeight -
+        shell.current!.firstElementChild!.clientHeight) /
+      (n - 1)
+    );
+  }
+  useEffect(() => {
+    function sync() {
+      if (shell.current)
+        set(
+          Math.min(
+            n - 1,
+            Math.max(
+              0,
+              Math.round(-shell.current.getBoundingClientRect().top / unit()),
+            ),
+          ),
+        );
+    }
+    window.addEventListener("scroll", sync);
+    window.addEventListener("resize", sync);
+    sync();
+    return () => {
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+    };
+  }, [n]);
+  function jump(j: number) {
+    const y =
+      scrollY +
+      shell.current!.getBoundingClientRect().top +
+      ((j + n) % n) * unit();
+    if (lenis) lenis.scrollTo(y, { immediate: true });
+    else window.scrollTo(0, y);
+    set((j + n) % n);
+    playFoley("pop");
+  }
+  function order(items: number[]) {
+    add(
+      {
+        studio: id,
+        id: id + items.join("-"),
+        title: shake ? "أزبري " + name : "علبة كوكيز",
+        summary: items.map((j) => slides[j][0]).join(" · "),
+        unitPrice: shake ? 6000 : items.length * 3000,
+        accentColor: "#512819",
+      },
+      1,
+    );
+    pack([]);
+  }
+  return (
+    <div
+      ref={shell}
+      className={"reel " + id + "-reel"}
+      style={{ height: 100 + (n - 1) * 54 + "svh" }}
+    >
+      <section
+        style={{
+          backgroundColor: color,
+          color: color === "#432318" ? "#fff3dc" : "#361e16",
+        }}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") jump(i + 1);
+          if (e.key === "ArrowRight") jump(i - 1);
+        }}
+        onPointerDown={(e) => (start.current = e.clientX)}
+        onPointerUp={(e) => {
+          let d = start.current - e.clientX;
+          if (Math.abs(d) > 45) jump(i + Math.sign(d));
+        }}
+      >
+        <div className="reel-art">
+          {!shake && !food && i === 1 && (
+            <img className="chunks" src={src("cookies/melt2.webp")} alt="" />
+          )}
+          <motion.img
+            className="reel-product"
+            key={file}
+            src={src(file)}
+            alt={name}
+            draggable={false}
+            initial={
+              reduce
+                ? false
+                : {
+                    rotate: shake ? 14 : -55,
+                    x: shake ? "70%" : 0,
+                    y: shake ? 0 : "28%",
+                    opacity: 0,
+                  }
+            }
+            animate={{ rotate: 0, x: 0, y: 0, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 116, damping: 16 }}
+          />
+          {food && children?.(i)}
+          <button aria-label="التالي" onClick={() => jump(i + 1)}>
+            <ChevronLeft />
+          </button>
+          <button aria-label="السابق" onClick={() => jump(i - 1)}>
+            <ChevronRight />
+          </button>
+        </div>
+        <div className="reel-panel">
+          <div className="reel-id">
+            <strong>{shake ? "الأزبري" : food ? "سُفرة" : "MELT"}</strong>
+            <b dir="ltr">
+              0{i + 1} / 0{n}
+            </b>
+          </div>
+          <h1 aria-live="polite">{name}</h1>
+          <p>{desc}</p>
+          {shake && (
+            <button
+              aria-label="المفضلة"
+              aria-pressed={likes.includes(i)}
+              className="heart"
+              onClick={() =>
+                like(
+                  likes.includes(i)
+                    ? likes.filter((j) => j !== i)
+                    : [...likes, i],
+                )
+              }
+            >
+              {likes.includes(i) ? "♥" : "♡"}
+            </button>
+          )}
+          <div className="reel-picker">
+            {slides.map(([title, , , img], j) => (
+              <button
+                key={img}
+                aria-label={title}
+                aria-pressed={i === j}
+                onClick={() => jump(j)}
+              >
+                <img src={src(img)} alt="" />
+              </button>
+            ))}
+          </div>
+          {food ? (
+            <>
+              {" "}
+              <button
+                className="reel-buy"
+                onClick={() => {
+                  onChange?.(i);
+                  const el =
+                    shell.current!.nextElementSibling!.nextElementSibling!;
+                  const y = scrollY + el.getBoundingClientRect().top - 80;
+                  if (lenis) lenis.scrollTo(y, { immediate: true });
+                  else window.scrollTo(0, y);
+                }}
+              >
+                اختار الطبق
+              </button>
+              <button
+                className="reel-buy"
+                onClick={() => {
+                  const el = shell.current!.nextElementSibling!;
+                  const y = el.getBoundingClientRect().top + scrollY - 108;
+                  if (lenis) lenis.scrollTo(y, { immediate: true });
+                  else window.scrollTo(0, y);
+                }}
+              >
+                سوّي صينيتك
+              </button>
+            </>
+          ) : shake ? (
+            <button className="reel-buy" onClick={() => order([i])}>
+              أضف للسلة
+            </button>
+          ) : (
+            <>
+              <div className="cookie-pack">
+                {Array.from({ length: 6 }, (_, k) => (
+                  <button
+                    key={k}
+                    aria-label={
+                      box[k] != null ? "احذف " + slides[box[k]][0] : "مكان فارغ"
+                    }
+                    disabled={box[k] == null}
+                    onClick={() => pack(box.filter((_, j) => k !== j))}
+                  >
+                    {box[k] != null ? (
+                      <img alt="" src={src(slides[box[k]][3])} />
+                    ) : null}
+                  </button>
+                ))}
+              </div>
+              <button
+                className="reel-buy"
+                disabled={box.length >= 6}
+                onClick={() => {
+                  pack([...box, i]);
+                  playFoley("pop");
+                }}
+              >
+                ضيف للعلبة
+              </button>
+              {!!box.length && (
+                <button className="reel-buy" onClick={() => order(box)}>
+                  للسلة ({box.length})
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

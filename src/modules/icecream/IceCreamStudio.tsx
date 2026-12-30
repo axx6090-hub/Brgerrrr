@@ -30,6 +30,10 @@ function Sundae({ cup, balls, sauce, bits, finish }: Mix) {
   const cream = finish.includes("fn-cream");
   const count = balls.length;
   const y = cone ? 45 - (count - 1) * 12 : count === 3 ? 28 : 41;
+  const scale = cone
+    ? [1.88, 1.37, 1.14, 1][count]
+    : [1.48, 1.37, 1.32, 1.18][count];
+  const center = cone ? [80, 68, 62, 56][count] : [73, 61, 61, 55][count];
   const x = cone || count !== 2 ? 50 : 60;
   const image = (
     id: string,
@@ -60,15 +64,21 @@ function Sundae({ cup, balls, sauce, bits, finish }: Mix) {
     />
   );
   return (
-    <div className="sundae">
-      {cone ? image(cup, 50, 61, 21, 38, 2) : image(cup, 50, 55, 48, 36, 2)}
+    <div
+      className="sundae"
+      style={{
+        transform:
+          "translate(-7%," + (50 - center) * scale + "%) scale(" + scale + ")",
+      }}
+    >
+      {cone ? image(cup, 50, 61, 23, 38, 2) : image(cup, 50, 55, 48, 36, 2)}
       {balls.map((id, i) =>
         image(
           id,
-          !cone && i < 2 && count > 1 ? 40 + i * 20 : 50,
+          !cone && i < 2 && count > 1 ? 39 + i * 22 : 50,
           cone ? 45 - i * 12 : 41 - (i === 2 ? 13 : 0),
-          cone ? 24 : 25,
-          22,
+          cone ? 27 : 26,
+          24,
           4 + i,
           i % 2 ? -5 : 5,
           id + i,
@@ -76,9 +86,17 @@ function Sundae({ cup, balls, sauce, bits, finish }: Mix) {
       )}
       {count > 0 && (
         <>
-          {sauce && image(sauce, x, y, 22, 13, 9)}
+          {sauce && image(sauce, x, y, 24, 14, 9)}
           {bits.map((id, i) =>
-            image(id, x + (i - 1) * 4, y + 4 + i * 3, 16, 9, 10 + i, i * 12),
+            image(
+              id,
+              x + (i - (bits.length - 1) / 2) * 5,
+              y + 4 + i * 3.7,
+              16,
+              9,
+              10 + i,
+              i * 12,
+            ),
           )}
           {finish.includes("fn-wafer") &&
             image("fn-wafer", x + 12, y - 6, 22, 13, 3, -32)}
@@ -134,6 +152,17 @@ export function IceCreamStudio() {
       finish: [pick("finish")],
     });
   }
+  const accent =
+    flavours.find((f) => f.id === balls[balls.length - 1])?.color || "#bfd6ff";
+  function remove(i: number) {
+    const next = balls.filter((_, j) => i !== j);
+    save(
+      next.length
+        ? { balls: next }
+        : { balls: [], sauce: null, bits: [], finish: [] },
+    );
+    if (!next.length) go(1);
+  }
   return (
     <Studio
       id="icecream"
@@ -146,7 +175,27 @@ export function IceCreamStudio() {
         .join(" · ")}
       stage={
         <>
+          <div
+            aria-hidden="true"
+            className="gelato-glow"
+            style={{ backgroundColor: accent }}
+          />
           <Sundae {...state} />
+          <div className="scoop-strip">
+            <b dir="ltr">{balls.length} / 3</b>
+            {balls.map((id, i) => (
+              <button
+                key={id + i}
+                aria-label={
+                  "حذف كرة " + flavours.find((f) => f.id === id)?.name
+                }
+                onClick={() => remove(i)}
+              >
+                <img src={photo(id)} alt="" />
+                <span>×</span>
+              </button>
+            ))}
+          </div>
           <motion.div
             className="flavour-wheel"
             onPointerDown={() => (dragged.current = false)}
@@ -178,7 +227,7 @@ export function IceCreamStudio() {
                     if (dragged.current && e.detail) return;
                     go(1);
                     if (balls.length < 3) save({ balls: [...balls, item.id] });
-                    else warn("احذف كرة حتى تبدّل النكهة");
+                    else warn("اضغط × على الكرة حتى تبدّلها");
                   }}
                 >
                   <img draggable={false} src={photo(item.id)} alt="" />
@@ -223,7 +272,7 @@ export function IceCreamStudio() {
         }}
         value={step}
       />
-      <div className="picks">
+      <div key={cat} className={"picks " + cat}>
         {ICE_ITEMS.filter((i) => i.category === cat).map((o) => (
           <Option
             basePrice={step === 0}
@@ -236,24 +285,6 @@ export function IceCreamStudio() {
             selected={ids.includes(o.id)}
             choose={() => choose(o.id)}
           />
-        ))}
-      </div>
-
-      <div className="tools">
-        {balls.map((id, i) => (
-          <button
-            key={i}
-            onClick={() => {
-              const next = balls.filter((_, j) => i !== j);
-              save(
-                next.length
-                  ? { balls: next }
-                  : { balls: [], sauce: null, bits: [], finish: [] },
-              );
-            }}
-          >
-            × {ICE_ITEMS.find((x) => x.id === id)?.name}
-          </button>
         ))}
       </div>
     </Studio>

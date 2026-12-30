@@ -11,6 +11,8 @@ const STUDIO_ITEMS: { id: StudioId; photo: string; badge: string }[] = [
   { id: "apparel", photo: "hoodies/hoodie-cobalt.jpg", badge: "360°" },
   { id: "pizza", photo: "pizza-hero.jpg", badge: "يدور" },
   { id: "icecream", photo: "studio/fl-strawberry.png", badge: "عجلة ذكية" },
+  {id:"azbari",photo:"azbari/milk1.webp",badge:"ميلك شيك"},
+  {id:"cookies",photo:"cookies/melt8.webp",badge:"طازج"},
 ];
 
 export function DrawerMenu() {

@@ -93,7 +93,7 @@ export function App() {
                     playFoley("pop");
                     setStudio(id);
                   }}
-                  className={`rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+                  className={`rounded-full px-2 xl:px-4 py-1.5 text-xs font-extrabold transition ${
                     active
                       ? "bg-[#161210] text-white shadow"
                       : "text-black/65 hover:text-black"
@@ -170,7 +170,7 @@ export function App() {
                 setStudio(id);
               }}
             >
-              {id === "feast" ? "سُفرة" : STUDIO_THEMES[id].shortAr}
+              {id === "feast" ? "المندي" : STUDIO_THEMES[id].shortAr}
             </button>
           ))}
         </nav>

@@ -52,3 +52,241 @@
   border-radius: 10px;
   z-index: 22;
 }
+.icecream .display-pane {
+  box-shadow: none;
+  background: #fff;
+}
+.icecream .preview {
+  overflow: clip;
+  border-radius: 22px;
+  margin-top: 6px;
+  isolation: isolate;
+  direction: ltr;
+}
+.gelato-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0.29;
+  mask-image: radial-gradient(ellipse at 43% 49%, black 5%, transparent 72%);
+  transition: background-color 0.55s;
+}
+.icecream .sundae {
+  pointer-events: none;
+  transition: transform 0.42s cubic-bezier(0.2, 0.75, 0.2, 1);
+  filter: drop-shadow(0 8px 7px #55290020);
+}
+.icecream .sundae img {
+  transition:
+    left 0.32s,
+    top 0.32s;
+}
+.icecream .flavour-wheel {
+  right: 7px;
+  gap: 5px;
+  justify-items: end;
+  direction: ltr;
+}
+.icecream .flavour-wheel button {
+  width: clamp(40px, 7vh, 66px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: white;
+  box-shadow: 0 2px 7px #19132412;
+  border: 1px solid #0001;
+}
+.icecream .flavour-wheel button img {
+  width: 83%;
+}
+.icecream .flavour-wheel button:has(b) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.icecream .flavour-wheel b {
+  width: 17px;
+  height: 17px;
+  font-size: 10px;
+  top: 0;
+}
+.scoop-strip {
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 3px 20px #32221412;
+  border: 1px solid #ededf1;
+}
+.scoop-strip b {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 850;
+}
+.scoop-strip button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.scoop-strip img {
+  width: 85%;
+}
+.scoop-strip span {
+  position: absolute;
+  left: -2px;
+  bottom: 0;
+  background: #20202a;
+  color: white;
+  border-radius: 50%;
+  font: bold 14px/18px sans-serif;
+  width: 18px;
+}
+.icecream .picks.vessel {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.icecream .picks.sauce {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.icecream .option {
+  border-radius: 18px;
+  background: #f9f9fb;
+  border-color: transparent;
+  padding-block: 10px;
+  animation: scoop-in 0.32s ease-out both;
+}
+.icecream .option[aria-pressed="true"] {
+  background: #eef4ff;
+  border-color: var(--accent);
+}
+.icecream .option b {
+  left: 3px;
+  top: 4px;
+}
+.icecream .option img {
+  filter: drop-shadow(0 4px 3px #43220d1a);
+}
+.icecream .choices {
+  border: 0;
+  background: #f3f5fa;
+  border-radius: 15px;
+  padding: 4px;
+  gap: 1px;
+}
+.icecream .choices button {
+  border: none;
+  border-radius: 12px;
+  font-weight: 800;
+}
+.icecream .choices button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 2px 6px #22335b19;
+}
+.icecream .tools {
+  justify-content: center;
+}
+.icecream .tools button {
+  min-height: 38px;
+}
+.icecream .tools button:first-child {
+  background: var(--accent);
+  color: #fff;
+}
+.icecream .tools button:last-child {
+  background: transparent;
+  color: #595765;
+}
+.icecream .config h1 {
+  text-align: center;
+}
+.icecream .display-caption > b {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+.icecream .mix-alert {
+  bottom: 5px;
+  background: #fff;
+  color: #a62d1c;
+  box-shadow: 0 2px 12px #4c23151a;
+  direction: rtl;
+}
+@keyframes scoop-in {
+  from {
+    opacity: 0.3;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 820px) {
+  .studio.icecream .display-pane {
+    position: relative;
+    top: 0;
+    z-index: auto;
+    padding: 13px 11px 0;
+    box-shadow: none !important;
+  }
+  .icecream .preview {
+    height: clamp(274px, min(39svh, 87vw), 375px);
+  }
+  .icecream .sundae {
+    width: clamp(267px, min(38svh, 86vw), 370px);
+  }
+  .icecream .flavour-wheel button {
+    width: clamp(39px, min(5.5svh, 12vw), 53px);
+  }
+  .icecream .config {
+    padding: 12px 12px 18px;
+  }
+  .icecream .config h1 {
+    font-size: clamp(21px, 6vw, 28px);
+  }
+  .icecream .choices button {
+    font-size: clamp(10px, 3vw, 14px);
+    padding: 6px 2px;
+    min-height: 39px;
+  }
+  .icecream .tools {
+    margin: 8px 0;
+  }
+  .icecream .tools button {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .icecream .display-caption {
+    padding-inline: 6px;
+  }
+  .icecream .option img {
+    height: 55px;
+  }
+  .icecream .option {
+    min-width: 0;
+    padding: 8px 2px;
+  }
+  .icecream .option strong {
+    font-size: clamp(11px, 3.05vw, 13px);
+  }
+}
+@media (max-width: 360px) {
+  .scoop-strip {
+    left: 0;
+    padding-inline: 1px;
+  }
+  .scoop-strip button {
+    width: 34px;
+    height: 34px;
+  }
+  .icecream .tools button {
+    padding-inline: 7px;
+  }
+  .icecream .sundae {
+    width: 81vw;
+  }
+}

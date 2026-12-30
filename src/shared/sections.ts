@@ -6,6 +6,8 @@ const sequence: StudioId[] = [
   "apparel",
   "pizza",
   "icecream",
+  "azbari",
+  "cookies",
 ];
 export const sections = sequence.filter(
   (id) =>

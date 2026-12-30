@@ -50,7 +50,7 @@ interface AppState {
 let seq = 1;
 
 export const useAppStore = create<AppState>((set, get) => ({
-  activeStudio: sections[0],
+  activeStudio: sections.find(id => id === location.hash.slice(1)) ?? sections[0],
   drawerOpen: false,
   cartOpen: false,
   soundEnabled: true,
@@ -63,6 +63,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   bagPulse: 0,
 
   setStudio: (studio) => {
+    history.replaceState(null, "", "#"+studio);
     if (get().activeStudio === studio) window.scrollTo(0, 0);
     set({ activeStudio: studio, drawerOpen: false });
   },
