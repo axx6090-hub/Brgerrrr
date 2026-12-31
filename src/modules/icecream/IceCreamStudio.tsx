@@ -2,7 +2,7 @@ import { Fountain } from "./Fountain";
 import { Backdrop } from "../../shared/Backdrop";
 import { FlavourAir } from "../../shared/FlavourAir";
 import "./style.css";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Option, photo, Studio, Tabs } from "../../shared/Studio";
 import {
@@ -112,9 +112,26 @@ function Sundae({ cup, balls, sauce, bits, finish }: Mix) {
     </div>
   );
 }
+let visited = false;
+const introKey = "baghdad-crust-intro";
 export function IceCreamStudio() {
+  const [intro, setIntro] = useState(() => {
+    if (visited) return false;
+    try { return !sessionStorage.getItem(introKey); }
+    catch { return true; }
+  });
+  useEffect(() => {
+    if (!intro) return;
+    visited = true;
+    try { sessionStorage.setItem(introKey, "1"); }
+    catch { /* The in-memory flag still covers navigation. */ }
+    const timer = setTimeout(() => setIntro(false), 1700);
+    return () => clearTimeout(timer);
+  }, [intro]);
   const [offset, rotate] = useState(0);
   const dragged = useRef(false);
+  const scoop = useRef<HTMLImageElement>(null);
+  const gesture = useRef<{ pointer: number; x: number; y: number; axis?: "wheel" | "scoop" } | null>(null);
   const flavours = ICE_ITEMS.filter((i) => i.category === "flavour");
   const [history, record] = useState<Mix[]>([initial]);
   const state = history[history.length - 1];
@@ -125,15 +142,22 @@ export function IceCreamStudio() {
   const ids = [cup, ...balls, sauce, ...bits, ...finish].filter(Boolean);
   const price = calcIcePrice(cup, balls, sauce, bits, finish);
   const save = (change: Partial<Mix>) => {
+    setIntro(false);
     warn("");
     record([...history.slice(-30), { ...state, ...change }]);
   };
+  function addBall(id: string) {
+    go(1);
+    if (balls.length === 3) warn("ثلاث كرات كحد أقصى، احذف وحدة حتى تبدّل النكهة.");
+    else save({ balls: [...balls, id] });
+  }
+  function endDrag() {
+    gesture.current = null;
+    if (scoop.current) scoop.current.hidden = true;
+  }
   function choose(id: string) {
     if (cat === "vessel") return save({ cup: id });
-    if (cat === "flavour")
-      return balls.length === 3
-        ? warn("ثلاث كرات كحد أقصى، احذف وحدة حتى تبدّل النكهة.")
-        : save({ balls: [...balls, id] });
+    if (cat === "flavour") return addBall(id);
     if (!balls.length) {
       go(1);
       warn("اختار نكهة بالأول");
@@ -180,8 +204,8 @@ export function IceCreamStudio() {
       stage={
         <>
           <Backdrop variant="gelato" colour={accent} selection={ids.join(":")} />
-          {balls.length > 0 && <FlavourAir flavour={balls[balls.length - 1].slice(3)} />}
-          <Fountain key={cup + balls.join()} colour={balls.length ? accent : "#85baff"} />
+          {balls.length > 0 && <FlavourAir key={balls.join()} flavour={balls[balls.length - 1].slice(3)} />}
+          {intro && <Fountain colour="#85baff" />}
           <Sundae {...state} />
           <div className="scoop-strip">
             <b dir="ltr">{balls.length} / 3</b>
@@ -198,24 +222,8 @@ export function IceCreamStudio() {
               </button>
             ))}
           </div>
-          <motion.div
-            className="flavour-wheel"
-            onPointerDown={() => (dragged.current = false)}
-            onPan={(_, p) => {
-              if (Math.abs(p.offset.y) > 8) dragged.current = true;
-            }}
-            onPanEnd={(_, p) => {
-              if (Math.abs(p.offset.y) > 14)
-                rotate(
-                  (o) =>
-                    (o -
-                      Math.sign(p.offset.y) *
-                        Math.ceil(Math.abs(p.offset.y) / 66) +
-                      60) %
-                    6,
-                );
-            }}
-          >
+          <img ref={scoop} hidden className="scoop-in-hand" alt="" />
+          <motion.div className="flavour-wheel">
             {flavours.map((_, i) => {
               const item = flavours[(i + offset) % flavours.length];
               const n = balls.filter((id) => id === item.id).length;
@@ -225,11 +233,47 @@ export function IceCreamStudio() {
                   key={item.id}
                   aria-label={"أضف " + item.name}
                   style={{ marginRight: Math.round(Math.pow(i - 2.5, 2) * 4) }}
-                  onClick={(e) => {
-                    if (dragged.current && e.detail) return;
-                    go(1);
-                    if (balls.length < 3) save({ balls: [...balls, item.id] });
-                    else warn("اضغط × على الكرة حتى تبدّلها");
+                  onPointerDown={e => {
+                    if (!e.isPrimary || e.button !== 0) return;
+                    dragged.current = false;
+                    gesture.current = { pointer: e.pointerId, x: e.clientX, y: e.clientY };
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                  }}
+                  onPointerMove={e => {
+                    const g = gesture.current;
+                    const ghost = scoop.current;
+                    if (!g || g.pointer !== e.pointerId || !ghost) return;
+                    const dx = e.clientX - g.x;
+                    const dy = e.clientY - g.y;
+                    if (!g.axis && Math.hypot(dx, dy) < 9) return;
+                    g.axis ??= Math.abs(dx) > Math.abs(dy) ? "scoop" : "wheel";
+                    dragged.current = true;
+                    if (g.axis === "wheel") return;
+                    const box = ghost.parentElement!.getBoundingClientRect();
+                    if (ghost.hidden) ghost.src = photo(item.id);
+                    ghost.hidden = false;
+                    ghost.style.left = e.clientX - box.left + "px";
+                    ghost.style.top = e.clientY - box.top + "px";
+                  }}
+                  onPointerUp={e => {
+                    const g = gesture.current;
+                    if (!g || g.pointer !== e.pointerId) return;
+                    const dy = e.clientY - g.y;
+                    if (g.axis === "wheel" && Math.abs(dy) > 14) {
+                      const steps = Math.sign(dy) * Math.ceil(Math.abs(dy) / 66);
+                      rotate(o => ((o - steps) % flavours.length + flavours.length) % flavours.length);
+                    } else if (g.axis === "scoop") {
+                      const box = scoop.current!.parentElement!.getBoundingClientRect();
+                      const x = (e.clientX - box.left) / box.width;
+                      if (x > .18 && x < .75 && e.clientY > box.top && e.clientY < box.bottom)
+                        addBall(item.id);
+                    }
+                    endDrag();
+                  }}
+                  onLostPointerCapture={endDrag}
+                  onPointerCancel={endDrag}
+                  onClick={e => {
+                    if (!dragged.current || !e.detail) addBall(item.id);
                   }}
                 >
                   <img draggable={false} src={photo(item.id)} alt="" />
@@ -242,6 +286,7 @@ export function IceCreamStudio() {
       }
     >
       {notice && <div role="status" className="mix-alert">{notice}</div>}
+      <p className="scoop-tip">اسحب النكهة للآيسكريم أو اضغط عليها</p>
       <div className="tools">
         <button onClick={surprise}>فاجئني</button>
         <button

@@ -107,13 +107,14 @@ export function ApparelStudio() {
           {delivery && !reduce && (
             <div className="delivery-flight" aria-hidden="true"
               onAnimationEnd={event => {
-                if (event.animationName === "parcel-drop") setDelivery(false);
+                if (event.animationName === "flight-end") setDelivery(false);
               }}>
               <div className="paper-flight"><i /><i /></div>
-              <div className="parcel">
+              <div className="parcel"><div className="carton">
                 <i className="parcel-rear" />
                 <i className="parcel-front">BC</i><i className="parcel-side" />
-                <i className="parcel-lid" />
+                <i className="parcel-left" /><i className="parcel-lid" />
+              </div>
               </div>
             </div>
           )}

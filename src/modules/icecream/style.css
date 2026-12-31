@@ -273,3 +273,18 @@
     width: 81vw;
   }
 }
+
+.scoop-in-hand:not([hidden]) {
+  position: absolute;
+  z-index: 24;
+  pointer-events: none;
+  width: clamp(62px, 23%, 105px);
+  translate: -50% -63%;
+  filter: drop-shadow(0 12px 7px #42200944);
+}
+.icecream .scoop-tip {
+  font-size: 13px;
+  text-align: center;
+  color: #595765;
+  margin-top: 4px;
+}

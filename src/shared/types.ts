@@ -61,7 +61,7 @@ export const STUDIO_THEMES: Record<StudioId, StudioTheme> = {
     id: 'feast',
     nameAr: 'سُفرة المندي والمنسف',
     shortAr: 'المندي والمنسف',
-    subtitleAr: 'مندي ومنسف ومقلوبة عراقية',
+    subtitleAr: 'مندي لحم ودجاج ومنسف بالجميد',
     surfaceBg: '#EFE9DE',
     surfaceMuted: '#EAE0CE',
     accent: '#8f5013',

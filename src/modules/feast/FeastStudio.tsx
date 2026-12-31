@@ -28,12 +28,6 @@ const dishes = [
     desc: "لحم طري مع لبن الجميد وخبز الشراك واللوز المحمّص",
   },
   {
-    id: "maq",
-    name: "مقلوبة عراقية",
-    price: 22000,
-    desc: "باذنجان وطماطم ورز متبّل على الطريقة العراقية",
-  },
-  {
     id: "mix",
     name: "مندي لحم ودجاج",
     price: 28000,
@@ -77,7 +71,7 @@ export function FeastStudio() {
         slides={dishes.map((d, j) => [
           d.name,
           d.desc,
-          ["#e5b673", "#efc487", "#f2e1b9", "#da986c", "#f2bd80"][j],
+          ["#e5b673", "#efc487", "#f2e1b9", "#f2bd80"][j],
           d.id === "mix" ? "mandi-tray.jpg" : "studio/" + d.id + ".jpg",
         ])}
         product={plate}
@@ -105,7 +99,7 @@ export function FeastStudio() {
             style={{
               background:
                 "radial-gradient(closest-side," +
-                ["#dda45b75", "#d1894f70", "#fff7db", "#a94a2c50", "#d7ac7966"][
+                ["#dda45b75", "#d1894f70", "#fff7db", "#d7ac7966"][
                   idx
                 ] +
                 ",transparent)",

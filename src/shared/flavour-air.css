@@ -40,3 +40,19 @@
   from { transform: translate3d(-4px, 8px, -48px) rotateX(-14deg) rotateZ(-10deg); }
   to { transform: translate3d(5px, -9px, 36px) rotateY(22deg) rotateZ(14deg); }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .icecream .flavour-air[data-moving=true] span {
+    animation: flavour-rise 4s ease-in-out infinite alternate, scoop-flight .78s ease-out both;
+    --flight-x: 180%;
+    --flight-y: 245%;
+  }
+  .icecream .flavour-air span:nth-child(even) { animation-delay: -1.5s, .09s; }
+  .icecream .flavour-air span:is(:nth-child(2),:nth-child(3)) { --flight-x: -170%; }
+  .icecream .flavour-air span:nth-child(n+3) { --flight-y: -235%; }
+}
+@keyframes scoop-flight {
+  from { translate: var(--flight-x) var(--flight-y) -100px; scale: .3; opacity: 0; }
+  55% { scale: 1.18; opacity: 1; }
+  to { translate: 0 0 0; scale: 1; opacity: 1; }
+}

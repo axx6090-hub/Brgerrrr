@@ -23,7 +23,7 @@ const places = [
   [48, 91, 36, 18],
   [37, 12, 23, 23],
 ];
-const img = (i: number) =>
+const img = (i: number) => i === 1 ? "./assets/feast/half-roast.webp" :
   "./assets/feast/" + "toppings" + i + ".webp";
 export default function Clay() {
   const [base, choose] = useState(-1),
@@ -83,7 +83,7 @@ export default function Clay() {
         {[rice, extras.slice(0, 3), extras.slice(3)].map((list, g) => (
           <div key={g}>
             <h2>{["اختار التمن", "دجاج لو لحم؟", "شنو تحب ويّاها؟"][g]}</h2>
-            <div>
+            <div className={g === 0 ? "rice-picks" : undefined}>
               {list.map((label, j) => {
                 let k = g ? extras.indexOf(label) : -2 - j;
                 return (
