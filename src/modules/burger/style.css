@@ -239,7 +239,7 @@
 }
 .hero-product .feature-preset {
   width: 100%;
-  mask-image: radial-gradient(ellipse 61% 53%, black 67%, transparent 90%);
+  mask-image: radial-gradient(ellipse 61% 53%, black 78%, transparent 98%);
 }
 .hero-product .cycle {
   display: grid;

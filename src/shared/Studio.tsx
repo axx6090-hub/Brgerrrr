@@ -8,7 +8,7 @@ import { STUDIO_THEMES, type StudioId } from "./types";
 import { playFoley } from "./foley";
 import { useReducedMotion } from "motion/react";
 
-export const photo = (name: string, ext = "png") =>
+export const photo = (name: string, ext = import.meta.env.PROD ? "webp" : "png") =>
   import.meta.env.BASE_URL + "assets/studio/" + name + "." + ext;
 
 type Props = {

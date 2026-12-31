@@ -459,7 +459,7 @@ nav[hidden] {
 .feast-reel .steam-air, .clay-preview .steam-air {
   bottom: 34%;
   height: 72%;
-  opacity: .95;
+  opacity: .74;
   filter: blur(1px);
 }
 

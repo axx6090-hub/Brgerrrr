@@ -340,10 +340,10 @@ export const INGREDIENT_MAP = new Map<string, BurgerIngredient>(
 
 // Exact 6 fixed signature burgers requested by Ayman ("ست برجر ثابتة")!
 export const JOE: FixedBurgerPreset[] = [
-  {id:"joe-fire", name:"برجر 2X فاير", calories:"≈ 820 سعرة", badge:"حار جداً", menuPrice:7500, photo:"./assets/joe/0.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-dynamite","veg-jalapeno","veg-coleslaw"]},
-  {id:"joe-ranch", name:"رانش برجر", calories:"≈ 860 سعرة", badge:"دجاج", menuPrice:6500, photo:"./assets/joe/1.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-ranch","veg-lettuce"]},
-  {id:"joe-honey", name:"هني مسترد", calories:"≈ 790 سعرة", badge:"دجاج", menuPrice:7000, photo:"./assets/joe/2.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-honey","veg-pickles"]},
-  {id:"joe-nashville", name:"جو ناشفيل برجر", calories:"≈ 820 سعرة", badge:"حار", menuPrice:7500, photo:"./assets/joe/3.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-buffalo","veg-pickles"]},
+  {id:"joe-fire", name:"برجر 2X فاير", calories:"≈ 820 سعرة", badge:"حار جداً", menuPrice:7500, photo:"./assets/joe/hd-0.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-dynamite","veg-jalapeno","veg-coleslaw"]},
+  {id:"joe-ranch", name:"رانش برجر", calories:"≈ 860 سعرة", badge:"دجاج", menuPrice:6500, photo:"./assets/joe/hd-1.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-ranch","veg-lettuce"]},
+  {id:"joe-honey", name:"هني مسترد", calories:"≈ 790 سعرة", badge:"دجاج", menuPrice:7000, photo:"./assets/joe/hd-2.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-honey","veg-pickles"]},
+  {id:"joe-nashville", name:"جو ناشفيل برجر", calories:"≈ 820 سعرة", badge:"حار", menuPrice:7500, photo:"./assets/joe/hd-3.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-buffalo","veg-pickles"]},
   {id:"joe-classic", name:"كلاسيك برجر لحم", calories:"≈ 730 سعرة", badge:"لحم", menuPrice:8000, photo:"./assets/sig-classic.jpg", bunId:"bun-brioche", layers:["patty-iraqi","cheese-american","sauce-classic"]},
   {id:"joe-truffle", name:"ترافل برجر", calories:"≈ 740 سعرة", badge:"لحم", menuPrice:9000, photo:"./assets/sig-truffle.jpg", bunId:"bun-brioche", layers:["patty-iraqi","cheese-cheddar","sauce-truffle"]},
 ];

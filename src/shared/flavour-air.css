@@ -30,7 +30,7 @@
 .flavour-air span:nth-child(4) {
   left: 14%; top: 78%; width: 11%; rotate: 68deg;
   animation-delay: -1s;
-  filter: blur(1px);
+
 }
 .icecream .flavour-air span { left: 5%; top: 8%; width: 14%; }
 .icecream .flavour-air span:nth-child(2) { left: 66%; top: 5%; width: 10%; }
