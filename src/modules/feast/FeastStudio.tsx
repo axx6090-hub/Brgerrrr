@@ -1,3 +1,4 @@
+import { formatIQD } from "../../shared/pricing";
 import { mealSides } from "../../shared/MealSides";
 import { Plate, rice, halfPrice } from "./Plate";
 import Showcase from "../../shared/Showcase";
@@ -186,7 +187,7 @@ export function FeastStudio() {
             <div key={x.id}>
               <img src={img(x.id)} alt="" />
               <div>
-                {x.name}
+                {x.name}<small>{formatIQD(x.price)}</small>
               </div>
               <div className="adjust">
                 <button

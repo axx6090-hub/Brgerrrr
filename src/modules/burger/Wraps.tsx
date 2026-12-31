@@ -1,3 +1,4 @@
+import { formatIQD } from "../../shared/pricing";
 import { Boxes, BoxShortcut } from "../../shared/Boxes";
 import { MealSides, sideSelection } from "../../shared/MealSides";
 import { useState, useEffect, useRef, type ReactNode } from "react";
@@ -229,7 +230,7 @@ export default function Wraps({ children }: { children: ReactNode }) {
                   );
                 }}
               >
-                أضف للسلة
+                أضف للسلة {filled && formatIQD(total)}
               </button>
               <button
                 onClick={() => {

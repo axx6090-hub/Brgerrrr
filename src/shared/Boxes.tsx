@@ -1,16 +1,16 @@
+import { formatIQD } from "./pricing";
 import { useState } from "react";
 import { PackageOpen, ShoppingBag } from "lucide-react";
 import { useAppStore } from "./store";
 import { mealSides } from "./MealSides";
 import { playFoley } from "./foley";
-import { SteamEffect } from "./SteamEffect";
 import "./boxes.css";
 
 const boxes = {
-  burger: {name:"بوكس البرگر", photo:0, price:18000, count:2, food:"برگر لحم بالجبن × ٢، بطاطا، كاتشب وصوص جو"},
-  shawarma: {name:"بوكس الشاورما", photo:1, price:12000, count:2, food:"لفّتين شاورما دجاج مقطّعة، بطاطا، طرشي لفت، ثومية وصوص حار"},
-  pizza: {name:"بوكس البيتزا", photo:2, price:14000, count:2, food:"بيتزا ببروني ٨ قطع، بطاطا، صوص طماطة وثومية"},
-  mixed: {name:"بوكس اللّمّة", photo:3, price:29000, count:4, food:"بيتزا خضار، ميني برگر لحم × ٢، شاورما دجاج مقطّعة، بطاطا، ثومية وصوص جو"},
+  burger: {name:"بوكس البرگر", photo:"wrap-box", price:18000, count:2, food:"برگر لحم بالجبن × ٢، بطاطا، كاتشب وصوص جو"},
+  shawarma: {name:"بوكس الشاورما", photo:"wrap-box", price:12000, count:2, food:"لفّتين شاورما دجاج مقطّعة، بطاطا، طرشي لفت، ثومية وصوص حار"},
+  pizza: {name:"بوكس البيتزا", photo:"pizza-box", price:14000, count:2, food:"بيتزا ببروني ٨ قطع، بطاطا، صوص طماطة وثومية"},
+  mixed: {name:"بوكس اللّمّة", photo:"pizza-box", price:29000, count:4, food:"بيتزا خضار، ميني برگر لحم × ٢، شاورما دجاج مقطّعة، بطاطا، ثومية وصوص جو"},
 };
 type Kind = Exclude<keyof typeof boxes, "mixed">;
 const drinks = mealSides.slice(0,3);
@@ -38,18 +38,17 @@ function BoxCard({id,add}:{id:keyof typeof boxes;add:ReturnType<typeof useAppSto
     set(prev=>prev.map((n,j)=>i===j?Math.min(6,Math.max(0,n+delta)):n));
   }
   return <article className="box-card">
-    <div className="box-shot">
-      <img src={"./assets/boxes/hd-"+box.photo+".webp"} loading="lazy" alt={box.name}/>
-      <SteamEffect intensity="soft"/>
+    <figure className={"box-shot box-shot--"+box.photo}>
+      <img src={"./assets/boxes/"+box.photo+".jpg"} loading="lazy" alt="صورة بوكسات التقديم"/>
       <span>يكفي {box.count===2?"شخصين":"٤ أشخاص"}</span>
-    </div>
+    </figure>
     <div className="box-info">
       <h2>{box.name}</h2>
       <p>{box.food}</p>
       <details>
         <summary>{chosen.length?chosen.join("، "):"تضيف مشروبات؟"}</summary>
         {drinks.map((d,i)=><div className="box-drink" key={d.id}>
-          <img src={d.src} alt=""/><strong>{d.name}</strong>
+          <img src={d.src} alt=""/><strong>{d.name}<small className="block">{formatIQD(d.id==="water"?500:1000)}</small></strong>
           <button aria-label={"زيادة "+d.name} disabled={qty[i]>=6} onClick={()=>adjust(i,1)}>+</button>
           <b>{qty[i]}</b>
           <button aria-label={"إنقاص "+d.name} disabled={!qty[i]} onClick={()=>adjust(i,-1)}>−</button>
@@ -60,7 +59,7 @@ function BoxCard({id,add}:{id:keyof typeof boxes;add:ReturnType<typeof useAppSto
         const rect=e.currentTarget.getBoundingClientRect();
         add({studio:id==="pizza"?"pizza":"burger", id:"box-"+id+"-"+qty.join("-"),title:box.name,
           summary:[box.food,...chosen].join(" · "),unitPrice:total,accentColor:"#875007",badgeText:"بوكس"},1,{x:rect.left+rect.width/2,y:rect.top});
-      }}><ShoppingBag size={18}/>أضف البوكس للسلة</button>
+      }}><ShoppingBag size={18}/>أضف البوكس للسلة · {formatIQD(total)}</button>
     </div>
   </article>;
 }

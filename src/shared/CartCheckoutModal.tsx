@@ -1,3 +1,4 @@
+import { Package } from "lucide-react";
 import { Checkout } from "./Checkout";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -122,7 +123,7 @@ export function CartCheckoutModal() {
                           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[11px] font-black text-white"
                           style={{ backgroundColor: item.accentColor }}
                         >
-                          {item.badgeText || "طلب"}
+                          <Package size={22} aria-label="بوكس الطلب" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between gap-2">

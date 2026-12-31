@@ -1,3 +1,4 @@
+import { formatIQD } from "../../shared/pricing";
 import { Boxes } from "../../shared/Boxes";
 import { JoeExtras, groups } from "./JoeExtras";
 import { JOE, menuPrice } from "./data";
@@ -305,6 +306,7 @@ function BurgerHome() {
           <div className="slide-label" aria-live="polite">
             <bdi dir="ltr">{String(slide + 1).padStart(2, "0")} / 07</bdi>
             <span>{featured?.name || "طبقات بغداد"}</span>
+            {featured && <bdi>{formatIQD(menuPrice(featured))}</bdi>}
           </div>
         </div>
       </section>
@@ -404,6 +406,7 @@ function BurgerHome() {
                     </div>
                   </div>
 
+                  <p className="px-5 pt-2 font-bold">{formatIQD(menuPrice(burger) + sideSelection(orders[burger.id],true).price)}</p>
                   <MealSides burger compact ids={orders[burger.id]} change={ids => setOrders(prev => ({...prev, [burger.id]: ids}))} />
                   <div className="mt-4 flex items-center justify-between gap-2 border-t border-black/10 px-5 py-4">
                     <div className="font-display text-lg font-black tabular-nums">

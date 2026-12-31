@@ -1,0 +1,19 @@
+.packing-box {
+  position:relative; translate:-50% -50%; width:78px; height:58px;
+  border:2px solid #97602e; background:#986331; color:#fff9e9;
+  display:grid; place-items:center; font-size:12px; font-weight:900;
+  perspective:270px; box-shadow:0 7px 14px #32150755;
+}
+.packing-shawarma,.packing-burger {height:52px}
+.packing-pizza,.packing-feast {width:104px;height:104px}
+.packing-apparel {width:100px;height:72px}
+.packing-large {width:128px;height:96px}
+.packing-box i {
+  position:absolute; inset:0; background:#dfaa69; border:1px solid #9c632f;
+  animation:packing-fold .36s ease both; backface-visibility:visible;
+}
+.packing-box i:nth-of-type(1){inset:0 50% 0 0;transform-origin:left;--open:rotateY(-124deg)}
+.packing-box i:nth-of-type(2){inset:0 0 0 50%;transform-origin:right;--open:rotateY(124deg);animation-delay:.04s}
+.packing-box i:nth-of-type(3){inset:50% 0 0;transform-origin:bottom;--open:rotateX(-118deg);animation-delay:.11s}
+.packing-box i:nth-of-type(4){transform-origin:top;--open:rotateX(138deg);animation-delay:.19s;background:linear-gradient(90deg,#d99e60 44%,#f2c789 44% 56%,#d99e60 56%)}
+@keyframes packing-fold {from{transform:var(--open)}to{transform:none}}

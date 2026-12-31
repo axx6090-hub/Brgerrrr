@@ -1,3 +1,4 @@
+import { formatIQD } from "../../shared/pricing";
 import { MealSides, sideSelection } from "../../shared/MealSides";
 import { useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
@@ -395,6 +396,7 @@ export function BurgerBuilder({
                           </span>
                         )}
 
+                        {ing.price > 0 && <small>{formatIQD(ing.price)}</small>}
                         {qty > 0 && (
                           <span className="absolute -left-1 -top-1 flex h-6 min-w-[24px] items-center justify-center rounded-full bg-[#D9381E] px-1 text-[10px] font-black text-white shadow-md">
                             {qty}×
@@ -411,6 +413,7 @@ export function BurgerBuilder({
                         {ing.name}
                       </div>
                       <div className="flex h-6 items-center gap-1.5">
+                        {ing.price > 0 && <small>{formatIQD(ing.price)}</small>}
                         {qty > 0 && (
                           <button
                             type="button"
@@ -513,7 +516,7 @@ export function BurgerBuilder({
                     "اختار الحشوة أولاً"
                   ) : (
                     <>
-                      <span>أضف للسلة</span>
+                      <span>أضف للسلة · {formatIQD(totalPrice)}</span>
                     </>
                   )}
                 </button>

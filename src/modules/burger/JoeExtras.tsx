@@ -1,3 +1,4 @@
+import { formatIQD } from "../../shared/pricing";
 import { useState } from "react";
 import { useAppStore } from "../../shared/store";
 
@@ -38,6 +39,7 @@ export function JoeExtras({group}:{group:string}) {
         </select>)}
       </div>
       <div className="mt-auto flex items-center justify-between border-t border-black/10 px-5 py-4 font-bold">
+        <bdi>{formatIQD(price)}</bdi>
         <button className="rounded-full bg-[#d9381e] px-5 py-2 text-sm text-white" onClick={()=>add({
           studio:"burger", id:"joe-extra-"+i+"-"+indices.join("-"),title:name,summary,unitPrice:price,accentColor:"#D9381E",badgeText:"جو برجر"
         },1)}>أضف</button>

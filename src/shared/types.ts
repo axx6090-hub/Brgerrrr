@@ -26,6 +26,8 @@ export interface OrderRecord {
 }
 
 export interface FlyPayload {
+  studio: StudioId;
+  large: boolean;
   id: number;
   fromX: number;
   fromY: number;

@@ -66,13 +66,15 @@ export const useAppStore = create<AppState>((set, get) => ({
         ? state.items.map((i) => (i.id === id ? { ...i, qty: i.qty + qty } : i))
         : [...state.items, { ...item, qty }];
 
-      const nextFly = origin
+      const nextFly = !state.cartOpen && !matchMedia("(prefers-reduced-motion: reduce)").matches
         ? [
             ...state.flyQueue,
             {
               id: flyId,
-              fromX: origin.x,
-              fromY: origin.y,
+              studio: item.studio,
+              large: item.id.startsWith("box-"),
+              fromX: origin?.x ?? innerWidth / 2,
+              fromY: origin?.y ?? innerHeight * .65,
               color: item.accentColor,
               label: item.badgeText || item.title.slice(0, 2),
             },

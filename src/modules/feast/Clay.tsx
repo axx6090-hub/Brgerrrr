@@ -1,3 +1,4 @@
+import { formatIQD } from "../../shared/pricing";
 import { mealSides } from "../../shared/MealSides";
 import { useState } from "react";
 import { SteamEffect } from "../../shared/SteamEffect";
@@ -102,7 +103,7 @@ export default function Clay() {
                     onClick={() => toggle(k)}
                   >
                     {k < 0 ? <Rice index={j} /> : <img alt="" src={img(k)} />}
-                    {label}
+                    {label}{g === 2 && <small>{formatIQD(sidePrice(k))}</small>}
                   </button>
                 );
               })}
@@ -130,7 +131,7 @@ export default function Clay() {
             )
           }
         >
-          أضف للسلة
+          أضف للسلة {meat >= 0 && base !== -1 && formatIQD(total)}
         </button>
         <button
           onClick={() => {

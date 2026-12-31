@@ -1,3 +1,4 @@
+import "./packing.css";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Undo2, X } from "lucide-react";
@@ -36,24 +37,28 @@ export function FlyToBagOverlay({
           <motion.div
             key={fly.id}
             initial={{
-              x: fly.fromX - 24,
-              y: fly.fromY - 24,
+              x: fly.fromX,
+              y: fly.fromY,
               scale: 1.1,
               opacity: 1,
             }}
             animate={{
-              x: [fly.fromX - 24, (fly.fromX + toX) / 2, toX - 18],
-              y: [fly.fromY - 24, Math.min(fly.fromY, toY) - 90, toY - 18],
-              scale: [1.1, 0.9, 0.3],
-              rotate: [0, -18, 22],
-              opacity: [1, 1, 0.25],
+              x: [fly.fromX, fly.fromX, (fly.fromX + toX) / 2, toX],
+              y: [fly.fromY, fly.fromY, Math.min(fly.fromY, toY) - 55, toY],
+              scale: [1, 1, .72, .14],
+              rotate: [0, 0, -12, 12],
+              opacity: [1, 1, 1, 0],
             }}
-            transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.17, times: [0, .48, .78, 1], ease: [0.22, 1, 0.36, 1] }}
             onAnimationComplete={() => consumeFly(fly.id)}
-            className="absolute left-0 top-0 flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-white text-xs font-extrabold text-white shadow-2xl"
+            className="absolute left-0 top-0"
+            aria-hidden="true"
             style={{ backgroundColor: fly.color }}
           >
-            {fly.label}
+            <div className={"packing-box "+(fly.large ? "packing-large" : "packing-"+fly.studio)}>
+              <span>{fly.label}</span>
+              <i/><i/><i/><i/>
+            </div>
           </motion.div>
         ))}
       </div>

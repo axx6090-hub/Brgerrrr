@@ -1,3 +1,4 @@
+import { formatIQD } from "./pricing";
 import { playFoley } from "./foley";
 import "./MealSides.css";
 
@@ -27,7 +28,7 @@ export function MealSides({ ids = [], change, compact, burger }: {
 }) {
   const title = "مشروبات وصوصات";
   const choices = <div className="meal-options">
-    {(burger ? burgerSides : mealSides).map(({ id, name, src }) => {
+    {(burger ? burgerSides : mealSides).map(({ id, name, src, price }) => {
       const picked = ids.includes(id);
       return <button type="button" key={id} aria-pressed={picked}
         onClick={() => {
@@ -35,7 +36,7 @@ export function MealSides({ ids = [], change, compact, burger }: {
           change(picked ? ids.filter(x => x !== id) : [...ids, id]);
         }}>
         <img src={src} alt="" draggable={false} />
-        {name}
+        {name}<small>{formatIQD(price)}</small>
       </button>;
     })}
   </div>;

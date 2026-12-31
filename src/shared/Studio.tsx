@@ -1,3 +1,4 @@
+import { formatIQD } from "./pricing";
 import type { ReactNode } from "react";
 import { ShoppingBag } from "lucide-react";
 import { ShimmerButton } from "./magic/shimmer-button";
@@ -39,7 +40,7 @@ export function Studio({
     <section className={"studio " + id}>
       <div className="display-pane">
         <div className="display-caption">
-          <b dir="ltr">{label}</b>
+          <b dir="ltr">{label}</b><bdi>{formatIQD(price)}</bdi>
         </div>
         <div className="preview">{stage}</div>
         {hint && <p className="text-center text-sm text-black/65">{hint}</p>}
@@ -77,7 +78,7 @@ export function Studio({
             {disabled || (
               <>
                 <ShoppingBag size={18} />
-                أضف للسلة
+                أضف للسلة · {formatIQD(price)}
               </>
             )}
           </ShimmerButton>
@@ -124,6 +125,7 @@ export function Tabs({
 }
 export function Option({
   name,
+  price,
   src,
   selected,
   choose,
@@ -148,7 +150,7 @@ export function Option({
       }}
     >
       {src ? <img src={src} alt="" /> : <span className="no-cheese">بدون</span>}
-      <strong>{name}</strong>
+      <strong>{name}</strong><small>{price ? formatIQD(price) : "بدون زيادة"}</small>
       {selected && <b dir="ltr">{quantity ? quantity + "×" : "✓"}</b>}
     </button>
   );
