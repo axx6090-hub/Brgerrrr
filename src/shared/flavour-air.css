@@ -1,0 +1,42 @@
+.flavour-air {
+  position: absolute;
+  inset: 0;
+  perspective: 620px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.flavour-air span {
+  position: absolute;
+  background: none no-repeat;
+  background-size: 300% 300%;
+  aspect-ratio: 1;
+  width: 16%;
+  left: 7%;
+  top: 21%;
+  rotate: -28deg;
+  filter: drop-shadow(2px 9px 6px #54241038);
+  animation: flavour-rise 4.8s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.flavour-air[data-moving=true] span { animation-play-state: running; }
+.flavour-air span:nth-child(2) {
+  left: 76%; top: 9%; width: 13%; rotate: 38deg;
+  animation-delay: -2.2s;
+}
+.flavour-air span:nth-child(3) {
+  left: 71%; top: 66%; width: 21%; rotate: 25deg;
+  animation-delay: -4s;
+}
+.flavour-air span:nth-child(4) {
+  left: 14%; top: 78%; width: 11%; rotate: 68deg;
+  animation-delay: -1s;
+  filter: blur(1px);
+}
+.icecream .flavour-air span { left: 5%; top: 8%; width: 14%; }
+.icecream .flavour-air span:nth-child(2) { left: 66%; top: 5%; width: 10%; }
+.icecream .flavour-air span:nth-child(3) { left: 65%; top: 80%; width: 12%; }
+.icecream .flavour-air span:nth-child(4) { left: 6%; top: 81%; width: 12%; }
+@keyframes flavour-rise {
+  from { transform: translate3d(-4px, 8px, -48px) rotateX(-14deg) rotateZ(-10deg); }
+  to { transform: translate3d(5px, -9px, 36px) rotateY(22deg) rotateZ(14deg); }
+}

@@ -63,7 +63,7 @@
 .gelato-glow {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(ellipse at 46% 48%, #ffffffa8, #ffffff30 74%);
+  background-image: radial-gradient(ellipse at 46% 48%, #ffffff91, #ffffff14 74%);
   transition: background-color .4s ease;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -226,10 +226,10 @@
     box-shadow: none !important;
   }
   .icecream .preview {
-    height: clamp(274px, min(39svh, 87vw), 375px);
+    height: clamp(274px, min(46svh, 100vw), 440px);
   }
   .icecream .sundae {
-    width: clamp(267px, min(38svh, 86vw), 370px);
+    width: clamp(267px, min(45svh, 94vw), 422px);
   }
   .icecream .flavour-wheel button {
     width: clamp(39px, min(5.5svh, 12vw), 53px);
@@ -256,7 +256,7 @@
     padding-inline: 6px;
   }
   .icecream .option img {
-    height: 55px;
+    height: clamp(64px, 9svh, 86px);
   }
   .icecream .option {
     min-width: 0;

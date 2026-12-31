@@ -1,3 +1,4 @@
+import { FlavourAir } from "../../shared/FlavourAir";
 import "./style.css";
 import { useState, useRef } from "react";
 import { motion } from "motion/react";
@@ -180,6 +181,7 @@ export function IceCreamStudio() {
             className="gelato-glow"
             style={{ backgroundColor: accent }}
           />
+          {balls.length > 0 && <FlavourAir flavour={balls[balls.length - 1].slice(3)} />}
           <Sundae {...state} />
           <div className="scoop-strip">
             <b dir="ltr">{balls.length} / 3</b>

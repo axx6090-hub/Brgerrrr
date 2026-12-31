@@ -70,9 +70,9 @@ export function BurgerStage3D({
   const topBunY = accY + 4 + hoverGap;
   const totalHeight = topBunY + (bunId === "bun-lettuce" ? 66 : 111);
   const zoom = Math.min(
-    1,
+    Math.min(1.16, (window.innerWidth - 46) / 248),
     (window.innerWidth < 1024
-      ? Math.min(218, window.innerHeight * 0.253)
+      ? Math.min(282, window.innerHeight * 0.31)
       : 372) / totalHeight,
   );
 

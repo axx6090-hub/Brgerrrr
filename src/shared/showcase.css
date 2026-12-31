@@ -28,8 +28,8 @@
 }
 .reel-product {
   position: absolute;
-  width: 78%;
-  height: 88%;
+  width: 85%;
+  height: 96%;
   object-fit: contain;
   filter: drop-shadow(7px 22px 13px #31100033);
   user-select: none;
@@ -230,7 +230,7 @@
     border-radius: 50% 50% 0 0/26px 26px 0 0;
   }
   .azbari-reel .reel-product {
-    height: 97%;
+    height: 100%;
   }
   .reel-art button {
     width: 38px;
@@ -271,4 +271,20 @@
   .reel * {
     transition: none !important;
   }
+}
+
+.reel:is(.cookies-reel,.azbari-reel) .reel-picker {
+  gap: 5px;
+  overflow-x: auto;
+  touch-action: pan-y;
+  padding-block: 6px;
+  scrollbar-width: none;
+}
+.reel:is(.cookies-reel,.azbari-reel) .reel-picker button {
+  flex: 1 1 0;
+  max-width: none;
+}
+.reel:is(.cookies-reel,.azbari-reel) .reel-picker img {
+  width: 100%;
+  height: 100%;
 }

@@ -15,43 +15,36 @@ export function SteamEffect({ intensity = "medium", className = "" }: Props) {
     const ctx = canvas?.getContext("2d");
     if (!ctx || !canvas || reduced) return;
     const count = intensity === "heavy" ? 6 : intensity === "medium" ? 4 : 3;
+    // Cache a feathered puff, then vary its width and drift along each plume.
+    const puff = document.createElement("canvas");
+    puff.width = puff.height = 64;
+    const brush = puff.getContext("2d")!;
+    const mist = brush.createRadialGradient(32, 32, 0, 32, 32, 32);
+    mist.addColorStop(0, "#fffef8");
+    mist.addColorStop(.46, "#fffdf58c");
+    mist.addColorStop(1, "#fffaf000");
+    brush.fillStyle = mist;
+    brush.fillRect(0, 0, 64, 64);
     let last = -1;
     function frame(time: number) {
       if (!ctx || document.hidden || time - last < 1 / 25) return;
       last = time;
       ctx.clearRect(0, 0, 320, 260);
       for (let k = 0; k < count; k++) {
-        const phase = (time / (3.8 + k * 0.26) + k * 0.377) % 1;
         const base = streams[k] * 320;
-        const drift = Math.sin(k * 17) * 25;
-        for (let j = 0; j < 42; j++) {
-          const u = phase - j * 0.012;
-          if (u <= 0) break;
-          const y = rise(u);
-          const twist = 6 * u + time * 1.65 + k * 2;
-          const x =
-            base +
-            drift * y +
-            (Math.sin(twist + u * 4) * 21 + Math.cos(twist * 1.7) * 7) *
-              (y + 0.16);
-          const r = 2.4 + 11 * y + 1.8 * Math.sin(7 * u + k);
-          ctx.fillStyle =
-            "rgba(255,253,244," +
-            Math.sin(Math.PI * u) ** 0.8 *
-              Math.sin((j / 42) * Math.PI) *
-              (0.063 + count * 0.006) +
-            ")";
-          ctx.beginPath();
-          ctx.ellipse(
-            x,
-            254 - y * 248,
-            r,
-            r * 1.92,
-            Math.cos(twist) * 0.55,
-            0,
-            Math.PI * 2,
-          );
-          ctx.fill();
+        const speed = 2.7 + k * .23;
+        for (let j = 0; j < 48; j++) {
+          const age = (j / 48 + time / speed + k * .37) % 1;
+          const y = rise(age);
+          const birth = time - age * speed;
+          const pulse = .56 + .38 * Math.sin(birth * 2.8 + k * 4);
+          const curl = Math.sin(3.8 * birth + y * 3 + k * 5);
+          const x = base + y * (32 * Math.sin(time + k) + 19 * curl)
+            + (5 + y * 11) * Math.cos(birth * 4.8 + k);
+          const radius = 5 + y * (20 + 8 * curl);
+          ctx.globalAlpha = pulse * Math.sin(Math.PI * age) ** .85 * (1 - .6 * y) * .22;
+          ctx.drawImage(puff, x - radius, 250 - y * 245 - radius * 1.8,
+            radius * 2, radius * 3.6);
         }
       }
     }

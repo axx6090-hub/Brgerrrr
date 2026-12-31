@@ -314,7 +314,7 @@
     padding: 124px 16px 26px;
   }
   .hero-product .poster {
-    height: clamp(232px, min(40svh, 94vw), 410px);
+    height: clamp(232px, min(45svh, 100vw), 440px);
   }
   .hero-product .slide-label {
     margin: 10px auto 0;

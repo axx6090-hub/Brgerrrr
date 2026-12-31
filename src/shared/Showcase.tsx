@@ -11,10 +11,14 @@ export default function Showcase({
   id,
   slides,
   children,
+  product,
+  options,
   onChange,
 }: {
   id: "cookies" | "azbari" | "feast";
   slides: Slide[];
+  product?: (index: number) => ReactNode;
+  options?: ReactNode;
   onChange?: (i: number) => void;
   children?: (index: number) => ReactNode;
 }) {
@@ -106,10 +110,17 @@ export default function Showcase({
         }}
       >
         <div className="reel-art">
+          {shake && children?.(i)}
           {!shake && !food && i === 1 && (
             <img className="chunks" src={src("cookies/melt2.webp")} alt="" />
           )}
-          <motion.img
+          {product ? (
+            <motion.div className="reel-product" role="img" aria-label={name} key={file}
+              initial={reduce ? false : { opacity: 0, rotate: -18, scale: .92 }}
+              animate={{ opacity: 1, rotate: 0, scale: 1 }}>
+              {product(i)}
+            </motion.div>
+          ) : <motion.img
             className="reel-product"
             key={file}
             src={src(file)}
@@ -127,7 +138,7 @@ export default function Showcase({
             }
             animate={{ rotate: 0, x: 0, y: 0, opacity: 1 }}
             transition={{ type: "spring", stiffness: 116, damping: 16 }}
-          />
+          />}
           {food && children?.(i)}
           <button aria-label="التالي" onClick={() => jump(i + 1)}>
             <ChevronLeft />
@@ -145,6 +156,7 @@ export default function Showcase({
           </div>
           <h1 aria-live="polite">{name}</h1>
           <p>{desc}</p>
+          {options}
           {shake && (
             <button
               aria-label="المفضلة"
@@ -169,7 +181,7 @@ export default function Showcase({
                 aria-pressed={i === j}
                 onClick={() => jump(j)}
               >
-                <img src={src(img)} alt="" />
+                {product ? product(j) : <img src={src(img)} alt="" />}
               </button>
             ))}
           </div>

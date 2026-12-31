@@ -1,3 +1,4 @@
+import { Plate, rice } from "./Plate";
 import Showcase from "../../shared/Showcase";
 import Clay from "./Clay";
 import "./style.css";
@@ -12,13 +13,13 @@ const dishes = [
     id: "lamb",
     name: "مندي لحم ضاني",
     price: 28000,
-    desc: "ضاني مدخّن على رز بسمتي بالزعفران والمكسّرات",
+    desc: "ضاني مدخّن على تمن بسمتي متبّل",
   },
   {
     id: "chicken",
     name: "مندي دجاج كامل",
     price: 18500,
-    desc: "دجاجة كاملة مشوية فوق تمن أصفر بالزعفران",
+    desc: "دجاجة كاملة مشوية فوق تمن على ذوقك",
   },
   {
     id: "mansaf",
@@ -36,7 +37,7 @@ const dishes = [
     id: "mix",
     name: "مندي لحم ودجاج",
     price: 28000,
-    desc: "صينية لحم ودجاج على رز بالزعفران مع الدقوس واللبن",
+    desc: "صينية لحم ودجاج على تمن متبّل مع الدقوس واللبن",
   },
 ];
 const sides = [
@@ -50,6 +51,16 @@ const sides = [
 const img = (id: string) =>
   id === "mix" ? "./assets/mandi-tray.jpg" : photo(id, "jpg");
 export function FeastStudio() {
+  const [grain, setGrain] = useState(0);
+  const plate = (i: number) => <Plate dish={dishes[i].id} index={grain} />;
+  const palette = (
+    <div className="rice-options" role="group" aria-label="لون التمن">
+      {rice.map((name, i) => (
+        <button key={name} aria-label={name} aria-pressed={i === grain}
+          onClick={() => setGrain(i)}>{name.slice(4)}</button>
+      ))}
+    </div>
+  );
   const [idx, select] = useState(0);
   const [qty, set] = useState<Record<string, number>>({ daqoos: 1, laban: 1 });
   const main = dishes[idx];
@@ -69,6 +80,8 @@ export function FeastStudio() {
           ["#e5b673", "#efc487", "#f2e1b9", "#da986c", "#f2bd80"][j],
           d.id === "mix" ? "mandi-tray.jpg" : "studio/" + d.id + ".jpg",
         ])}
+        product={plate}
+        options={palette}
         onChange={select}
       >
         {() => <SteamEffect intensity="heavy" />}
@@ -83,7 +96,7 @@ export function FeastStudio() {
           chosen.map((x) => qty[x.id] * x.price),
         )}
         summary={[
-          main.name,
+          main.name, rice[grain],
           ...chosen.map((x) => x.name + " ×" + qty[x.id]),
         ].join(" · ")}
         stage={
@@ -98,12 +111,11 @@ export function FeastStudio() {
                 ",transparent)",
             }}
           >
-            <motion.img
-              className={"main-dish " + main.id}
+            <motion.div
+              className="main-dish"
               draggable={false}
               key={main.id}
-              alt={main.name}
-              src={img(main.id)}
+              role="img" aria-label={main.name}
               initial={{ opacity: 0, rotate: -24, scale: 0.8 }}
               animate={{ opacity: 1, rotate: 0, scale: 1 }}
               drag="x"
@@ -115,7 +127,7 @@ export function FeastStudio() {
                     dishes.length,
                 )
               }
-            />
+            >{plate(idx)}</motion.div>
             <SteamEffect intensity="heavy" />
             {chosen.map((x, i) => {
               const a = Math.PI / 4 + (i * 2 * Math.PI) / chosen.length;
@@ -153,6 +165,7 @@ export function FeastStudio() {
             تصوير المنسف · Jktab
           </a>
         )}
+        {palette}
         <div className="dish-list">
           {dishes.map((x, i) => (
             <button
@@ -160,7 +173,7 @@ export function FeastStudio() {
               onClick={() => select(i)}
               aria-pressed={idx === i}
             >
-              <img src={img(x.id)} alt="" />
+              {plate(i)}
               {x.name}
               <small dir="ltr">{formatIQD(x.price)}</small>
             </button>

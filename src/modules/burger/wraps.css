@@ -232,7 +232,7 @@
     padding: 14px 0;
   }
   .cut-pick img {
-    height: 36px;
+    height: 58px;
   }
   .garnishes img {
     height: 43px;
@@ -263,7 +263,7 @@
 }
 .flatbread.rolled .carving {
   translate: 0 -10%;
-  clip-path: inset(0 9% round 33% 33% 10% 10%);
+  clip-path: inset(0 18% round 33% 33% 10% 10%);
 }
 .flatbread.rolled .garnish {
   translate: 0 -8%;
@@ -332,8 +332,8 @@
   min-height: 44px;
 }
 .flatbread .carving {
-  width: 44%;
-  left: 28%;
+  width: 56%;
+  left: 22%;
   height: 90%;
 }
 
@@ -359,7 +359,7 @@
     margin: 9px 0;
   }
   .wrap-shop .garnishes img {
-    height: clamp(30px, 4.8svh, 48px);
+    height: clamp(48px, 7.6svh, 74px);
     margin-bottom: 3px;
   }
   .wrap-shop .garnishes button {
@@ -370,11 +370,11 @@
     margin: 10px 0;
   }
   .wrap-shop .grill-scene {
-    height: min(36svh, 75vw);
+    height: min(49svh, 94vw + 60px);
   }
   .grill-scene .flatbread {
-    top: 41%;
-    width: min(59%, 26svh);
+    top: calc(50% - 27px);
+    width: min(94%, 49svh - 68px);
 
   }
 }
@@ -430,4 +430,37 @@
 .grill-scene .flatbread:disabled { opacity: 1; cursor: default; }
 .flatbread .carving {
   mask-image: linear-gradient(to right, transparent 4%, black 15%, black 85%, transparent 96%);
+}
+
+.carving img {
+  position: absolute;
+  width: 76%;
+  height: 98%;
+  left: 0;
+  object-fit: fill;
+  rotate: -4deg;
+}
+.carving img + img {
+  left: 25%;
+  rotate: 182deg;
+  top: 2%;
+}
+.flatbread.rolled .carving img + img { left: 16%; }
+.wrap-shop .cut-pick img { width: 64px; }
+.wrap-shop .garnishes img { width: 94%; }
+@media (max-width: 1023px) {
+  .grill-scene .fold-btn { bottom: 5px; }
+  .wrap-panel button { scroll-margin-top: calc(49svh + 115px); }
+}
+
+/* The unfolded wings sit behind the filling, including the outer leaves. */
+.flatbread:not(.rolled) .carving,
+.flatbread:not(.rolled) .garnish {
+  z-index: 1;
+}
+.grill-scene .flatbread.rolled {
+  scale: .91;
+}
+.grill-scene .flatbread {
+  transition: rotate .6s, clip-path .5s, scale .5s;
 }

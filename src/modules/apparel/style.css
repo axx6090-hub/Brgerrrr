@@ -97,14 +97,14 @@
   transform: rotateY(39deg);
 }
 .neighbor.next {
-  left: -16%;
+  left: -20%;
 }
 .neighbor.prev {
-  right: -16%;
+  right: -20%;
 }
 .hanger {
-  width: 62%;
-  height: 76%;
+  width: 72%;
+  height: 81%;
 }
 .rail img {
   pointer-events: none;

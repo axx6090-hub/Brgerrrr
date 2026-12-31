@@ -2,8 +2,8 @@ import { useState } from "react";
 import { SteamEffect } from "../../shared/SteamEffect";
 import { useAppStore } from "../../shared/store";
 import { playFoley } from "../../shared/foley";
-const rice = ["تمن أصفر", "تمن أخضر", "تمن أبيض"],
-  extras = [
+import { Rice, rice } from "./Plate";
+const extras = [
     "دجاجة كاملة",
     "نص دجاجة",
     "قطعة لحم",
@@ -24,7 +24,7 @@ const places = [
   [37, 12, 23, 23],
 ];
 const img = (i: number) =>
-  "./assets/feast/" + (i < 0 ? "pot" + (-i - 1) : "toppings" + i) + ".webp";
+  "./assets/feast/" + "toppings" + i + ".webp";
 export default function Clay() {
   const [base, choose] = useState(-1),
     [meat, pick] = useState(-1),
@@ -40,7 +40,7 @@ export default function Clay() {
     <section className="clay">
       <div className="clay-preview">
         <div>
-          <img src={img(base)} alt={rice[-base - 2] || "صحن فخاري فارغ"} />
+          <Rice index={-base - 2} />
           {meat >= 0 && (
             <img
               className="roast"
@@ -92,7 +92,7 @@ export default function Clay() {
                     aria-pressed={k === base || k === meat || sides.includes(k)}
                     onClick={() => toggle(k)}
                   >
-                    <img alt="" src={img(k)} />
+                    {k < 0 ? <Rice index={j} /> : <img alt="" src={img(k)} />}
                     {label}
                   </button>
                 );

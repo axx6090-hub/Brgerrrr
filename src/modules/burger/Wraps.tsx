@@ -17,14 +17,14 @@ const extras = [
 ];
 // Center x, y, width (percent of the bread), rotation in degrees.
 const portions = [
-  [[46, 15, 13, 20], [54, 34, 11, -35], [45, 55, 12, 65], [52, 76, 11, 120]],
-  [[54, 20, 15, 21], [45, 43, 17, -35], [56, 68, 15, 13]],
-  [[45, 24, 26, 68], [56, 49, 30, -71], [44, 70, 26, 58]],
-  [[47, 29, 21, -12], [53, 58, 23, 17]],
-  [[56, 28, 21, -70], [43, 62, 22, 75]],
-  [[44, 34, 23, 53], [56, 73, 21, -68]],
-  [[52, 17, 17, 24], [50, 51, 21, -34], [46, 79, 17, 20]],
-  [[50, 26, 29, 82], [49, 52, 29, 99], [52, 73, 22, 81]],
+  [[43, 17, 19, 20], [58, 37, 18, -35], [41, 58, 20, 65], [56, 79, 18, 120]],
+  [[59, 21, 22, 21], [38, 47, 24, -35], [60, 68, 23, 13]],
+  [[38, 28, 41, 74], [63, 48, 49, -78], [38, 69, 42, 65]],
+  [[46, 31, 32, -12], [54, 64, 34, 17]],
+  [[61, 31, 33, -70], [38, 65, 33, 75]],
+  [[38, 32, 32, 56], [61, 70, 30, -68]],
+  [[53, 16, 22, 24], [53, 51, 28, -34], [43, 79, 24, 20]],
+  [[47, 29, 33, 73], [54, 54, 32, 102], [47, 74, 26, 71]],
 ];
 const names = ["برگر", "شاورما", "صاج"],
   routes = ["burger", "shawarma", "saj"];
@@ -127,9 +127,12 @@ export default function Wraps({ children }: { children: ReactNode }) {
                 <img src={pic(saj ? 0 : 1)} alt="" />
               </div>
               {filled && (
-                <motion.img key={meat} className="carving" src={pic(chicken ? 3 : 4)} alt={meat}
+                <motion.span key={meat} className="carving"
                   initial={reduce ? false : { y: -32, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }} />
+                  animate={{ y: 0, opacity: 1 }}>
+                  <img src={pic(chicken ? 3 : 4)} alt={meat} />
+                  <img src={pic(chicken ? 3 : 4)} alt="" />
+                </motion.span>
               )}
               {selected.map(k => (
                 <span className="garnish" key={k}>

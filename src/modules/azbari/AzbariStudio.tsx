@@ -1,3 +1,4 @@
+import { FlavourAir } from "../../shared/FlavourAir";
 import Showcase from "../../shared/Showcase";
 export default function AzbariStudio() {
   return (
@@ -7,40 +8,42 @@ export default function AzbariStudio() {
         [
           "فراولة",
           "فراولة طازجة، حليب بارد وكريمة مخفوقة",
-          "#f6adba",
+          "#ff8fa8",
           "azbari/milk1.webp",
         ],
         [
           "شوكولاتة",
           "شوكولاتة داكنة مع كريمة ورقاقات كاكاو",
-          "#e6c3a7",
+          "#dba178",
           "azbari/milk0.webp",
         ],
         [
           "كيوي",
           "كيوي منعش مع كريمة وصوص الكيوي",
-          "#d3eb87",
+          "#b8e856",
           "azbari/milk2.webp",
         ],
         [
           "مانجو",
           "قطع مانجو وصوص مانجو فوق الكريمة",
-          "#ffcd62",
+          "#ffbd38",
           "azbari/milk3.webp",
         ],
         [
           "توت أزرق",
           "توت أزرق مع كريمة وصوص التوت",
-          "#cbb5ef",
+          "#b6a1ff",
           "azbari/milk4.webp",
         ],
         [
           "فستق",
           "كريمة الفستق ورشّة فستق مجروش",
-          "#c4d89b",
+          "#afd572",
           "azbari/milk5.webp",
         ],
       ]}
-    />
+    >
+      {i => <FlavourAir flavour={["strawberry", "choco", "kiwi", "mango", "blueberry", "pistachio"][i]} />}
+    </Showcase>
   );
 }
