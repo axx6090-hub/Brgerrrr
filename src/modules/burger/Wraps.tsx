@@ -57,49 +57,36 @@ function Spit({ chicken }: { chicken: boolean }) {
       const pixels = ctx.getImageData(0, 0, 320, 640),
         data = new Uint32Array(pixels.data.buffer),
         source = data.slice();
-      const rows: { offset: number; width: number; angles: Float32Array }[] =
-        [];
+      // Move the center gently and taper displacement at both edges.
+      // A parabolic profile bounds local texture compression to 16%.
+      const rows: { offset: number; shifts: Float32Array }[] = [];
       for (let k = 1; k < profile.length; k++) {
         const [y, l, r] = profile[k - 1],
           [end, left, right] = profile[k];
         for (let j = y * 2; j < end * 2; j++) {
-          const f = (j / 2 - y) / (end - y),
-            x = Math.ceil((l + f * (left - l)) * 2) + 2,
-            w = Math.floor((r + f * (right - r)) * 2) - x - 2;
-          rows.push({
-            offset: j * 320 + x,
-            width: w,
-            angles: Float32Array.from({ length: w }, (_, i) =>
-              Math.asin((2 * i) / (w - 1) - 1),
-            ),
+          const f = (j / 2 - y) / (end - y);
+          const start = Math.ceil((l + f * (left - l)) * 2) + 2;
+          const width = Math.floor((r + f * (right - r)) * 2) - start - 2;
+          // Fade motion around the original photographer mark.
+          const fade = chicken ? 1 : Math.min(1, Math.max(0, (Math.abs(j - 402) - 18) / 32));
+          const shifts = Float32Array.from({ length: width }, (_, i) => {
+            const u = i / (width - 1);
+            return fade * width * 0.16 * u * (1 - u);
           });
+          rows.push({ offset: j * 320 + start, shifts });
         }
       }
+      const canvas = ctx.canvas;
       function draw(t: number) {
         frame = requestAnimationFrame(draw);
-        if (
-          t - last < 45 ||
-          !ctx ||
-          ctx.canvas.getBoundingClientRect().bottom < 0
-        )
-          return;
+        if (t - last < 45 || !ctx) return;
+        const bounds = canvas.getBoundingClientRect();
+        if (bounds.bottom < 0 || bounds.top > innerHeight) return;
         last = t;
-        for (const { offset, width, angles } of rows) {
-          for (let i = 0; i < width; i++) {
-            // Keep the original photographer mark stationary.
-            const pos = offset + i;
-            const markRow = !chicken && pos >= 320 * 385 && pos < 320 * 420;
-            if (markRow && pos % 320 >= 173) continue;
-            const x = Math.round(
-              (width - 1) *
-                (0.5 + 0.5 * Math.sin(angles[i] + 0.52 * Math.sin(t * 0.0012))),
-            );
-            data[offset + i] =
-              source[
-                markRow
-                  ? Math.min(offset + x, offset - (offset % 320) + 172)
-                  : offset + x
-              ];
+        const turn = Math.sin(t * 0.0012);
+        for (const { offset, shifts } of rows) {
+          for (let i = 0; i < shifts.length; i++) {
+            data[offset + i] = source[offset + i + Math.round(turn * shifts[i])];
           }
         }
         ctx.putImageData(pixels, 0, 0);

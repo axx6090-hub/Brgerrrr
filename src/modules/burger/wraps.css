@@ -120,13 +120,13 @@
   right: 0;
 }
 .rolled .left {
-  transform: rotateY(174deg);
-  filter: brightness(0.78);
+  transform: translateY(7%) rotateY(178deg) scaleY(.86);
+  filter: brightness(.87);
   transition-delay: 0s;
 }
 .rolled .right {
-  transform: rotateY(-168deg);
-  filter: drop-shadow(4px 2px 6px #42200080);
+  transform: translateY(9%) rotateY(-176deg) scale(.92, .82);
+  filter: drop-shadow(2px 3px 3px #42200088);
   transition-delay: 0.16s;
 }
 .flatbread .carving,
@@ -321,24 +321,27 @@
 }
 .flatbread .carving,
 .flatbread .garnish {
-  transition: translate 0.5s;
+  transition: translate 0.5s, scale 0.5s;
 }
 .flatbread.rolled .carving {
-  translate: 0 -17%;
+  translate: 0 -10%;
+  clip-path: inset(0 9% round 33% 33% 10% 10%);
 }
 .flatbread.rolled .garnish {
   translate: 0 -23%;
+  scale: .78;
 }
 .rolled .flap {
-  clip-path: inset(10% 0 0 0 round 25% 25% 0 0);
+  clip-path: inset(6% 0 0 round 15% 21% 10% 8%);
 }
 .flatbread.rolled .bread-mid {
-  clip-path: inset(9% 31% 0 31% round 14%);
+  clip-path: inset(1% 31% 0 31% round 19% 19% 9% 9%);
 }
 .flatbread.rolled:after {
   content: "";
   position: absolute;
-  inset: 10% 30% 0;
+  inset: 4% 31% 0;
+  background: linear-gradient(90deg, #421a0055, transparent 31%, #fff5da20 57%, transparent 75%, #48210054);
   box-shadow:
     inset 8px -6px 16px #39160788,
     inset -6px 0 10px #3a170844;
@@ -438,16 +441,14 @@
 .grill-scene .fold-btn {
   background: #fff6df;
   box-shadow: 0 3px 13px #15070040;
-  min-height: 42px;
+  min-height: 44px;
 }
 .flatbread .carving {
   width: 44%;
   left: 28%;
   height: 90%;
 }
-.flatbread.rolled .carving {
-  translate: 0 -12%;
-}
+
 .flatbread.rolled {
   rotate: -11deg;
 }
@@ -494,5 +495,12 @@
   .spit.beef {
     width: min(59%, 27svh);
     left: 2%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flatbread, .flatbread img, .flatbread.rolled::after {
+    transition: none;
+    animation: none;
   }
 }
