@@ -1,4 +1,5 @@
 export const rice = ["تمن أصفر", "تمن برتقالي"];
+export const halfPrice = 11000;
 const tones = ["gold", "orange"];
 
 export function Rice({ index }: { index: number }) {
@@ -19,7 +20,7 @@ export function Plate({ dish, index }: { dish: string; index: number }) {
     <span className={"plated " + dish}>
       <Rice index={index} />
       {dish === "chicken" && <img className="whole" src="./assets/feast/toppings0.webp" alt="" />}
-      {dish === "mix" && <img className="half" src="./assets/feast/half-roast.webp" alt="" />}
+      {(dish === "mix" || dish === "half-roast") && <img className="half" src="./assets/feast/half-roast.webp" alt="" />}
       {(dish === "lamb" || dish === "mix") &&
         <img className="shank" src="./assets/feast/toppings2.webp" alt="" />}
       {dish === "mansaf" &&

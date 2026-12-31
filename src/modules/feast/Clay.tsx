@@ -2,7 +2,7 @@ import { useState } from "react";
 import { SteamEffect } from "../../shared/SteamEffect";
 import { useAppStore } from "../../shared/store";
 import { playFoley } from "../../shared/foley";
-import { Rice, rice } from "./Plate";
+import { Rice, rice, halfPrice } from "./Plate";
 const extras = [
     "دجاجة كاملة",
     "نص دجاجة",
@@ -114,7 +114,7 @@ export default function Clay() {
                   extras[meat],
                   ...sides.map((k) => extras[k]),
                 ].join(" · "),
-                unitPrice: [18500, 11000, 28000][meat] + sides.length * 1000,
+                unitPrice: [18500, halfPrice, 28000][meat] + sides.length * 1000,
                 accentColor: "#82391a",
               },
               1,

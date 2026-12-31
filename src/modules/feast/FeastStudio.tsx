@@ -1,4 +1,4 @@
-import { Plate, rice } from "./Plate";
+import { Plate, rice, halfPrice } from "./Plate";
 import Showcase from "../../shared/Showcase";
 import Clay from "./Clay";
 import "./style.css";
@@ -20,6 +20,12 @@ const dishes = [
     name: "مندي دجاج كامل",
     price: 18500,
     desc: "دجاجة كاملة مشوية فوق تمن على ذوقك",
+  },
+  {
+    id: "half-roast",
+    name: "مندي نص دجاجة",
+    price: halfPrice,
+    desc: "نص دجاجة محمّرة على تمن بسمتي",
   },
   {
     id: "mansaf",
@@ -71,8 +77,8 @@ export function FeastStudio() {
         slides={dishes.map((d, j) => [
           d.name,
           d.desc,
-          ["#e5b673", "#efc487", "#f2e1b9", "#f2bd80"][j],
-          d.id === "mix" ? "mandi-tray.jpg" : "studio/" + d.id + ".jpg",
+          ["#e5b673", "#efc487", "#f5d3a0", "#f2e1b9", "#f2bd80"][j],
+          d.id,
         ])}
         product={plate}
         options={palette}
@@ -99,7 +105,7 @@ export function FeastStudio() {
             style={{
               background:
                 "radial-gradient(closest-side," +
-                ["#dda45b75", "#d1894f70", "#fff7db", "#d7ac7966"][
+                ["#dda45b75", "#d1894f70", "#df944c65", "#fff7db", "#d7ac7966"][
                   idx
                 ] +
                 ",transparent)",

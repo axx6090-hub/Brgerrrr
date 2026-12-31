@@ -214,6 +214,7 @@
   }
 }
 .hero-product {
+  overflow: clip;
   isolation: isolate;
   min-width: 0;
 }
@@ -234,7 +235,7 @@
   object-fit: contain;
   user-select: none;
   pointer-events: none;
-  animation: plate-in 0.55s cubic-bezier(0.2, 0.8, 0.18, 1);
+  transform-origin: center;
 }
 .hero-product .feature-preset {
   width: 100%;
@@ -297,16 +298,6 @@
   bottom: 24%;
   left: 8%;
   rotate: 58deg;
-}
-@keyframes plate-in {
-  from {
-    opacity: 0.15;
-    transform: translateY(16px) scale(0.94) rotate(-2deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 @media (max-width: 720px) {
   .hero-shell {

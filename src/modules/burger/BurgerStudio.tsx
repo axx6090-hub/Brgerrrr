@@ -55,10 +55,6 @@ function BurgerHome() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".hero-focus", {
-          yPercent: -125, rotationX: -40, rotationZ: -9, duration: .96,
-          ease: "bounce.out", transformOrigin: "50% 90%",
-        });
         gsap.from(".hero-spice", {
           y: -65,
           rotation: -42,
@@ -251,9 +247,13 @@ function BurgerHome() {
                 draggable={false}
                 fetchPriority="high"
                 key={slide}
-                initial={reduced ? false : { y: "-48%", rotateX: -27, opacity: .4 }}
-                animate={{ y: 0, rotateX: 0, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 245, damping: 14 }}
+                initial={reduced ? false : { y: "-12%", scale: .72, opacity: .4 }}
+                animate={{ y: "0%", scale: 1, opacity: 1 }}
+                transition={{
+                  y: { duration: .58, ease: "easeOut" },
+                  scale: { duration: .58, ease: "easeOut" },
+                  opacity: { duration: .22 },
+                }}
                 src={featured?.photo || "./assets/studio/hero.jpg"}
                 alt={
                   featured?.name || "طبقات برگر اللحم والجبن فوق الصحن الحجري"

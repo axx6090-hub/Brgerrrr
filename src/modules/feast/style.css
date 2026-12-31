@@ -24,7 +24,7 @@
   top: 0;
 }
 .dish-list {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 22px 0;
   gap: 7px;
 }
@@ -157,6 +157,7 @@
 .plated > img.whole { width: 64%; }
 .plated > img.shank { width: 60%; rotate: 165deg; }
 .plated.mix .shank { width: 47%; left: 32%; top: 16%; rotate: 150deg; }
+.plated.half-roast .half { width: 68%; height: 68%; rotate: -12deg; }
 .plated.mix .half { width: 52%; right: 35%; bottom: 12%; rotate: -15deg; }
 .plated > img.center-cut {
   width: 82%;
@@ -190,3 +191,5 @@
 }
 
 .clay-controls .rice-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.feast-reel .reel-picker .plated.half-roast .half { height: 68%; }
