@@ -9,7 +9,7 @@ import "./boxes.css";
 const boxes = {
   burger: {name:"بوكس البرگر", photo:"wrap-box", price:18000, count:2, food:"برگر لحم بالجبن × ٢، بطاطا، كاتشب وصوص جو"},
   shawarma: {name:"بوكس الشاورما", photo:"wrap-box", price:12000, count:2, food:"لفّتين شاورما دجاج مقطّعة، بطاطا، طرشي لفت، ثومية وصوص حار"},
-  pizza: {name:"بوكس البيتزا", photo:"pizza-box", price:14000, count:2, food:"بيتزا ببروني ٨ قطع، بطاطا، صوص طماطة وثومية"},
+  pizza: {name:"بوكس البيتزا", photo:"pepperoni-photo", price:14000, count:2, food:"بيتزا ببروني ٨ قطع، بطاطا، صوص طماطة وثومية"},
   mixed: {name:"بوكس اللّمّة", photo:"pizza-box", price:29000, count:4, food:"بيتزا خضار، ميني برگر لحم × ٢، شاورما دجاج مقطّعة، بطاطا، ثومية وصوص جو"},
 };
 type Kind = Exclude<keyof typeof boxes, "mixed">;
@@ -45,6 +45,7 @@ function BoxCard({id,add}:{id:keyof typeof boxes;add:ReturnType<typeof useAppSto
     <div className="box-info">
       <h2>{box.name}</h2>
       <p>{box.food}</p>
+      {id === "pizza" && <a className="text-xs underline" href="./credits.html">مصدر الصورة التوضيحية</a>}
       <details>
         <summary>{chosen.length?chosen.join("، "):"تضيف مشروبات؟"}</summary>
         {drinks.map((d,i)=><div className="box-drink" key={d.id}>

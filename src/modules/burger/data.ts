@@ -340,12 +340,12 @@ export const INGREDIENT_MAP = new Map<string, BurgerIngredient>(
 
 // Exact 6 fixed signature burgers requested by Ayman ("ست برجر ثابتة")!
 export const JOE: FixedBurgerPreset[] = [
-  {id:"joe-fire", name:"برجر 2X فاير", calories:"≈ 820 سعرة", badge:"حار جداً", menuPrice:7500, photo:"./assets/joe/hd-0.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-dynamite","veg-jalapeno","veg-coleslaw"]},
-  {id:"joe-ranch", name:"رانش برجر", calories:"≈ 860 سعرة", badge:"دجاج", menuPrice:6500, photo:"./assets/joe/hd-1.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-ranch","veg-lettuce"]},
-  {id:"joe-honey", name:"هني مسترد", calories:"≈ 790 سعرة", badge:"دجاج", menuPrice:7000, photo:"./assets/joe/hd-2.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-honey","veg-pickles"]},
-  {id:"joe-nashville", name:"جو ناشفيل برجر", calories:"≈ 820 سعرة", badge:"حار", menuPrice:7500, photo:"./assets/joe/hd-3.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-buffalo","veg-pickles"]},
-  {id:"joe-classic", name:"كلاسيك برجر لحم", calories:"≈ 730 سعرة", badge:"لحم", menuPrice:8000, photo:"./assets/sig-classic.jpg", bunId:"bun-brioche", layers:["patty-iraqi","cheese-american","sauce-classic"]},
-  {id:"joe-truffle", name:"ترافل برجر", calories:"≈ 740 سعرة", badge:"لحم", menuPrice:9000, photo:"./assets/sig-truffle.jpg", bunId:"bun-brioche", layers:["patty-iraqi","cheese-cheddar","sauce-truffle"]},
+  {id:"joe-fire", name:"برجر لوسي", calories:"≈ 820 سعرة", badge:"حار جداً", menuPrice:7500, photo:"./assets/joe/hd-0.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-dynamite","veg-jalapeno","veg-coleslaw"]},
+  {id:"joe-ranch", name:"برجر موسي", calories:"≈ 860 سعرة", badge:"دجاج", menuPrice:6500, photo:"./assets/joe/hd-1.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-ranch","veg-lettuce"]},
+  {id:"joe-honey", name:"برجر هوني", calories:"≈ 790 سعرة", badge:"دجاج", menuPrice:7000, photo:"./assets/joe/hd-2.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-honey","veg-pickles"]},
+  {id:"joe-nashville", name:"برجر روكي", calories:"≈ 820 سعرة", badge:"حار", menuPrice:7500, photo:"./assets/joe/hd-3.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-buffalo","veg-pickles"]},
+  {id:"joe-classic", name:"برجر روني", calories:"≈ 730 سعرة", badge:"لحم", menuPrice:8000, photo:"./assets/sig-classic.jpg", bunId:"bun-brioche", layers:["patty-iraqi","cheese-american","sauce-classic"]},
+  {id:"joe-truffle", name:"برجر توني", calories:"≈ 740 سعرة", badge:"لحم", menuPrice:9000, photo:"./assets/sig-truffle.jpg", bunId:"bun-brioche", layers:["patty-iraqi","cheese-cheddar","sauce-truffle"]},
 ];
 
 export function menuPrice(item: FixedBurgerPreset) {
@@ -355,7 +355,7 @@ export function menuPrice(item: FixedBurgerPreset) {
 export const FIXED_BURGERS: FixedBurgerPreset[] = [
   {
     id: "sig-baghdad",
-    name: "سموكنغ بغداد",
+    name: "برجر سموكي",
     calories: "780 سعرة",
     badge: "الأكثر طلباً",
     photo: "./assets/sig-baghdad.jpg",
@@ -371,7 +371,7 @@ export const FIXED_BURGERS: FixedBurgerPreset[] = [
   },
   {
     id: "sig-classic",
-    name: "كلاسيك لحم عراقي",
+    name: "برجر سامي",
     calories: "590 سعرة",
     badge: "كلاسيك",
     photo: "./assets/sig-classic.jpg",
@@ -387,7 +387,7 @@ export const FIXED_BURGERS: FixedBurgerPreset[] = [
   },
   {
     id: "sig-dynamite",
-    name: "كرسبي دجاج ديناميت",
+    name: "برجر سبايسي",
     calories: "680 سعرة",
     badge: "حار",
     photo: "./assets/sig-dynamite.jpg",
@@ -403,7 +403,7 @@ export const FIXED_BURGERS: FixedBurgerPreset[] = [
   },
   {
     id: "sig-truffle",
-    name: "ترافل سويسري فخم",
+    name: "برجر سويسي",
     calories: "650 سعرة",
     badge: "شيف",
     photo: "./assets/sig-truffle.jpg",
@@ -418,7 +418,7 @@ export const FIXED_BURGERS: FixedBurgerPreset[] = [
   },
   {
     id: "sig-smash",
-    name: "دبل تشيز سماش",
+    name: "برجر دوبّي",
     calories: "740 سعرة",
     badge: "مقرمش",
     photo: "./assets/sig-smash.jpg",
@@ -434,7 +434,7 @@ export const FIXED_BURGERS: FixedBurgerPreset[] = [
   },
   {
     id: "sig-green",
-    name: "أفوكادو لايت",
+    name: "برجر آفي",
     calories: "410 سعرة",
     badge: "صحي",
     photo: "./assets/sig-green.jpg",
