@@ -1,3 +1,4 @@
+import { formatIQD } from "./pricing";
 import { Backdrop } from "./Backdrop";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import { useLenis } from "lenis/react";
@@ -6,6 +7,9 @@ import { motion, useReducedMotion } from "motion/react";
 import { useAppStore } from "./store";
 import { playFoley } from "./foley";
 import "./showcase.css";
+
+const shakePrice = 6000;
+const cookiePrice = 3000;
 
 type Slide = [string, string, string, string];
 export default function Showcase({
@@ -81,7 +85,7 @@ export default function Showcase({
         id: id + items.join("-"),
         title: shake ? "أزبري " + name : "علبة كوكيز",
         summary: items.map((j) => slides[j][0]).join(" · "),
-        unitPrice: shake ? 6000 : items.length * 3000,
+        unitPrice: shake ? shakePrice : items.length * cookiePrice,
         accentColor: "#512819",
       },
       1,
@@ -230,7 +234,7 @@ export default function Showcase({
             </>
           ) : shake ? (
             <button className="reel-buy" onClick={() => order([i])}>
-              أضف للسلة
+              أضف للسلة · {formatIQD(shakePrice)}
             </button>
           ) : (
             <>
@@ -258,11 +262,11 @@ export default function Showcase({
                   playFoley("pop");
                 }}
               >
-                ضيف للعلبة
+                ضيف للعلبة · {formatIQD(cookiePrice)}
               </button>
               {!!box.length && (
                 <button className="reel-buy" onClick={() => order(box)}>
-                  للسلة ({box.length})
+                  للسلة ({box.length}) · {formatIQD(box.length * cookiePrice)}
                 </button>
               )}
             </>
