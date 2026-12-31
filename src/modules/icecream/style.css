@@ -41,16 +41,13 @@
   touch-action: none;
 }
 .mix-alert {
-  position: absolute;
-  bottom: 0;
-  max-width: 78%;
   padding: 5px 11px;
-  font-size: 12px;
-  background: #fff3ed;
-  color: #9e2117;
+  font-size: 13px;
   font-weight: bold;
+  text-align: center;
   border-radius: 10px;
-  z-index: 22;
+  color: #982815;
+  background: #fff3ed;
 }
 .icecream .display-pane {
   box-shadow: none;
@@ -66,9 +63,11 @@
 .gelato-glow {
   position: absolute;
   inset: 0;
-  opacity: 0.29;
-  mask-image: radial-gradient(ellipse at 43% 49%, black 5%, transparent 72%);
-  transition: background-color 0.55s;
+  background-image: radial-gradient(ellipse at 46% 48%, #ffffffa8, #ffffff30 74%);
+  transition: background-color .4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gelato-glow { transition: none; }
 }
 .icecream .sundae {
   pointer-events: none;
@@ -207,13 +206,6 @@
 .icecream .display-caption > b {
   font-size: 23px;
   letter-spacing: -1px;
-}
-.icecream .mix-alert {
-  bottom: 5px;
-  background: #fff;
-  color: #a62d1c;
-  box-shadow: 0 2px 12px #4c23151a;
-  direction: rtl;
 }
 @keyframes scoop-in {
   from {

@@ -18,10 +18,10 @@ type Mix = {
 };
 const initial: Mix = {
   cup: "v-cone",
-  balls: ["fl-choco", "fl-pistachio"],
-  sauce: "sc-straw",
-  bits: ["tp-crumble"],
-  finish: ["fn-cherry", "fn-wafer"],
+  balls: [],
+  sauce: null,
+  bits: [],
+  finish: [],
 };
 const toggle = (a: string[], v: string) =>
   a.includes(v) ? a.filter((x) => x !== v) : [...a, v];
@@ -153,7 +153,7 @@ export function IceCreamStudio() {
     });
   }
   const accent =
-    flavours.find((f) => f.id === balls[balls.length - 1])?.color || "#bfd6ff";
+    flavours.find((f) => f.id === balls[balls.length - 1])?.color || "#edf2fa";
   function remove(i: number) {
     const next = balls.filter((_, j) => i !== j);
     save(
@@ -236,14 +236,10 @@ export function IceCreamStudio() {
               );
             })}
           </motion.div>
-          {notice && (
-            <span role="status" className="mix-alert">
-              {notice}
-            </span>
-          )}
         </>
       }
     >
+      {notice && <div role="status" className="mix-alert">{notice}</div>}
       <div className="tools">
         <button onClick={surprise}>فاجئني</button>
         <button
