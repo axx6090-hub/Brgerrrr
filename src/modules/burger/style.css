@@ -189,7 +189,7 @@
 @media (max-width: 1023px) {
   #burger-builder .plate-area {
     position: sticky;
-    top: 109px;
+    top: 69px;
     z-index: 12;
   }
 }

@@ -1,6 +1,6 @@
 import { useMotionPreference } from "./shared/useMotionPreference";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, ShoppingBag, Volume2, VolumeX } from "lucide-react";
+import { Menu, ShoppingBag } from "lucide-react";
 import { useAppStore } from "./shared/store";
 import { sumCartCount } from "./shared/pricing";
 import { STUDIO_THEMES } from "./shared/types";
@@ -28,8 +28,6 @@ export function App() {
   const setCartOpen = useAppStore((s) => s.setCartOpen);
   const items = useAppStore((s) => s.items);
   const bagPulse = useAppStore((s) => s.bagPulse);
-  const soundEnabled = useAppStore((s) => s.soundEnabled);
-  const toggleSound = useAppStore((s) => s.toggleSound);
 
   const reduced = useMotionPreference();
   const Active = studios[activeStudio];
@@ -77,53 +75,7 @@ export function App() {
             </button>
           </div>
 
-          {/* Center desktop studio switcher pills */}
-          <nav
-            hidden={NAV_TABS.length === 1}
-            className="hidden items-center gap-1 rounded-full border border-black/10 bg-[#FAF6F0]/80 p-1 lg:flex"
-          >
-            {NAV_TABS.map((id) => {
-              const active = activeStudio === id;
-              return (
-                <button
-                  key={id}
-                  data-studio={id}
-                  aria-pressed={active}
-                  type="button"
-                  onClick={() => {
-                    playFoley("pop");
-                    setStudio(id);
-                  }}
-                  className={`rounded-full px-2 xl:px-4 py-1.5 text-xs font-extrabold transition ${
-                    active
-                      ? "bg-[#161210] text-white shadow"
-                      : "text-black/65 hover:text-black"
-                  }`}
-                >
-                  {STUDIO_THEMES[id].shortAr}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Left corner (RTL end): Sound Toggle + Cart Bag Button */}
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label={soundEnabled ? "كتم الصوت" : "تشغيل الصوت"}
-              onClick={() => {
-                toggleSound();
-                setTimeout(() => playFoley("tap"), 20);
-              }}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-black/70 transition hover:text-black"
-            >
-              {soundEnabled ? (
-                <Volume2 className="h-4 w-4" />
-              ) : (
-                <VolumeX className="h-4 w-4" />
-              )}
-            </button>
-
             <motion.button
               id="header-bag-btn"
               key={bagPulse}
@@ -156,25 +108,6 @@ export function App() {
             </motion.button>
           </div>
         </div>
-        <nav
-          hidden={NAV_TABS.length === 1}
-          aria-label="الأقسام"
-          className="small-nav lg:hidden"
-        >
-          {NAV_TABS.map((id) => (
-            <button
-              key={id}
-              data-mobile={id}
-              aria-pressed={activeStudio === id}
-              onClick={() => {
-                playFoley("pop");
-                setStudio(id);
-              }}
-            >
-              {id === "feast" ? "المندي" : STUDIO_THEMES[id].shortAr}
-            </button>
-          ))}
-        </nav>
       </header>
 
       {/* Active Studio View */}

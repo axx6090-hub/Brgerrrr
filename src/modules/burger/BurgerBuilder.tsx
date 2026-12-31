@@ -194,7 +194,7 @@ export function BurgerBuilder({
   };
 
   return (
-    <section id="burger-builder" className="scroll-mt-28 px-4 pt-2 md:px-8">
+    <section id="burger-builder" className="scroll-mt-[69px] px-4 pt-2 md:px-8">
       <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-black/10 bg-white shadow-[0_30px_80px_-40px_rgba(22,18,16,0.3)]">
         {/* Top Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 bg-[#FAF6F0] px-5 py-4 md:px-7">

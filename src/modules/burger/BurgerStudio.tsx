@@ -224,7 +224,7 @@ function BurgerHome() {
                 featured ? loadPresetIntoBuilder(featured) : startEmpty()
               }
             >
-              {featured ? "عدّل عليه" : "اصنع برگرك"}
+              اصنع بنفسك
             </ShimmerButton>
             <button
               onClick={() =>
@@ -233,7 +233,7 @@ function BurgerHome() {
                   ?.scrollIntoView({ block: "start" })
               }
             >
-              شوف المنيو
+              المنيو
             </button>
           </div>
         </div>
@@ -326,7 +326,7 @@ function BurgerHome() {
       {/* === 6 FIXED SIGNATURE BURGERS MENU (100% REAL STUDIO PHOTOGRAPHY + STEAM!) === */}
       <section
         id="fixed-burgers-menu"
-        style={{ scrollMarginTop: 108 }}
+        style={{ scrollMarginTop: 69 }}
         className="px-4 py-12 md:px-8"
       >
         <div className="mx-auto max-w-7xl">

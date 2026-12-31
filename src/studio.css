@@ -58,7 +58,7 @@ button:focus-visible {
   width: min(1180px, 94%);
   margin: auto;
   top: 100px;
-  margin-bottom: 145px;
+  margin-bottom: 105px;
   align-items: start;
   background: white;
   border-radius: 32px;
@@ -319,30 +319,12 @@ button:focus-visible {
   }
 }
 @media (max-width: 1023px) {
-  .small-nav {
-    display: flex;
-    padding-inline: 10px;
-    gap: 3px;
-    align-items: center;
-    height: 40px;
-  }
-  .small-nav button {
-    flex: 1;
-    font-weight: 800;
-    font-size: 13px;
-    padding: 5px 0;
-    border-radius: 20px;
-  }
-  .small-nav button[aria-pressed="true"] {
-    background: var(--accent);
-    color: white;
-  }
   .studio {
-    top: 118px;
-    margin-bottom: 145px;
+    top: 78px;
+    margin-bottom: 105px;
   }
   .display-pane {
-    top: 109px;
+    top: 69px;
   }
 }
 @media (max-height: 620px) and (max-width: 1023px) {
@@ -406,9 +388,6 @@ nav[hidden] {
   .sizes button {
     min-height: 44px;
   }
-  .small-nav button {
-    min-height: 36px;
-  }
   .display-pane {
     isolation: isolate;
   }
@@ -417,9 +396,6 @@ nav[hidden] {
   }
 }
 @media (max-width: 360px) {
-  .small-nav button {
-    font-size: 11px;
-  }
   .config h1 {
     font-size: 21px;
   }
@@ -451,10 +427,7 @@ nav[hidden] {
     padding-inline: 10px;
   }
 }
-@media(max-width:1023px){
- header .small-nav{gap:1px;padding-inline:3px}
- header .small-nav button{flex:1 0 auto;font-size:clamp(10px,2.85vw,13px);white-space:nowrap}
-}
+
 
 .feast-reel .steam-air, .clay-preview .steam-air {
   bottom: 34%;
@@ -485,7 +458,7 @@ nav[hidden] {
     height: min(47svh, 96vw, 452px);
   }
   .studio.feast .tray { width: min(100%, 47svh, 96vw, 452px); }
-  .studio:is(.pizza,.apparel,.feast) .display-pane { top: 109px; }
+  .studio:is(.pizza,.apparel,.feast) .display-pane { top: 69px; }
   .studio:is(.pizza,.apparel,.feast) .display-pane > p { margin: 4px auto; }
 }
 

@@ -1,6 +1,6 @@
 import { Boxes, BoxShortcut } from "../../shared/Boxes";
 import { MealSides, sideSelection } from "../../shared/MealSides";
-import { useState, useRef, type ReactNode } from "react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useAppStore } from "../../shared/store";
 import { playFoley } from "../../shared/foley";
@@ -38,6 +38,10 @@ export default function Wraps({ children }: { children: ReactNode }) {
     [selected, update] = useState<number[]>([]),
     [closed, fold] = useState(false);
   const [ids, setIds] = useState<string[]>([]);
+  // Selecting the burger section again in the drawer also resets the nested tab.
+  useEffect(() => useAppStore.subscribe(state => {
+    if (state.activeStudio === "burger" && location.hash === "#burger") set(0);
+  }), []);
   const sides = sideSelection(ids);
   const reduce = useReducedMotion();
   const chicken = protein === 0;

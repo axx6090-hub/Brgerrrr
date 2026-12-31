@@ -186,9 +186,6 @@
   order: 2;
 }
 @media (max-width: 1023px) {
-  .reel {
-    --bar: 109px;
-  }
   .reel > section {
     flex-direction: column;
     gap: 0;

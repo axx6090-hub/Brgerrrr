@@ -204,16 +204,13 @@
   text-decoration: underline;
 }
 @media (max-width: 1023px) {
-  .grill-root {
-    --offset: 109px;
-  }
   .wrap-shop {
     display: block;
     max-width: 620px;
   }
   .grill-scene {
     position: sticky;
-    top: 109px;
+    top: 69px;
     z-index: 3;
     aspect-ratio: auto;
     height: min(38svh, 76vw);
@@ -450,7 +447,7 @@
 .wrap-shop .garnishes img { width: 94%; }
 @media (max-width: 1023px) {
   .grill-scene .fold-btn { bottom: 5px; }
-  .wrap-panel button { scroll-margin-top: calc(49svh + 115px); }
+  .wrap-panel button { scroll-margin-top: calc(49svh + 75px); }
 }
 
 /* The unfolded wings sit behind the filling, including the outer leaves. */

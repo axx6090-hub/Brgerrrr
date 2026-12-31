@@ -220,7 +220,7 @@ export default function Showcase({
                 className="reel-buy"
                 onClick={() => {
                   const el = shell.current!.nextElementSibling!;
-                  const y = el.getBoundingClientRect().top + scrollY - 108;
+                  const y = el.getBoundingClientRect().top + scrollY - 69;
                   if (lenis) lenis.scrollTo(y, { immediate: true });
                   else window.scrollTo(0, y);
                 }}

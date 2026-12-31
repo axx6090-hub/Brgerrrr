@@ -1,4 +1,4 @@
-.box-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:980px;margin:20px auto 36px;padding:0 12px;scroll-margin-top:126px;align-items:start}
+.box-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:980px;margin:20px auto 36px;padding:0 12px;scroll-margin-top:86px;align-items:start}
 .box-card{border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 12px 36px #3f190e13;border:1px solid #50241015}
 .box-shot{position:relative;isolation:isolate;overflow:hidden;background:#f3e4d3}
 .box-shot>img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
