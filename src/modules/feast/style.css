@@ -193,3 +193,6 @@
 .clay-controls .rice-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .feast-reel .reel-picker .plated.half-roast .half { height: 68%; }
+.satellite img[src*="/feast/"], .sides img[src*="/feast/"] {border-radius:0;object-fit:contain}
+.satellite img[src*="/feast/"] {width:100%;height:100%}
+.clay-controls .reel-buy span,.wrap-actions button small {display:block;font-size:12px;line-height:1.3}

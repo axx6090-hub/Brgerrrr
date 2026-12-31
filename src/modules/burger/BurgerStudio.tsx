@@ -1,3 +1,4 @@
+import { MealSides, sideSelection } from "../../shared/MealSides";
 import { useMotionPreference } from "../../shared/useMotionPreference";
 import "./style.css";
 import { Marquee } from "../../shared/magic/marquee";
@@ -111,8 +112,11 @@ function BurgerHome() {
     });
   };
 
+  const [orders, setOrders] = useState<Record<string,string[]>>({});
+  const [builderSides, setBuilderSides] = useState<string[]>([]);
   const startEmpty = () => {
     refresh((n) => n + 1);
+    setBuilderSides([]);
     setBunId("bun-brioche");
     setLayers([]);
     requestAnimationFrame(scrollToBuilder);
@@ -121,6 +125,7 @@ function BurgerHome() {
   const loadPresetIntoBuilder = (preset: FixedBurgerPreset) => {
     playFoley("pop");
     refresh((n) => n + 1);
+    setBuilderSides(orders[preset.id] ?? []);
     setBunId(preset.bunId);
     setLayers(preset.layers.map((id) => ({ uid: makeLayerUid(id), id })));
     scrollToBuilder();
@@ -132,13 +137,14 @@ function BurgerHome() {
   ) => {
     const rect = e.currentTarget.getBoundingClientRect();
     playFoley("slam");
-    const price = calcBurgerPrice(preset.bunId, preset.layers);
+    const sides = sideSelection(orders[preset.id]);
+    const price = calcBurgerPrice(preset.bunId, preset.layers) + sides.price;
     addToCart(
       {
-        id: preset.id,
+        id: preset.id + sides.suffix,
         studio: "burger",
         title: preset.name,
-        summary: recipe(preset.bunId, preset.layers),
+        summary: [recipe(preset.bunId, preset.layers), ...sides.names].join(" · "),
         unitPrice: price,
         accentColor: "#D9381E",
         badgeText: "برجر",
@@ -341,7 +347,7 @@ function BurgerHome() {
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FIXED_BURGERS.map((burger) => {
-              const price = calcBurgerPrice(burger.bunId, burger.layers);
+              const price = calcBurgerPrice(burger.bunId, burger.layers) + sideSelection(orders[burger.id]).price;
               return (
                 <article
                   key={burger.id}
@@ -386,6 +392,7 @@ function BurgerHome() {
                     </div>
                   </div>
 
+                  <MealSides compact ids={orders[burger.id]} change={ids => setOrders(prev => ({...prev, [burger.id]: ids}))} />
                   <div className="mt-4 flex items-center justify-between gap-2 border-t border-black/10 px-5 py-4">
                     <div className="font-display text-lg font-black tabular-nums">
                       {formatIQD(price)}
@@ -418,6 +425,7 @@ function BurgerHome() {
 
       {/* === FULL INTERACTIVE REAL-PHOTO BUILDER === */}
       <BurgerBuilder
+        sideIds={builderSides} changeSides={setBuilderSides}
         key={version}
         bunId={bunId}
         layers={layers}
@@ -433,6 +441,7 @@ function BurgerHome() {
           })
         }
         onReset={() => {
+          setBuilderSides([]);
           setBunId("bun-brioche");
           setLayers([]);
         }}

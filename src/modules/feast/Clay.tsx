@@ -1,8 +1,11 @@
+import { mealSides } from "../../shared/MealSides";
 import { useState } from "react";
 import { SteamEffect } from "../../shared/SteamEffect";
 import { useAppStore } from "../../shared/store";
 import { playFoley } from "../../shared/foley";
 import { Rice, rice, halfPrice } from "./Plate";
+const added = mealSides.filter(item => item.id !== "seven");
+const sidePrice = (k: number) => added[k - 9]?.price ?? 1000;
 const extras = [
     "دجاجة كاملة",
     "نص دجاجة",
@@ -13,28 +16,34 @@ const extras = [
     "خبز",
     "خضرة",
     "دقوس سبايسي",
+    ...added.map(item => item.name),
   ];
 // Center and bounding box as percentages of the table, in side menu order.
 const places = [
   [13, 85, 25, 25],
   [89, 79, 20, 39],
   [11, 21, 21, 35],
-  [79, 13, 40, 26],
-  [48, 91, 36, 18],
-  [37, 12, 23, 23],
+  [82, 12, 31, 23],
+  [41, 91, 30, 18],
+  [36, 12, 23, 23],
+  [67, 84, 18, 31],
+  [91, 40, 16, 33],
+  [11, 56, 21, 21],
+  [56, 11, 19, 19],
 ];
-const img = (i: number) => i === 1 ? "./assets/feast/half-roast.webp" :
+const img = (i: number) => i >= 9 ? added[i - 9].src : i === 1 ? "./assets/feast/half-roast.webp" :
   "./assets/feast/" + "toppings" + i + ".webp";
 export default function Clay() {
   const [base, choose] = useState(-1),
     [meat, pick] = useState(-1),
     [sides, set] = useState<number[]>([]);
+  const total = ([18500, halfPrice, 28000][meat] ?? 0) + sides.reduce((sum,k) => sum + sidePrice(k), 0);
   const add = useAppStore((s) => s.addToCart);
   function toggle(k: number) {
     playFoley("pop");
     if (k < 0) choose(k === base ? -1 : k);
     else if (k < 3) pick(meat === k ? -1 : k);
-    else set(sides.includes(k) ? sides.filter((x) => x !== k) : [...sides, k]);
+    else set(prev => prev.includes(k) ? prev.filter((x) => x !== k) : [...prev, k]);
   }
   return (
     <section className="clay">
@@ -94,6 +103,7 @@ export default function Clay() {
                   >
                     {k < 0 ? <Rice index={j} /> : <img alt="" src={img(k)} />}
                     {label}
+                    {g === 2 && <small dir="ltr">+{sidePrice(k).toLocaleString("en-US")}</small>}
                   </button>
                 );
               })}
@@ -106,7 +116,7 @@ export default function Clay() {
           onClick={() =>
             add(
               {
-                id: "clay" + base + "-" + meat + "-" + sides.join("-"),
+                id: "clay" + base + "-" + meat + "-" + [...sides].sort((a,b) => a-b).join("-"),
                 studio: "feast",
                 title: "صينية فخار",
                 summary: [
@@ -114,14 +124,14 @@ export default function Clay() {
                   extras[meat],
                   ...sides.map((k) => extras[k]),
                 ].join(" · "),
-                unitPrice: [18500, halfPrice, 28000][meat] + sides.length * 1000,
+                unitPrice: total,
                 accentColor: "#82391a",
               },
               1,
             )
           }
         >
-          أضف للسلة
+          أضف للسلة {meat >= 0 && base !== -1 && <span>{total.toLocaleString("en-US")} د.ع</span>}
         </button>
         <button
           onClick={() => {

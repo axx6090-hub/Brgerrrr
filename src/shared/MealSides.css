@@ -1,0 +1,13 @@
+.meal-group {margin-top:16px;font-size:16px;font-weight:800;text-align:right}
+.meal-group summary {cursor:pointer;padding:8px 12px;border-radius:14px;background:#fff3e5;color:#612a19;font-size:14px}
+.meal-options {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.meal-group .meal-options button {position:relative;grid-column:span 2;background:#fffbf5;border:2px solid #ecdccc;border-radius:16px;padding:8px 1px;font-size:14px;line-height:1.5;color:#351909;touch-action:pan-y}
+.meal-options button:nth-child(n+4) {grid-column:span 3}
+.meal-group .meal-options button[aria-pressed=true] {background:#ffe1bd;border-color:#af4219}
+.meal-options button[aria-pressed=true]::after {content:"✓";position:absolute;left:4px;top:4px;border-radius:50%;background:#a33513;color:white;width:20px}
+.meal-group .meal-options button img {display:block;width:100%;height:clamp(62px,9svh,92px);object-fit:contain;margin:0 auto 6px;pointer-events:none;filter:drop-shadow(0 3px 3px #49230e29)}
+.meal-options small,.clay-controls small {display:block;color:#724229;font-size:12px}
+@media(prefers-reduced-motion:no-preference){
+  .meal-options button img {transition:transform .25s}
+  .meal-options button[aria-pressed=true] img {transform:translateY(-3px) rotate(-5deg)}
+}

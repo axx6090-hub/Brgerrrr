@@ -1,3 +1,4 @@
+import { MealSides, sideSelection } from "../../shared/MealSides";
 import { useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
@@ -28,6 +29,8 @@ export interface BurgerLayerEntry {
 }
 
 interface BurgerBuilderProps {
+  sideIds: string[];
+  changeSides: (ids: string[]) => void;
   bunId: string;
   layers: BurgerLayerEntry[];
   onSetBun: (bunId: string) => void;
@@ -43,6 +46,7 @@ export function makeLayerUid(id: string) {
 }
 
 export function BurgerBuilder({
+  sideIds, changeSides,
   bunId,
   layers,
   onSetBun,
@@ -60,6 +64,7 @@ export function BurgerBuilder({
   const setCartOpen = useAppStore((s) => s.setCartOpen);
 
   // SINGLE SOURCE OF TRUTH price & summary
+  const sides = sideSelection(sideIds);
   const totalPrice = useMemo(
     () =>
       calcBurgerPrice(
@@ -67,7 +72,7 @@ export function BurgerBuilder({
         layers.map((l) => l.id),
       ),
     [bunId, layers],
-  );
+  ) + sides.price;
 
   const countByCat = useMemo(() => {
     const map: Record<BurgerCategory, number> = {
@@ -178,7 +183,7 @@ export function BurgerBuilder({
         id: `custom-burger-${Date.now()}`,
         studio: "burger",
         title: "برجر من تصميمك",
-        summary,
+        summary: [summary, ...sides.names].join(" · "),
         unitPrice: totalPrice,
         accentColor: "#D9381E",
         badgeText: "خاص",
@@ -476,6 +481,7 @@ export function BurgerBuilder({
               )}
             </div>
 
+            {!sealed && <MealSides ids={sideIds} change={changeSides} />}
             {/* Bottom CTA Bar (Carte split state!) */}
             <div className="mt-6 flex flex-col gap-2.5 border-t border-black/10 pt-5 sm:flex-row">
               {sealed ? (

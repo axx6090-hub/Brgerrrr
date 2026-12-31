@@ -1,3 +1,4 @@
+import { mealSides } from "../../shared/MealSides";
 import { Plate, rice, halfPrice } from "./Plate";
 import Showcase from "../../shared/Showcase";
 import Clay from "./Clay";
@@ -41,6 +42,7 @@ const dishes = [
   },
 ];
 const sides = [
+  ...mealSides,
   { id: "daqoos", name: "دقوس حار", price: 1500 },
   { id: "laban", name: "لبن بالخيار", price: 2000 },
   { id: "kunafa", name: "كنافة نابلسية", price: 6500 },
@@ -49,7 +51,7 @@ const sides = [
   { id: "nuts", name: "لوز وزبيب", price: 2500 },
 ];
 const img = (id: string) =>
-  id === "mix" ? "./assets/mandi-tray.jpg" : photo(id, "jpg");
+  mealSides.find(item => item.id === id)?.src ?? photo(id, "jpg");
 export function FeastStudio() {
   const [grain, setGrain] = useState(0);
   const plate = (i: number) => <Plate dish={dishes[i].id} index={grain} />;

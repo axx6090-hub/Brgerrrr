@@ -1,3 +1,4 @@
+import { MealSides, sideSelection } from "../../shared/MealSides";
 import { useState, useRef, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useAppStore } from "../../shared/store";
@@ -35,8 +36,11 @@ export default function Wraps({ children }: { children: ReactNode }) {
     [protein, swap] = useState<number | null>(null),
     [selected, update] = useState<number[]>([]),
     [closed, fold] = useState(false);
+  const [ids, setIds] = useState<string[]>([]);
+  const sides = sideSelection(ids);
   const reduce = useReducedMotion();
   const chicken = protein === 0;
+  const total = (chicken ? 4500 : 6000) + sides.price;
   const filled = protein !== null;
   const bread = useRef<HTMLButtonElement>(null);
   function choose(index: number, dropped = false) {
@@ -94,6 +98,7 @@ export default function Wraps({ children }: { children: ReactNode }) {
     title = filled ? names[mode] + " " + meat : saj ? "سوّي صاجك" : "سوّي شاورمتك";
   function change(i: number) {
     if (i === mode) return;
+    setIds([]);
     swap(null);
     update([]);
     set(i);
@@ -195,6 +200,7 @@ export default function Wraps({ children }: { children: ReactNode }) {
                 </button>
               ))}
             </div>
+            <MealSides ids={ids} change={setIds} />
             <div className="wrap-actions">
               <button disabled={!filled}
                 onClick={() => {
@@ -204,23 +210,26 @@ export default function Wraps({ children }: { children: ReactNode }) {
                     {
                       studio: "burger",
                       title,
-                      id: routes[mode] + meat + selected.join("-"),
+                      id: routes[mode] + meat + selected.join("-") + sides.suffix,
                       summary: [
                         title,
                         ...selected.map((k) => extras[k][0]),
+                        ...sides.names,
                       ].join(" · "),
-                      unitPrice: chicken ? 4500 : 6000,
+                      unitPrice: total,
                       accentColor: "#a43216",
                     },
                     1,
                   );
                 }}
               >
-                أضف للسلة
+                أضف للسلة {filled && <small>{total.toLocaleString("en-US")} د.ع</small>}
               </button>
               <button
                 onClick={() => {
                   fold(false);
+                  swap(null);
+                  setIds([]);
                   update([]);
                 }}
               >
