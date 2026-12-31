@@ -21,16 +21,15 @@
   filter:none;
 }
 .cookie-scene .plain-cookie {filter:drop-shadow(0 10px 9px #35190040)}
-.cookie-scene .cookie-layer {width:46%;height:46%;inset:auto;filter:drop-shadow(0 3px 2px #44221269)}
-.cookie-scene .cookie-layer-1 {top:21%;left:23%;rotate:-9deg}
-.cookie-scene .cookie-layer-2 {width:57%;height:57%;top:26%;left:28%;rotate:12deg}
-.cookie-scene .cookie-layer-3 {width:34%;height:34%;top:49%;left:31%;rotate:18deg}
+#cookies-builder .dessert-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+#cookies-builder .dessert-options button {grid-template-columns:42% 1fr;gap:3px;font-size:14px}
+#cookies-builder .dessert-options img {grid-row:span 2;height:68px;border-radius:12px;object-fit:cover}
+#cookies-builder .dessert-options small {direction:rtl;font-size:12px}
+.cookie-piece {position:absolute;aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 3px 2px #35150085)}
+.cookie-scene {height:auto;width:min(100%,44svh,365px);overflow:clip}
 .cookie-cocoa {
-  position:absolute;inset:13%;border-radius:50%;opacity:.66;
-  background:radial-gradient(circle,#713816 13%,transparent 30%) 0 0/3px 5px,
-    radial-gradient(circle,#9b552c 20%,transparent 37%) 2px 1px/7px 9px;
-  mask-image:radial-gradient(ellipse,#000 12%,#000a 43%,transparent 72%);
-  mix-blend-mode:multiply;
+  position:absolute;inset:6%;width:88%;height:88%;mix-blend-mode:multiply;
+  mask-image:radial-gradient(ellipse,#000 10%,#000b 52%,transparent 71%);
 }
 .shake-cavity {
   position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;padding-bottom:41%;
@@ -44,7 +43,7 @@
     linear-gradient(180deg,color-mix(in srgb,var(--milk),white 22%),var(--milk));
 }
 @media(prefers-reduced-motion:no-preference){
-  .cookie-layer,.cookie-cocoa {animation:dessert-drop .3s ease-out both}
+  .cookie-piece,.cookie-cocoa {animation:dessert-drop .3s ease-out both}
   .shake-layer {animation:dessert-pour .35s ease-out both}
 }
 @keyframes dessert-drop {from{translate:0 -14px;opacity:0}to{translate:0 0;opacity:1}}

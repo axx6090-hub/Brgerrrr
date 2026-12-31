@@ -13,6 +13,27 @@ const toppings = [
 
 const milkColours = ["#e77992", "#875039", "#9ab955", "#e6a441", "#9175b2", "#b3bd73"];
 
+// Each crop is a single piece from its transparent ingredient sheet.
+const pieces = [
+  {layer:1, x:37, y:29, width:48, crop:"polygon(55% 0,100% 0,100% 66%,75% 66%,34% 44%,34% 33%)", origin:"67% 29%"},
+  {layer:1, x:24, y:55, width:48, crop:"polygon(0 38%,31% 38%,48% 62%,48% 100%,0 100%)", origin:"22% 69%"},
+  {layer:1, x:55, y:76, width:48, crop:"polygon(51% 62%,66% 62%,100% 70%,100% 100%,51% 100%)", origin:"76% 81%"},
+  {layer:3, x:66, y:34, width:39, crop:"ellipse(22% 27% at 28% 26%)", origin:"28% 26%"},
+  {layer:3, x:72, y:60, width:38, crop:"ellipse(21% 26% at 76% 37%)", origin:"76% 37%"},
+  {layer:3, x:45, y:62, width:37, crop:"ellipse(24% 23% at 37% 74%)", origin:"37% 74%"},
+];
+const chips = [[25,39],[50,19],[52,43],[75,45],[34,76],[55,57],[18,48],[42,46],[64,73],[60,22],[81,55],[47,81]];
+
+function Cocoa() {
+  return <svg className="cookie-cocoa" viewBox="0 0 300 300" aria-hidden="true">
+    <filter id="cocoa-dust">
+      <feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="3" seed="27"/>
+      <feColorMatrix values="0 0 0 0 .28  0 0 0 0 .095  0 0 0 0 .025  4 0 0 0 -1.57" />
+    </filter>
+    <rect width="300" height="300" filter="url(#cocoa-dust)" />
+  </svg>;
+}
+
 export function DessertBuilder({kind, flavours}:{
   kind:"cookies"|"azbari";
   flavours:[string,string,string,string][];
@@ -30,11 +51,18 @@ export function DessertBuilder({kind, flavours}:{
       {cookie ? (
         <div className="cookie-scene">
           <img className="plain-cookie" src="./assets/cookies/layer-0.webp" alt="" />
-          {selected.includes(0) && <div className="cookie-cocoa" />}
-          {selected.filter(index=>index>0).map(index=>
-            <img key={index} className={"cookie-layer cookie-layer-"+index}
-              src={"./assets/cookies/layer-"+index+".webp"} alt="" />
-          )}
+          {selected.includes(0) && <Cocoa />}
+          {pieces.map(({layer,x,y,width,crop,origin}) => selected.includes(layer) && (
+            <span key={x} className="cookie-piece" style={{left:x+"%",top:y+"%",width:width+"%"}}>
+              <img src={"./assets/cookies/layer-"+layer+".webp"} alt=""
+                style={{clipPath:crop, translate:origin.split(" ").map(v=>"-"+v).join(" ")}} />
+            </span>
+          ))}
+          {selected.includes(2) && chips.map(([x,y],i)=>(
+            <span className="cookie-piece" key={i} style={{left:x+"%",top:y+"%",width:(32+i%4*3)+"%",rotate:i*57+"deg",transformOrigin:"0 0"}}>
+              <img src="./assets/cookies/layer-2.webp" alt="" style={{clipPath:"circle(10% at 41% 14%)",translate:"-41% -14%"}} />
+            </span>
+          ))}
         </div>
       ) : (
         <div className="shake-scene">
