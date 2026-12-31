@@ -1,4 +1,3 @@
-import { DessertBuilder } from "./DessertBuilder";
 import { formatIQD } from "./pricing";
 import { Backdrop } from "./Backdrop";
 import { useState, useRef, useEffect, type ReactNode } from "react";
@@ -94,7 +93,6 @@ export default function Showcase({
     pack([]);
   }
   return (
-    <>
     <div
       ref={shell}
       className={"reel " + id + "-reel"}
@@ -235,15 +233,11 @@ export default function Showcase({
               </button>
             </>
           ) : shake ? (
-            <>
-            <a className="dessert-link" href="#azbari-builder" onClick={e=>{ e.preventDefault(); document.getElementById("azbari-builder")?.scrollIntoView(); }}>اصنع بنفسك</a>
             <button className="reel-buy" onClick={() => order([i])}>
               أضف للسلة · {formatIQD(shakePrice)}
             </button>
-            </>
           ) : (
             <>
-              <a className="dessert-link" href="#cookies-builder" onClick={e=>{ e.preventDefault(); document.getElementById("cookies-builder")?.scrollIntoView(); }}>اصنع بنفسك</a>
               <div className="cookie-pack">
                 {Array.from({ length: 6 }, (_, k) => (
                   <button
@@ -280,7 +274,5 @@ export default function Showcase({
         </div>
       </section>
     </div>
-    {id !== "feast" && <DessertBuilder kind={id} flavours={slides} />}
-    </>
   );
 }
