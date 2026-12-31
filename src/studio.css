@@ -533,3 +533,12 @@ nav[hidden] {
   48% { opacity: .28; transform: translateY(8%) scaleX(1.14); }
   to { transform: translateY(-22%) scaleX(1.4); }
 }
+
+/* Product lighting is shared by the sections using the studio stage. */
+.studio:is(.pizza,.icecream,.apparel) .preview {
+  background-image:radial-gradient(ellipse at 50% 44%,#fff6,transparent 70%);
+}
+.studio:is(.pizza,.icecream,.apparel) .option img {
+  filter:drop-shadow(0 3px 3px #36201424);
+}
+.wrap-shop .flatbread {filter:drop-shadow(0 7px 9px #4f311c38)}
