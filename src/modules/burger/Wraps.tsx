@@ -1,7 +1,6 @@
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import { useState, useRef, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useAppStore } from "../../shared/store";
-import { SteamEffect } from "../../shared/SteamEffect";
 import { playFoley } from "../../shared/foley";
 import "./wraps.css";
 const path = "./assets/wraps/",
@@ -16,123 +15,87 @@ const extras = [
   ["بصل", "./assets/studio/veg-onion.png"],
   ["صوص حار", "./assets/studio/sauce-buffalo.png"],
 ];
+// Center x, y, width (percent of the bread), rotation in degrees.
+const portions = [
+  [[46, 15, 13, 20], [54, 34, 11, -35], [45, 55, 12, 65], [52, 76, 11, 120]],
+  [[54, 20, 15, 21], [45, 43, 17, -35], [56, 68, 15, 13]],
+  [[45, 24, 26, 68], [56, 49, 30, -71], [44, 70, 26, 58]],
+  [[47, 29, 21, -12], [53, 58, 23, 17]],
+  [[56, 28, 21, -70], [43, 62, 22, 75]],
+  [[44, 34, 23, 53], [56, 73, 21, -68]],
+  [[52, 17, 17, 24], [50, 51, 21, -34], [46, 79, 17, 20]],
+  [[50, 26, 29, 82], [49, 52, 29, 99], [52, 73, 22, 81]],
+];
 const names = ["برگر", "شاورما", "صاج"],
   routes = ["burger", "shawarma", "saj"];
-function Spit({ chicken }: { chicken: boolean }) {
-  const ref = useRef<HTMLCanvasElement>(null),
-    reduce = useReducedMotion();
-  const url = path + (chicken ? "chicken" : "lamb") + ".jpg";
-  useEffect(() => {
-    const ctx = ref.current!.getContext("2d")!,
-      img = new Image();
-    let frame = 0,
-      last = -100;
-    // Interpolate the photographed silhouette. Move the surface across it without rotating the skewer itself.
-    const profile = chicken
-      ? [
-          [3, 65, 99],
-          [17, 41, 140],
-          [33, 20, 153],
-          [66, 17, 156],
-          [120, 21, 146],
-          [180, 22, 135],
-          [242, 23, 128],
-          [280, 25, 118],
-          [300, 26, 87],
-        ]
-      : [
-          [24, 57, 95],
-          [40, 40, 113],
-          [72, 33, 120],
-          [122, 36, 118],
-          [164, 41, 113],
-          [221, 46, 110],
-          [276, 51, 106],
-          [320, 55, 104],
-        ];
-    // Reproject each scan line as a cylinder. Mirror the unseen back of the spit.
-    function init() {
-      ctx.drawImage(img, 0, 0, 320, 640);
-      if (reduce) return;
-      const pixels = ctx.getImageData(0, 0, 320, 640),
-        data = new Uint32Array(pixels.data.buffer),
-        source = data.slice();
-      // Move the center gently and taper displacement at both edges.
-      // A parabolic profile bounds local texture compression to 16%.
-      const rows: { offset: number; shifts: Float32Array }[] = [];
-      for (let k = 1; k < profile.length; k++) {
-        const [y, l, r] = profile[k - 1],
-          [end, left, right] = profile[k];
-        for (let j = y * 2; j < end * 2; j++) {
-          const f = (j / 2 - y) / (end - y);
-          const start = Math.ceil((l + f * (left - l)) * 2) + 2;
-          const width = Math.floor((r + f * (right - r)) * 2) - start - 2;
-          // Fade motion around the original photographer mark.
-          const fade = chicken ? 1 : Math.min(1, Math.max(0, (Math.abs(j - 402) - 18) / 32));
-          const shifts = Float32Array.from({ length: width }, (_, i) => {
-            const u = i / (width - 1);
-            return fade * width * 0.16 * u * (1 - u);
-          });
-          rows.push({ offset: j * 320 + start, shifts });
-        }
-      }
-      const canvas = ctx.canvas;
-      function draw(t: number) {
-        frame = requestAnimationFrame(draw);
-        if (t - last < 45 || !ctx) return;
-        const bounds = canvas.getBoundingClientRect();
-        if (bounds.bottom < 0 || bounds.top > innerHeight) return;
-        last = t;
-        const turn = Math.sin(t * 0.0012);
-        for (const { offset, shifts } of rows) {
-          for (let i = 0; i < shifts.length; i++) {
-            data[offset + i] = source[offset + i + Math.round(turn * shifts[i])];
-          }
-        }
-        ctx.putImageData(pixels, 0, 0);
-      }
-      frame = requestAnimationFrame(draw);
-    }
-    img.onload = init;
-    img.src = url;
-    return () => {
-      img.onload = null;
-      cancelAnimationFrame(frame);
-    };
-  }, [url, reduce, chicken]);
-  return (
-    <div className={chicken ? "spit poultry" : "spit beef"}>
-      <canvas
-        ref={ref}
-        width="320"
-        height="640"
-        aria-label={chicken ? "شيش كص دجاج" : "شيش كص لحم"}
-      />
-      {chicken && <img src={path + "cap.webp"} alt="ليّة" />}
-      <SteamEffect intensity="heavy" />
-    </div>
-  );
-}
 export default function Wraps({ children }: { children: ReactNode }) {
   const [mode, set] = useState(
       Math.max(0, routes.indexOf(location.hash.slice(1))),
     ),
-    [chicken, swap] = useState(true),
+    [protein, swap] = useState<number | null>(null),
     [selected, update] = useState<number[]>([]),
     [closed, fold] = useState(false);
   const reduce = useReducedMotion();
-  const [intro, enter] = useState(false);
-  useEffect(() => {
-    if (!mode || reduce) return;
-    enter(true);
-    const timer = setTimeout(() => enter(false), 790);
-    return () => clearTimeout(timer);
-  }, [mode, chicken, reduce]);
+  const chicken = protein === 0;
+  const filled = protein !== null;
+  const bread = useRef<HTMLButtonElement>(null);
+  function choose(index: number, dropped = false) {
+    fold(false);
+    if (index < 0) {
+      const cut = -index - 1;
+      swap(!dropped && protein === cut ? null : cut);
+    } else {
+      update(items => !items.includes(index) ? [...items, index]
+        : dropped ? items : items.filter(i => i !== index));
+    }
+    playFoley("tap");
+  }
+  function draggablePiece(index: number) {
+    return {
+      draggable: false,
+      onPointerDown(event: React.PointerEvent<HTMLImageElement>) {
+        if (!event.isPrimary || event.button !== 0) return;
+        const img = event.currentTarget;
+        const { clientX, clientY, pointerId } = event;
+        img.setPointerCapture(pointerId);
+        const ghost = img.cloneNode() as HTMLImageElement;
+        ghost.className = "wrap-drag";
+        ghost.alt = "";
+        function move(e: PointerEvent) {
+          if (e.pointerId !== pointerId) return;
+          if (Math.hypot(e.clientX - clientX, e.clientY - clientY) < 7 && !ghost.isConnected) return;
+          if (!ghost.isConnected) document.body.append(ghost);
+          ghost.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+        }
+        function finish(e: PointerEvent) {
+          if (e.pointerId !== pointerId) return;
+          img.removeEventListener("pointermove", move);
+          img.removeEventListener("lostpointercapture", finish);
+          img.removeEventListener("pointerup", finish);
+          if (!ghost.isConnected) return;
+          ghost.remove();
+          const button = img.closest("button")!;
+          const suppress = (click: MouseEvent) => click.stopPropagation();
+          button.addEventListener("click", suppress, true);
+          setTimeout(() => button.removeEventListener("click", suppress, true), 0);
+          const box = bread.current?.getBoundingClientRect();
+          if (e.type === "pointerup" && box && e.clientX >= box.left && e.clientX <= box.right &&
+              e.clientY >= box.top && e.clientY <= box.bottom) choose(index, true);
+        }
+        img.addEventListener("pointermove", move);
+        img.addEventListener("pointerup", finish);
+        img.addEventListener("lostpointercapture", finish);
+      },
+    };
+  }
   const add = useAppStore((s) => s.addToCart),
     saj = mode === 2,
-    meat = chicken ? "دجاج" : "لحم",
-    title = names[mode] + " " + meat;
+    meat = !filled ? "" : chicken ? "دجاج" : "لحم",
+    title = filled ? names[mode] + " " + meat : saj ? "سوّي صاجك" : "سوّي شاورمتك";
   function change(i: number) {
+    if (i === mode) return;
+    swap(null);
+    update([]);
     set(i);
     fold(false);
     history.replaceState(null, "", "#" + routes[i]);
@@ -152,58 +115,33 @@ export default function Wraps({ children }: { children: ReactNode }) {
         children
       ) : (
         <div className="wrap-shop">
-          <div
-            className="grill-scene"
-            style={{
-              backgroundImage:
-                "linear-gradient(90deg,#1d0e07ed,#21110cf5),url(" +
-                path +
-                (chicken ? "chicken" : "lamb") +
-                ".jpg)",
-            }}
-          >
-            <Spit chicken={chicken} />
+          <div className="grill-scene">
             <motion.button
-              key={mode + meat}
-              className={
-                "flatbread " + (closed || (intro && !reduce) ? "rolled" : "")
-              }
+              ref={bread}
+              className={"flatbread" + (closed ? " rolled" : "")}
+              disabled={!filled}
               aria-label={closed ? "افتح اللفة" : "لف الخبزة"}
-              onClick={() => {
-                enter(false);
-                fold(!closed);
-              }}
-              initial={
-                reduce
-                  ? false
-                  : { x: "-72%", scale: 0.24, rotate: -195, opacity: 0 }
-              }
-              animate={
-                reduce
-                  ? {}
-                  : {
-                      x: ["-72%", "-118%", "-76%", "0%"],
-                      y: ["-32%", "-12%", "14%", "0%"],
-                      scale: [0.24, 0.45, 0.64, 1],
-                      rotate: [-195, -140, -45, 0],
-                      opacity: [0, 1, 1, 1],
-                    }
-              }
-              transition={{ duration: 0.82, ease: "easeInOut" }}
+              onClick={() => fold(!closed)}
             >
               <div className="bread-mid">
                 <img src={pic(saj ? 0 : 1)} alt="" />
               </div>
-              <img className="carving" src={pic(chicken ? 3 : 4)} alt={meat} />
-              {selected.map((k) => (
-                <motion.img
-                  initial={reduce ? false : { scale: 1.6, y: -64, opacity: 0 }}
-                  animate={{ scale: 1, y: 0, opacity: 1 }}
-                  key={k}
-                  className={"garnish gar" + k}
-                  src={extras[k][1]}
-                  alt={extras[k][0]}
-                />
+              {filled && (
+                <motion.img key={meat} className="carving" src={pic(chicken ? 3 : 4)} alt={meat}
+                  initial={reduce ? false : { y: -32, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }} />
+              )}
+              {selected.map(k => (
+                <span className="garnish" key={k}>
+                  {portions[k].map(([x, y, width, angle], i) => (
+                    <motion.img key={i} src={extras[k][1]} alt={i ? "" : extras[k][0]}
+                      style={{ left: x + "%", top: y + "%", width: width + "%", rotate: angle }}
+                      initial={reduce ? false : { y: -28, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      transition={{ duration: reduce ? 0 : .25, delay: reduce ? 0 : i * .06 }}
+                    />
+                  ))}
+                </span>
               ))}
               {["left", "right"].map((edge) => (
                 <div key={edge} className={"flap " + edge}>
@@ -211,6 +149,7 @@ export default function Wraps({ children }: { children: ReactNode }) {
                 </div>
               ))}
             </motion.button>
+            {!filled ? <span className="wrap-hint">اضغط على المكوّن أو اسحبه للخبزة</span> :
             <button
               className="fold-btn"
               onClick={() => {
@@ -219,7 +158,7 @@ export default function Wraps({ children }: { children: ReactNode }) {
               }}
             >
               {closed ? "افتح اللفة" : "لفّها"}
-            </button>
+            </button>}
           </div>
           <section className="wrap-panel">
             <div className="wrap-heading">
@@ -230,14 +169,10 @@ export default function Wraps({ children }: { children: ReactNode }) {
               {["دجاج", "لحم"].map((label, i) => (
                 <button
                   key={label}
-                  aria-pressed={chicken === (i === 0)}
-                  onClick={() => {
-                    swap(!i);
-                    fold(false);
-                    playFoley("pop");
-                  }}
+                  aria-pressed={protein === i}
+                  onClick={() => choose(-i - 1)}
                 >
-                  <img src={pic(i + 3)} alt="" />
+                  <img {...draggablePiece(-i - 1)} src={pic(i + 3)} alt="" />
                   {label}
                 </button>
               ))}
@@ -250,24 +185,17 @@ export default function Wraps({ children }: { children: ReactNode }) {
                 <button
                   key={name}
                   aria-pressed={selected.includes(k)}
-                  onClick={() => {
-                    update(
-                      selected.includes(k)
-                        ? selected.filter((j) => j !== k)
-                        : [...selected, k],
-                    );
-                    fold(false);
-                    playFoley("tap");
-                  }}
+                  onClick={() => choose(k)}
                 >
-                  <img src={img} alt="" />
+                  <img {...draggablePiece(k)} src={img} alt="" />
                   {name}
                 </button>
               ))}
             </div>
             <div className="wrap-actions">
-              <button
+              <button disabled={!filled}
                 onClick={() => {
+                  if (!filled) return;
                   fold(true);
                   add(
                     {
@@ -293,7 +221,7 @@ export default function Wraps({ children }: { children: ReactNode }) {
                   update([]);
                 }}
               >
-                امسح الإضافات
+                ابدأ من جديد
               </button>
             </div>
             <a href="./credits.html" target="_blank" rel="noreferrer">

@@ -14,6 +14,15 @@ const rice = ["تمن أصفر", "تمن أخضر", "تمن أبيض"],
     "خضرة",
     "دقوس سبايسي",
   ];
+// Center and bounding box as percentages of the table, in side menu order.
+const places = [
+  [13, 85, 25, 25],
+  [89, 79, 20, 39],
+  [11, 21, 21, 35],
+  [79, 13, 40, 26],
+  [48, 91, 36, 18],
+  [37, 12, 23, 23],
+];
 const img = (i: number) =>
   "./assets/feast/" + (i < 0 ? "pot" + (-i - 1) : "toppings" + i) + ".webp";
 export default function Clay() {
@@ -40,14 +49,16 @@ export default function Clay() {
               alt={extras[meat]}
             />
           )}
-          {sides.map((k, j) => {
-            let a = (2 * Math.PI * j) / sides.length;
+          {sides.map((k) => {
+            const [x, y, width, height] = places[k - 3];
             return (
               <button
                 key={k}
                 style={{
-                  left: 40 + 39 * Math.cos(a) + "%",
-                  top: 40 + 39 * Math.sin(a) + "%",
+                  left: x + "%",
+                  width: width + "%",
+                  top: y + "%",
+                  height: height + "%",
                 }}
                 aria-label={"شيل " + extras[k]}
                 onClick={() => toggle(k)}
