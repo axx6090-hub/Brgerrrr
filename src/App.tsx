@@ -1,3 +1,4 @@
+import { useMotionPreference } from "./shared/useMotionPreference";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, ShoppingBag, Volume2, VolumeX } from "lucide-react";
 import { useAppStore } from "./shared/store";
@@ -31,6 +32,7 @@ export function App() {
   const toggleSound = useAppStore((s) => s.toggleSound);
   const activeOrder = useAppStore((s) => s.activeOrder);
 
+  const reduced = useMotionPreference();
   const Active = studios[activeStudio];
   const count = sumCartCount(items);
 
@@ -178,13 +180,18 @@ export function App() {
 
       {/* Active Studio View */}
       <main>
+        {!reduced && (
+          <div key={activeStudio} aria-hidden="true"
+            className={"section-wash wash-" + activeStudio}
+            style={{ backgroundColor: STUDIO_THEMES[activeStudio].accent }} />
+        )}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeStudio}
-            initial={{ opacity: 0, y: 12 }}
+            initial={reduced ? false : { opacity: .4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: .15, transition: { duration: reduced ? 0 : .1 } }}
+            transition={{ duration: reduced ? 0 : .22, ease: [0.16, 1, 0.3, 1] }}
           >
             <Active />
           </motion.div>

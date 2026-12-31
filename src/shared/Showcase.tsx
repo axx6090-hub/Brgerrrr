@@ -134,13 +134,15 @@ export default function Showcase({
               reduce
                 ? false
                 : {
-                    rotate: shake ? 7 : -55,
+                    rotate: shake ? 7 : -35,
+                    rotateX: shake ? 0 : 78,
+                    transformPerspective: 800,
                     x: shake ? "-28%" : 0,
                     y: shake ? 0 : "28%",
                     opacity: 0,
                   }
             }
-            animate={{ rotate: 0, x: 0, y: 0, opacity: 1 }}
+            animate={{ rotate: 0, rotateX: 0, x: 0, y: 0, opacity: 1 }}
             transition={{ type: "spring", stiffness: 116, damping: 16 }}
           />}
           {food && children?.(i)}

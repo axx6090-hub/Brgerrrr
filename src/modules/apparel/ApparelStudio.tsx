@@ -1,6 +1,7 @@
+import { useMotionPreference } from "../../shared/useMotionPreference";
 import "./style.css";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { APPAREL_ITEMS, SIZES, SIZE_SPECS, type ApparelSize } from "./data";
 import { Studio, Tabs, photo } from "../../shared/Studio";
 import { playFoley } from "../../shared/foley";
@@ -34,6 +35,18 @@ const groups = [
   ].map((x) => ({ ...x, src: photo(x.key, "jpg") })),
   [
     {
+      key: "emerald",
+      name: "فستان زمردي",
+      price: 89000,
+      desc: "ساتان منسدل وثنيات عند الخصر",
+    },
+    {
+      key: "rose",
+      name: "فستان وردي",
+      price: 85000,
+      desc: "تنورة بليسيه وأكمام طويلة شفافة",
+    },
+    {
       key: "burgundy",
       name: "فستان سهرة عنابي",
       price: 85000,
@@ -54,16 +67,18 @@ const groups = [
   ].map((x) => ({ ...x, src: photo(x.key, "jpg") })),
 ];
 export function ApparelStudio() {
+  const [delivery, setDelivery] = useState(true);
   const [category, setCat] = useState(0);
   const [index, setIndex] = useState(0);
   const [size, fit] = useState<ApparelSize>("L");
   const [zoom, enlarge] = useState(false);
   const [angle, turn] = useState(0);
   const [swing, sway] = useState(0);
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const group = groups[category],
     item = group[index];
   const choose = (i: number, v = 9) => {
+    setDelivery(false);
     enlarge(false);
     setIndex(i);
     turn(0);
@@ -71,6 +86,7 @@ export function ApparelStudio() {
     playFoley("hanger");
   };
   const spin = (delta: number) => {
+    setDelivery(false);
     turn((x) => x + delta);
     playFoley("hanger");
   };
@@ -88,6 +104,19 @@ export function ApparelStudio() {
       stage={
         <div className={zoom ? "closet closeup" : "closet"}>
           <div className="hanger-bar" />
+          {delivery && !reduce && (
+            <div className="delivery-flight" aria-hidden="true"
+              onAnimationEnd={event => {
+                if (event.animationName === "parcel-drop") setDelivery(false);
+              }}>
+              <div className="paper-flight"><i /><i /></div>
+              <div className="parcel">
+                <i className="parcel-rear" />
+                <i className="parcel-front">BC</i><i className="parcel-side" />
+                <i className="parcel-lid" />
+              </div>
+            </div>
+          )}
           {[-1, 1].map((dir) => {
             const j = (index + dir + group.length) % group.length;
             const neighbor = group[j];
@@ -109,15 +138,16 @@ export function ApparelStudio() {
             key={item.key}
             className="hanger"
             style={{ touchAction: "pan-y" }}
-            initial={{ rotate: reduce ? 0 : swing }}
+            initial={reduce ? false : { rotate: swing, rotateY: -150, scale: .34, opacity: 0 }}
             animate={{
-              rotate: 0,
+              rotate: 0, rotateY: 0, opacity: 1,
               scale: spec.scale * (zoom ? 1.73 : 1),
               y: zoom ? "-15%" : "0%",
             }}
             transition={{
               rotate: { type: "spring", stiffness: 95, damping: 6 },
-              scale: { duration: 0.32 },
+              rotateY: { duration: .65 },
+              scale: { duration: 0.36 },
             }}
             onPan={(_, info) => {
               if (!reduce) turn((v) => v + info.delta.x * 0.9);
@@ -142,6 +172,7 @@ export function ApparelStudio() {
               transition={{ type: "spring", stiffness: 100, damping: 19 }}
             >
               <img
+                fetchPriority="high"
                 className="front"
                 src={item.src}
                 alt={item.name}

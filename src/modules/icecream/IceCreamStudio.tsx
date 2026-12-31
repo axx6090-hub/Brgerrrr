@@ -1,3 +1,4 @@
+import { Fountain } from "./Fountain";
 import { Backdrop } from "../../shared/Backdrop";
 import { FlavourAir } from "../../shared/FlavourAir";
 import "./style.css";
@@ -180,6 +181,7 @@ export function IceCreamStudio() {
         <>
           <Backdrop variant="gelato" colour={accent} selection={ids.join(":")} />
           {balls.length > 0 && <FlavourAir flavour={balls[balls.length - 1].slice(3)} />}
+          <Fountain key={cup + balls.join()} colour={balls.length ? accent : "#85baff"} />
           <Sundae {...state} />
           <div className="scoop-strip">
             <b dir="ltr">{balls.length} / 3</b>

@@ -488,3 +488,75 @@ nav[hidden] {
   .studio:is(.pizza,.apparel,.feast) .display-pane { top: 109px; }
   .studio:is(.pizza,.apparel,.feast) .display-pane > p { margin: 4px auto; }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .pizza-stage { animation: oven-arrival .72s cubic-bezier(.2,.78,.25,1); }
+  .cookies-reel .reel-art { animation: oven-arrival .65s ease-out; }
+  .studio .option:active, .rail button:active, .clay-controls button:active,
+  .garnishes button:active, .cut-pick button:active { scale: .94; }
+  .studio .option, .rail button, .clay-controls button,
+  .garnishes button, .cut-pick button { transition: scale .18s, background-color .23s, border-color .23s; }
+}
+@keyframes oven-arrival {
+  from { transform: perspective(850px) translateY(-15%) rotateX(48deg) scale(.72); }
+  to { transform: perspective(850px) translateY(0) rotateX(0) scale(1); }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .section-wash {
+    position: fixed;
+    inset: 0;
+    z-index: 32;
+    pointer-events: none;
+    opacity: 0;
+    animation: pass-colour .55s cubic-bezier(.33,.05,.22,1);
+  }
+  .wash-burger { transform-origin: top; }
+  .wash-pizza { animation-name: pizza-colour; }
+  .wash-apparel { animation-name: fabric-colour; }
+  .wash-icecream { animation-name: fountain-colour; transform-origin: bottom; border-radius: 50% 50% 0 0; }
+  .wash-feast { animation-name: feast-colour; }
+  .wash-azbari { animation-name: shake-colour; }
+  .wash-cookies { animation-name: cookie-colour; }
+  .pizza-stage { animation-name: turn-crust; }
+}
+@keyframes pass-colour {
+  0% { transform: scaleY(0); }
+  34% { opacity: .32; transform: scaleY(1); }
+  to { opacity: 0; transform: scaleY(1.25); }
+}
+@keyframes pizza-colour {
+  from { transform: rotate(-60deg) scale(.1); }
+  42% { opacity: .25; }
+  to { transform: rotate(40deg) scale(1.6); }
+}
+@keyframes fabric-colour {
+  from { transform: translateX(85%) skewX(-12deg); }
+  40% { opacity: .23; }
+  to { transform: translateX(-95%) skewX(-12deg); }
+}
+@keyframes feast-colour {
+  from { clip-path: circle(4% at 50% 45%); }
+  40% { opacity: .28; }
+  to { clip-path: circle(85% at 50% 45%); }
+}
+@keyframes shake-colour {
+  from { border-radius: 42%; transform: translate(-80%,30%) rotate(-16deg); }
+  40% { opacity: .33; }
+  to { transform: translate(50%,-30%) rotate(15deg); }
+}
+@keyframes cookie-colour {
+  from { transform: perspective(700px) rotateX(85deg); }
+  45% { opacity: .2; }
+  to { transform: perspective(700px) rotateX(-60deg); }
+}
+@keyframes turn-crust {
+  from { transform: perspective(850px) rotateX(34deg) rotateZ(-40deg) scale(.83); }
+  to { transform: perspective(850px) rotateX(0) rotateZ(0) scale(1); }
+}
+
+@keyframes fountain-colour {
+  from { transform: translateY(100%) scaleX(.4); }
+  48% { opacity: .28; transform: translateY(8%) scaleX(1.14); }
+  to { transform: translateY(-22%) scaleX(1.4); }
+}

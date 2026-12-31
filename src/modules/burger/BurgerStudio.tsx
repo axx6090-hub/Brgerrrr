@@ -1,3 +1,4 @@
+import { useMotionPreference } from "../../shared/useMotionPreference";
 import "./style.css";
 import { Marquee } from "../../shared/magic/marquee";
 import { ShimmerButton } from "../../shared/magic/shimmer-button";
@@ -40,6 +41,7 @@ function BurgerHome() {
   const [bunId, setBunId] = useState("bun-brioche");
   const [layers, setLayers] = useState<BurgerLayerEntry[]>([]);
   const [slide, show] = useState(0);
+  const reduced = useMotionPreference();
   const featured = FIXED_BURGERS[slide - 1];
   const changeSlide = (step: number) => {
     show(
@@ -54,11 +56,8 @@ function BurgerHome() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.from(".hero-focus", {
-          yPercent: 8,
-          opacity: 0.12,
-          scale: 0.82,
-          duration: 0.95,
-          ease: "power3.out",
+          yPercent: -125, rotationX: -40, rotationZ: -9, duration: .96,
+          ease: "bounce.out", transformOrigin: "50% 90%",
         });
         gsap.from(".hero-spice", {
           y: -65,
@@ -87,11 +86,12 @@ function BurgerHome() {
           ease: "power3.out",
         });
         gsap.from(".fixed-burger-card", {
-          y: 26,
+          y: -96,
+          rotationX: -18,
           opacity: 0,
-          duration: 0.55,
-          stagger: 0.06,
-          ease: "power2.out",
+          duration: .82,
+          stagger: .09,
+          ease: "bounce.out",
           immediateRender: false,
           scrollTrigger: {
             trigger: "#fixed-burgers-menu",
@@ -251,8 +251,9 @@ function BurgerHome() {
                 draggable={false}
                 fetchPriority="high"
                 key={slide}
-                initial={false}
-                animate={{ opacity: 1 }}
+                initial={reduced ? false : { y: "-48%", rotateX: -27, opacity: .4 }}
+                animate={{ y: 0, rotateX: 0, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 245, damping: 14 }}
                 src={featured?.photo || "./assets/studio/hero.jpg"}
                 alt={
                   featured?.name || "طبقات برگر اللحم والجبن فوق الصحن الحجري"
@@ -290,6 +291,7 @@ function BurgerHome() {
           <div className="slide-label" aria-live="polite">
             <bdi dir="ltr">{String(slide + 1).padStart(2, "0")} / 07</bdi>
             <span>{featured?.name || "طبقات بغداد"}</span>
+            {featured && <bdi dir="ltr">{formatIQD(calcBurgerPrice(featured.bunId, featured.layers))}</bdi>}
           </div>
         </div>
       </section>

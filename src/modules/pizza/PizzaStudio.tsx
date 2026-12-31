@@ -82,6 +82,7 @@ export function PizzaStudio() {
       summary={[...names, slice ? "٨ قطع" : "كاملة"].join(" · ")}
       stage={
         <motion.div
+          key={base.join(":")}
           className="pizza-stage"
           style={{ touchAction: "pan-y" }}
           onPanEnd={(_, p) => {
