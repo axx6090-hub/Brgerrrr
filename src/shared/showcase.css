@@ -288,3 +288,39 @@
   width: 100%;
   height: 100%;
 }
+
+.azbari-reel .heart {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 12px #67153318;
+  transition: color .24s, background .24s;
+}
+.azbari-reel .heart[aria-pressed=true] {
+  color: white;
+  background: #c61b43;
+}
+.azbari-reel .flavour-air { overflow: visible; }
+.azbari-reel .reel-art { z-index: 1; pointer-events: none; }
+.azbari-reel .reel-art button { pointer-events: auto; }
+.azbari-reel .flavour-air span:first-child { width: 19%; }
+.azbari-reel .flavour-air span:nth-child(2) { width: 16%; }
+.azbari-reel .flavour-air span:nth-child(3) { width: 23%; }
+@media (prefers-reduced-motion: no-preference) {
+  .azbari-reel .heart[aria-pressed=true] svg { animation: like-pop .48s ease; }
+  .azbari-reel button:active { scale: .94; }
+  .azbari-reel .flavour-air[data-moving=true] span {
+    animation: flavour-rise 3.6s ease-in-out infinite alternate, fruit-arrival .64s ease-out both;
+  }
+}
+@keyframes like-pop {
+  40% { transform: scale(1.34) rotate(-12deg); }
+  75% { transform: scale(.9); }
+}
+@keyframes fruit-arrival {
+  from { translate: -90px 28px; scale: .42; opacity: 0; }
+  to { translate: 0 0; scale: 1; opacity: 1; }
+}

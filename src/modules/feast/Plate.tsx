@@ -1,13 +1,15 @@
 export const rice = ["تمن أصفر", "تمن أخضر", "تمن أبيض", "تمن أحمر", "تمن برتقالي"];
-const pots = [1, 2, 3, 1, 1];
+const tones = ["gold", "herb", "white", "red", "orange"];
 
 export function Rice({ index }: { index: number }) {
   return (
     <span className="rice-pot">
-      <img src={"./assets/feast/pot" + (pots[index] ?? 0) + ".webp"}
+      <img src={"./assets/feast/pot" + (index < 0 ? 0 : 1) + ".webp"}
         alt={rice[index] ?? "صحن فخاري فارغ"} />
-      {index >= 3 && <img className={index === 3 ? "red-rice" : "orange-rice"}
-        src="./assets/feast/pot1.webp" alt="" />}
+      {index >= 0 && (
+        <span aria-hidden="true" className={"basmati " + tones[index]}
+          style={{ backgroundImage: "url(./assets/feast/basmati.webp)" }} />
+      )}
     </span>
   );
 }

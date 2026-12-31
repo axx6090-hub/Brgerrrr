@@ -142,11 +142,18 @@
   height: 100%;
   object-fit: contain;
 }
-.rice-pot .red-rice, .rice-pot .orange-rice {
-  mask-image: radial-gradient(closest-side, black 86%, transparent 91%);
-  filter: hue-rotate(-43deg) saturate(.89) brightness(.82);
+.basmati {
+  position: absolute;
+  inset: 0;
+  background-size: 56% 56%;
+  background-position: center;
+  mask-image: radial-gradient(closest-side, black 85%, transparent 90%);
+  filter: saturate(.86);
 }
-.rice-pot .orange-rice { filter: hue-rotate(-21deg) saturate(.88) brightness(.96); }
+.basmati.herb { filter: hue-rotate(32deg) saturate(.54) brightness(.94); }
+.basmati.white { filter: grayscale(1) brightness(1.26) sepia(.12); }
+.basmati.red { filter: hue-rotate(-43deg) saturate(.91) brightness(.84); }
+.basmati.orange { filter: hue-rotate(-20deg) saturate(.93); }
 .clay-controls .rice-pot { width: clamp(58px,8.2svh,78px); margin: 0 auto 4px; }
 .clay-controls .rice-pot img { height: 100%; margin: 0; }
 .plated > img { filter: drop-shadow(0 4px 3px #37150255); }

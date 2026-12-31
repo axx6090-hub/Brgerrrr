@@ -12,11 +12,19 @@ import {
 } from "./data";
 
 const lists = [PIZZA_CRUSTS, PIZZA_SAUCES, PIZZA_CHEESES, PIZZA_TOPPINGS];
-function Pieces({ id, index }: { id: string; index: number }) {
-  const size = [17, 15, 16, 9, 16, 11, 12, 12][index];
-  return Array.from({ length: 7 }, (_, i) => {
-    const angle = ((i * 137.508 + index * 46) * Math.PI) / 180;
-    const radius = 10 + ((i * 11 + index * 7) % 26);
+function Pieces({ id, index, slot, total }: {
+  id: string; index: number; slot: number; total: number;
+}) {
+  const reduce = useReducedMotion();
+  const size = [21, 21, 20, 12, 21, 15, 17, 16][index];
+  const count = total <= 3 ? 7 : total <= 5 ? 5 : 4;
+  // Interleave ingredients on staggered rings, leaving room at the crust.
+  return Array.from({ length: count }, (_, i) => {
+    const outer = i % 2 === 0;
+    const perType = outer ? Math.ceil(count / 2) : Math.floor(count / 2);
+    const turn = (Math.floor(i / 2) * total + slot) / (perType * total);
+    const angle = turn * 2 * Math.PI + (outer ? 0 : .42);
+    const radius = outer ? 37 - (i % 3) : 13 + (slot * 7 + i * 4) % 10;
     return (
       <motion.img
         key={i}
@@ -30,9 +38,11 @@ function Pieces({ id, index }: { id: string; index: number }) {
           top: 50 - size / 2 + Math.sin(angle) * radius + "%",
           left: 50 - size / 2 + Math.cos(angle) * radius + "%",
         }}
-        initial={{ y: -170, opacity: 0, rotate: -170, scale: 1.8 }}
+        initial={reduce ? false : { y: -130, opacity: 0, rotate: -90, scale: 1.35 }}
         animate={{ y: 0, opacity: 1, scale: 1, rotate: i * 63 + index * 19 }}
         transition={{
+          top: { duration: reduce ? 0 : .32 },
+          left: { duration: reduce ? 0 : .32 },
           type: "spring",
           stiffness: 205,
           damping: 17,
@@ -109,10 +119,12 @@ export function PizzaStudio() {
                   alt="الجبن"
                 />
               )}
-              {extras.map((id) => (
+              {extras.map((id, slot) => (
                 <Pieces
                   key={id}
                   id={id}
+                  slot={slot}
+                  total={extras.length}
                   index={PIZZA_TOPPINGS.findIndex((t) => t.id === id)}
                 />
               ))}

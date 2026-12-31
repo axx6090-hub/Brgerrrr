@@ -1,7 +1,7 @@
 import { Backdrop } from "./Backdrop";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import { useLenis } from "lenis/react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useAppStore } from "./store";
 import { playFoley } from "./foley";
@@ -135,7 +135,7 @@ export default function Showcase({
                 ? false
                 : {
                     rotate: shake ? 7 : -55,
-                    x: shake ? "16%" : 0,
+                    x: shake ? "-28%" : 0,
                     y: shake ? 0 : "28%",
                     opacity: 0,
                   }
@@ -166,15 +166,24 @@ export default function Showcase({
               aria-label="المفضلة"
               aria-pressed={likes.includes(i)}
               className="heart"
-              onClick={() =>
-                like(
-                  likes.includes(i)
-                    ? likes.filter((j) => j !== i)
-                    : [...likes, i],
-                )
-              }
+              onClick={(event) => {
+                const active = likes.includes(i);
+                like(active ? likes.filter(j => j !== i) : [...likes, i]);
+                if (reduce || active) return;
+                const fruit = shell.current?.querySelector<HTMLElement>(".flavour-air span");
+                if (!fruit) return;
+                const from = event.currentTarget.getBoundingClientRect();
+                const to = fruit.getBoundingClientRect();
+                const dx = from.left + from.width / 2 - to.left - to.width / 2;
+                const dy = from.top + from.height / 2 - to.top - to.height / 2;
+                fruit.animate([
+                  { translate: dx + "px " + dy + "px", scale: .25, rotate: "-80deg" },
+                  { translate: (dx * .5 - 22) + "px " + dy * .46 + "px", scale: 1.18, offset: .55 },
+                  { translate: "0px 0px", scale: 1, rotate: "-28deg" },
+                ], { duration: 760, easing: "cubic-bezier(.2,.64,.25,1)" });
+              }}
             >
-              {likes.includes(i) ? "♥" : "♡"}
+              <Heart size={28} fill={likes.includes(i) ? "currentColor" : "none"} />
             </button>
           )}
           <div className="reel-picker">

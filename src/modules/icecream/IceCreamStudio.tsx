@@ -2,7 +2,7 @@ import { Backdrop } from "../../shared/Backdrop";
 import { FlavourAir } from "../../shared/FlavourAir";
 import "./style.css";
 import { useState, useRef } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Option, photo, Studio, Tabs } from "../../shared/Studio";
 import {
   ICE_ITEMS,
@@ -36,7 +36,13 @@ function Sundae({ cup, balls, sauce, bits, finish }: Mix) {
     ? [1.88, 1.37, 1.14, 1][count]
     : [1.48, 1.37, 1.32, 1.18][count];
   const center = cone ? [80, 68, 62, 56][count] : [73, 61, 61, 55][count];
-  const x = cone || count !== 2 ? 50 : 60;
+  const pair = !cone && count === 2;
+  const crown = pair ? 61 : 50;
+  // Spread garnishes over the exposed faces, keeping the crest free for cream.
+  const spots = !cone && count > 1
+    ? [[39, 47], [61, 49], [50, count === 3 ? 34 : 43]]
+    : [[46, y + 5], [55, y + 10], [47, y + 15]];
+  const reduce = useReducedMotion();
   const image = (
     id: string,
     cx: number,
@@ -53,7 +59,7 @@ function Sundae({ cup, balls, sauce, bits, finish }: Mix) {
       draggable={false}
       src={photo(id)}
       className="absolute"
-      initial={{ opacity: 0, y: -40 }}
+      initial={reduce ? false : { opacity: 0, y: -40 }}
       animate={{ opacity: 1, y: 0, rotate: angle }}
       style={{
         left: cx - w / 2 + "%",
@@ -88,23 +94,18 @@ function Sundae({ cup, balls, sauce, bits, finish }: Mix) {
       )}
       {count > 0 && (
         <>
-          {sauce && image(sauce, x, y, 24, 14, 9)}
-          {bits.map((id, i) =>
-            image(
-              id,
-              x + (i - (bits.length - 1) / 2) * 5,
-              y + 4 + i * 3.7,
-              16,
-              9,
-              10 + i,
-              i * 12,
-            ),
-          )}
+          {sauce && image(sauce, crown, y, 26, 16, 9)}
+          {sauce && pair && image(sauce, 39, y, 25, 15, 9, -6, "left-sauce")}
+          {bits.map((id, i) => {
+            const [x, top] = spots[i];
+            const width = !cone && count > 1 ? 21 : 18;
+            return image(id, x, top, width, width * .59, 10 + i, [-14, 12, -5][i]);
+          })}
           {finish.includes("fn-wafer") &&
-            image("fn-wafer", x + 12, y - 6, 22, 13, 3, -32)}
-          {cream && image("fn-cream", x, y - 8, 16, 14, 14)}
+            image("fn-wafer", crown + 11, y - 6, 26, 16, 3, -32)}
+          {cream && image("fn-cream", crown, y - 9, 20, 16, 14)}
           {finish.includes("fn-cherry") &&
-            image("fn-cherry", x - 2, y - (cream ? 14 : 8), 8, 12, 15, 6)}
+            image("fn-cherry", crown - 3, y - (cream ? 13 : 7), 11, 14, 15, 6)}
         </>
       )}
     </div>
