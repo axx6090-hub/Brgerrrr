@@ -1,3 +1,4 @@
+import { Boxes } from "../../shared/Boxes";
 import { JoeExtras, groups } from "./JoeExtras";
 import { JOE, menuPrice } from "./data";
 import { MealSides, sideSelection } from "../../shared/MealSides";
@@ -352,9 +353,10 @@ function BurgerHome() {
           </div>
 
           <div className="mb-6 flex flex-wrap gap-2">
-            {groups.map(label=><button key={label} aria-pressed={group===label} onClick={()=>{setGroup(label);show(0)}}
+            {groups.map(label=><button key={label} style={label==="البوكسات"?{background:"#ffcf39",color:"#291a09",boxShadow:group===label?"0 0 0 2px #342105":undefined}:undefined} aria-pressed={group===label} onClick={()=>{setGroup(label);show(0)}}
               className="rounded-full bg-white px-4 py-2 text-sm font-bold aria-pressed:bg-[#20130e] aria-pressed:text-white">{label}</button>)}
           </div>
+          {group === "البوكسات" && <Boxes kind="burger" />}
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <JoeExtras group={group} />
             {(group === groups[0] || group === "بغداد كرافت") && collection.map((burger) => {

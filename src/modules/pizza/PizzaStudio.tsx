@@ -1,3 +1,4 @@
+import { Boxes, BoxShortcut } from "../../shared/Boxes";
 import "./style.css";
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
@@ -73,6 +74,7 @@ export function PizzaStudio() {
     .map((x) => x.name);
   const price = calcPizzaPrice(d, s, c, extras);
   return (
+    <>
     <Studio
       id="pizza"
       title="بيتزا فرن الحجر"
@@ -165,6 +167,7 @@ export function PizzaStudio() {
           فاجئني
         </button>
       </div>
+      <BoxShortcut kind="pizza" />
       <Tabs
         choices={["العجينة", "الصوص", "الجبن", "الإضافات"]}
         value={step}
@@ -191,6 +194,8 @@ export function PizzaStudio() {
         ))}
       </div>
     </Studio>
+    <Boxes kind="pizza" />
+    </>
   );
 }
 

@@ -1,3 +1,4 @@
+import { Boxes, BoxShortcut } from "../../shared/Boxes";
 import { MealSides, sideSelection } from "../../shared/MealSides";
 import { useState, useRef, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
@@ -169,6 +170,7 @@ export default function Wraps({ children }: { children: ReactNode }) {
             </button>}
           </div>
           <section className="wrap-panel">
+            <BoxShortcut kind="shawarma" />
             <div className="wrap-heading">
               <h1>{title}</h1>
               <span>{saj ? "خبز صاج" : "عيش لبناني أبيض"}</span>
@@ -242,6 +244,7 @@ export default function Wraps({ children }: { children: ReactNode }) {
           </section>
         </div>
       )}
+      {mode !== 0 && <Boxes kind="shawarma" />}
     </div>
   );
 }

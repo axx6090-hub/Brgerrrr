@@ -1,0 +1,66 @@
+import { useState } from "react";
+import { PackageOpen, ShoppingBag } from "lucide-react";
+import { useAppStore } from "./store";
+import { mealSides } from "./MealSides";
+import { playFoley } from "./foley";
+import { SteamEffect } from "./SteamEffect";
+import "./boxes.css";
+
+const boxes = {
+  burger: {name:"بوكس البرگر", photo:0, price:18000, count:2, food:"برگر لحم بالجبن × ٢، بطاطا، كاتشب وصوص جو"},
+  shawarma: {name:"بوكس الشاورما", photo:1, price:12000, count:2, food:"لفّتين شاورما دجاج مقطّعة، بطاطا، طرشي لفت، ثومية وصوص حار"},
+  pizza: {name:"بوكس البيتزا", photo:2, price:14000, count:2, food:"بيتزا ببروني ٨ قطع، بطاطا، صوص طماطة وثومية"},
+  mixed: {name:"بوكس اللّمّة", photo:3, price:29000, count:4, food:"بيتزا خضار، ميني برگر لحم × ٢، شاورما دجاج مقطّعة، بطاطا، ثومية وصوص جو"},
+};
+type Kind = Exclude<keyof typeof boxes, "mixed">;
+const drinks = mealSides.slice(0,3);
+
+export function BoxShortcut({kind}:{kind:Kind}) {
+  return <button type="button" className="box-shortcut" onClick={()=>{
+    document.getElementById("boxes-"+kind)?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+  }}><PackageOpen size={19}/>بوكسات {kind==="pizza"?"البيتزا":"الشاورما"} والمشكّل</button>;
+}
+
+export function Boxes({kind}:{kind:Kind}) {
+  const add = useAppStore(s=>s.addToCart);
+  return <section className="box-menu" id={"boxes-"+kind} aria-label="بوكسات المشاركة">
+    {([kind,"mixed"] as const).map(id=><BoxCard key={id} id={id} add={add}/>)}
+  </section>;
+}
+
+function BoxCard({id,add}:{id:keyof typeof boxes;add:ReturnType<typeof useAppStore.getState>["addToCart"]}) {
+  const box=boxes[id];
+  const [qty,set]=useState([0,0,0]);
+  const chosen=drinks.flatMap((d,i)=>qty[i]?[d.name+" × "+qty[i]]:[]);
+  const total=drinks.reduce((sum,d,i)=>sum+qty[i]*(d.id==="water"?500:1000),box.price);
+  function adjust(i:number,delta:number) {
+    playFoley(delta>0?"pop":"remove");
+    set(prev=>prev.map((n,j)=>i===j?Math.min(6,Math.max(0,n+delta)):n));
+  }
+  return <article className="box-card">
+    <div className="box-shot">
+      <img src={"./assets/boxes/hd-"+box.photo+".webp"} loading="lazy" alt={box.name}/>
+      <SteamEffect intensity="soft"/>
+      <span>يكفي {box.count===2?"شخصين":"٤ أشخاص"}</span>
+    </div>
+    <div className="box-info">
+      <h2>{box.name}</h2>
+      <p>{box.food}</p>
+      <details>
+        <summary>{chosen.length?chosen.join("، "):"تضيف مشروبات؟"}</summary>
+        {drinks.map((d,i)=><div className="box-drink" key={d.id}>
+          <img src={d.src} alt=""/><strong>{d.name}</strong>
+          <button aria-label={"زيادة "+d.name} disabled={qty[i]>=6} onClick={()=>adjust(i,1)}>+</button>
+          <b>{qty[i]}</b>
+          <button aria-label={"إنقاص "+d.name} disabled={!qty[i]} onClick={()=>adjust(i,-1)}>−</button>
+        </div>)}
+      </details>
+      <button className="box-buy" onClick={e=>{
+        playFoley("pop");
+        const rect=e.currentTarget.getBoundingClientRect();
+        add({studio:id==="pizza"?"pizza":"burger", id:"box-"+id+"-"+qty.join("-"),title:box.name,
+          summary:[box.food,...chosen].join(" · "),unitPrice:total,accentColor:"#875007",badgeText:"بوكس"},1,{x:rect.left+rect.width/2,y:rect.top});
+      }}><ShoppingBag size={18}/>أضف البوكس للسلة</button>
+    </div>
+  </article>;
+}
