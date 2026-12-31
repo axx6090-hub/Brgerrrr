@@ -29,6 +29,7 @@ export interface BurgerLayerEntry {
 }
 
 interface BurgerBuilderProps {
+  adjustment: number;
   sideIds: string[];
   changeSides: (ids: string[]) => void;
   bunId: string;
@@ -46,7 +47,7 @@ export function makeLayerUid(id: string) {
 }
 
 export function BurgerBuilder({
-  sideIds, changeSides,
+  sideIds, changeSides, adjustment,
   bunId,
   layers,
   onSetBun,
@@ -64,7 +65,7 @@ export function BurgerBuilder({
   const setCartOpen = useAppStore((s) => s.setCartOpen);
 
   // SINGLE SOURCE OF TRUTH price & summary
-  const sides = sideSelection(sideIds);
+  const sides = sideSelection(sideIds, true);
   const totalPrice = useMemo(
     () =>
       calcBurgerPrice(
@@ -72,7 +73,7 @@ export function BurgerBuilder({
         layers.map((l) => l.id),
       ),
     [bunId, layers],
-  ) + sides.price;
+  ) + sides.price + adjustment;
 
   const countByCat = useMemo(() => {
     const map: Record<BurgerCategory, number> = {
@@ -481,7 +482,7 @@ export function BurgerBuilder({
               )}
             </div>
 
-            {!sealed && <MealSides ids={sideIds} change={changeSides} />}
+            {!sealed && <MealSides burger ids={sideIds} change={changeSides} />}
             {/* Bottom CTA Bar (Carte split state!) */}
             <div className="mt-6 flex flex-col gap-2.5 border-t border-black/10 pt-5 sm:flex-row">
               {sealed ? (

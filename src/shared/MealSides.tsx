@@ -9,8 +9,9 @@ export const mealSides = [
   { id: "tahini", name: "طحينة", price: 1000 },
 ].map(item => ({ ...item, src: "./assets/feast/" + (item.id === "seven" ? "toppings4" : item.id) + ".webp" }));
 
-export function sideSelection(ids: string[] = []) {
-  const items = mealSides.filter(item => ids.includes(item.id));
+const burgerSides = mealSides.map(item => item.id === "pepsi" ? {...item, price:1000} : item);
+export function sideSelection(ids: string[] = [], burger = false) {
+  const items = (burger ? burgerSides : mealSides).filter(item => ids.includes(item.id));
   return {
     price: items.reduce((sum, item) => sum + item.price, 0),
     suffix: items.map(item => "-" + item.id).join(""),
@@ -18,14 +19,15 @@ export function sideSelection(ids: string[] = []) {
   };
 }
 
-export function MealSides({ ids = [], change, compact }: {
+export function MealSides({ ids = [], change, compact, burger }: {
   ids?: string[];
   change: (ids: string[]) => void;
   compact?: boolean;
+  burger?: boolean;
 }) {
   const title = "مشروبات وصوصات";
   const choices = <div className="meal-options">
-    {mealSides.map(({ id, name, src, price }) => {
+    {(burger ? burgerSides : mealSides).map(({ id, name, src, price }) => {
       const picked = ids.includes(id);
       return <button type="button" key={id} aria-pressed={picked}
         onClick={() => {

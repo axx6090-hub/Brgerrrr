@@ -1,3 +1,5 @@
+import { JoeExtras, groups } from "./JoeExtras";
+import { JOE, menuPrice } from "./data";
 import { MealSides, sideSelection } from "../../shared/MealSides";
 import { useMotionPreference } from "../../shared/useMotionPreference";
 import "./style.css";
@@ -17,7 +19,7 @@ import {
 import {
   FIXED_BURGERS,
   recipe,
-  calcBurgerPrice,
+  presetAdjustment,
   type FixedBurgerPreset,
 } from "./data";
 
@@ -43,10 +45,13 @@ function BurgerHome() {
   const [layers, setLayers] = useState<BurgerLayerEntry[]>([]);
   const [slide, show] = useState(0);
   const reduced = useMotionPreference();
-  const featured = FIXED_BURGERS[slide - 1];
+  const [group, setGroup] = useState(groups[0]);
+  const [original, setOriginal] = useState<FixedBurgerPreset>();
+  const collection = group === "بغداد كرافت" ? FIXED_BURGERS : JOE;
+  const featured = collection[slide - 1];
   const changeSlide = (step: number) => {
     show(
-      (i) => (i + step + FIXED_BURGERS.length + 1) % (FIXED_BURGERS.length + 1),
+      (i) => (i + step + collection.length + 1) % (collection.length + 1),
     );
     playFoley("tap");
   };
@@ -116,6 +121,7 @@ function BurgerHome() {
   const [builderSides, setBuilderSides] = useState<string[]>([]);
   const startEmpty = () => {
     refresh((n) => n + 1);
+    setOriginal(undefined);
     setBuilderSides([]);
     setBunId("bun-brioche");
     setLayers([]);
@@ -125,6 +131,7 @@ function BurgerHome() {
   const loadPresetIntoBuilder = (preset: FixedBurgerPreset) => {
     playFoley("pop");
     refresh((n) => n + 1);
+    setOriginal(preset);
     setBuilderSides(orders[preset.id] ?? []);
     setBunId(preset.bunId);
     setLayers(preset.layers.map((id) => ({ uid: makeLayerUid(id), id })));
@@ -137,8 +144,8 @@ function BurgerHome() {
   ) => {
     const rect = e.currentTarget.getBoundingClientRect();
     playFoley("slam");
-    const sides = sideSelection(orders[preset.id]);
-    const price = calcBurgerPrice(preset.bunId, preset.layers) + sides.price;
+    const sides = sideSelection(orders[preset.id], true);
+    const price = menuPrice(preset) + sides.price;
     addToCart(
       {
         id: preset.id + sides.suffix,
@@ -155,6 +162,7 @@ function BurgerHome() {
   };
 
   const handleSurprise = () => {
+    setOriginal(undefined);
     const buns = ["bun-brioche", "bun-pretzel", "bun-sesame", "bun-potato"];
     const proteins = ["patty-iraqi", "patty-crispy", "patty-smash"];
     const cheeses = ["cheese-cheddar", "cheese-american", "cheese-swiss"];
@@ -297,7 +305,7 @@ function BurgerHome() {
           <div className="slide-label" aria-live="polite">
             <bdi dir="ltr">{String(slide + 1).padStart(2, "0")} / 07</bdi>
             <span>{featured?.name || "طبقات بغداد"}</span>
-            {featured && <bdi dir="ltr">{formatIQD(calcBurgerPrice(featured.bunId, featured.layers))}</bdi>}
+            {featured && <bdi dir="ltr">{formatIQD(menuPrice(featured))}</bdi>}
           </div>
         </div>
       </section>
@@ -306,7 +314,7 @@ function BurgerHome() {
         pauseOnHover
         repeat={3}
       >
-        {FIXED_BURGERS.map((b) => (
+        {collection.map((b) => (
           <span
             key={b.id}
             className="inline-flex items-center gap-6 ps-3 text-sm"
@@ -329,7 +337,7 @@ function BurgerHome() {
                 className="text-xs font-extrabold"
                 style={{ color: "var(--accent)" }}
               >
-                منيو بغداد كرافت
+                {group === "بغداد كرافت" ? "منيو بغداد كرافت" : "منيو جو برجر"}
               </div>
               <h2 className="mt-1 font-display text-3xl font-black md:text-4xl">
                 اختيارات الشيف
@@ -341,13 +349,18 @@ function BurgerHome() {
               className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-xs font-extrabold transition hover:border-black/40"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
-              اصنع برگرك
+              اصنع برگرك · من 3,000 د.ع
             </button>
           </div>
 
+          <div className="mb-6 flex flex-wrap gap-2">
+            {groups.map(label=><button key={label} aria-pressed={group===label} onClick={()=>{setGroup(label);show(0)}}
+              className="rounded-full bg-white px-4 py-2 text-sm font-bold aria-pressed:bg-[#20130e] aria-pressed:text-white">{label}</button>)}
+          </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {FIXED_BURGERS.map((burger) => {
-              const price = calcBurgerPrice(burger.bunId, burger.layers) + sideSelection(orders[burger.id]).price;
+            <JoeExtras group={group} />
+            {(group === groups[0] || group === "بغداد كرافت") && collection.map((burger) => {
+              const price = menuPrice(burger) + sideSelection(orders[burger.id], true).price;
               return (
                 <article
                   key={burger.id}
@@ -392,7 +405,7 @@ function BurgerHome() {
                     </div>
                   </div>
 
-                  <MealSides compact ids={orders[burger.id]} change={ids => setOrders(prev => ({...prev, [burger.id]: ids}))} />
+                  <MealSides burger compact ids={orders[burger.id]} change={ids => setOrders(prev => ({...prev, [burger.id]: ids}))} />
                   <div className="mt-4 flex items-center justify-between gap-2 border-t border-black/10 px-5 py-4">
                     <div className="font-display text-lg font-black tabular-nums">
                       {formatIQD(price)}
@@ -425,6 +438,7 @@ function BurgerHome() {
 
       {/* === FULL INTERACTIVE REAL-PHOTO BUILDER === */}
       <BurgerBuilder
+        adjustment={presetAdjustment(original, bunId, layers.map(layer => layer.id))}
         sideIds={builderSides} changeSides={setBuilderSides}
         key={version}
         bunId={bunId}
@@ -441,6 +455,7 @@ function BurgerHome() {
           })
         }
         onReset={() => {
+          setOriginal(undefined);
           setBuilderSides([]);
           setBunId("bun-brioche");
           setLayers([]);

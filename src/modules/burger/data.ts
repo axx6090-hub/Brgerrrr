@@ -16,6 +16,7 @@ export interface FixedBurgerPreset {
   id: string;
   name: string;
   calories: string;
+  menuPrice?: number;
   badge?: string;
   photo: string; // Real commercial studio photograph!
   bunId: string;
@@ -148,7 +149,7 @@ export const BURGER_INGREDIENTS: BurgerIngredient[] = [
     id: "cheese-cheddar",
     name: "جبن تشيدر معتق",
     category: "cheese",
-    price: 1250,
+    price: 1000,
     color: "#E57A14",
     height: 10,
     layerWeight: 21,
@@ -157,7 +158,7 @@ export const BURGER_INGREDIENTS: BurgerIngredient[] = [
     id: "cheese-swiss",
     name: "جبن سويسري",
     category: "cheese",
-    price: 1250,
+    price: 1000,
     color: "#F2DE9A",
     height: 10,
     layerWeight: 22,
@@ -168,7 +169,7 @@ export const BURGER_INGREDIENTS: BurgerIngredient[] = [
     id: "sauce-classic",
     name: "صلصة كلاسيك",
     category: "sauce",
-    price: 750,
+    price: 1000,
     color: "#E28A5B",
     height: 8,
     layerWeight: 30,
@@ -205,7 +206,7 @@ export const BURGER_INGREDIENTS: BurgerIngredient[] = [
     id: "sauce-garlic",
     name: "مايو ثوم",
     category: "sauce",
-    price: 750,
+    price: 1000,
     color: "#F1E8D2",
     height: 8,
     layerWeight: 30,
@@ -224,7 +225,7 @@ export const BURGER_INGREDIENTS: BurgerIngredient[] = [
     id: "sauce-truffle",
     name: "صلصة ترافل",
     category: "sauce",
-    price: 1500,
+    price: 1000,
     color: "#8A7B6A",
     height: 8,
     layerWeight: 32,
@@ -242,7 +243,7 @@ export const BURGER_INGREDIENTS: BurgerIngredient[] = [
     id: "sauce-ranch",
     name: "صلصة رانش",
     category: "sauce",
-    price: 750,
+    price: 1000,
     color: "#EFECE3",
     height: 8,
     layerWeight: 30,
@@ -338,6 +339,19 @@ export const INGREDIENT_MAP = new Map<string, BurgerIngredient>(
 );
 
 // Exact 6 fixed signature burgers requested by Ayman ("ست برجر ثابتة")!
+export const JOE: FixedBurgerPreset[] = [
+  {id:"joe-fire", name:"برجر 2X فاير", calories:"≈ 820 سعرة", badge:"حار جداً", menuPrice:7500, photo:"./assets/joe/0.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-dynamite","veg-jalapeno","veg-coleslaw"]},
+  {id:"joe-ranch", name:"رانش برجر", calories:"≈ 860 سعرة", badge:"دجاج", menuPrice:6500, photo:"./assets/joe/1.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-ranch","veg-lettuce"]},
+  {id:"joe-honey", name:"هني مسترد", calories:"≈ 790 سعرة", badge:"دجاج", menuPrice:7000, photo:"./assets/joe/2.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-honey","veg-pickles"]},
+  {id:"joe-nashville", name:"جو ناشفيل برجر", calories:"≈ 820 سعرة", badge:"حار", menuPrice:7500, photo:"./assets/joe/3.webp", bunId:"bun-brioche", layers:["patty-crispy","sauce-buffalo","veg-pickles"]},
+  {id:"joe-classic", name:"كلاسيك برجر لحم", calories:"≈ 730 سعرة", badge:"لحم", menuPrice:8000, photo:"./assets/sig-classic.jpg", bunId:"bun-brioche", layers:["patty-iraqi","cheese-american","sauce-classic"]},
+  {id:"joe-truffle", name:"ترافل برجر", calories:"≈ 740 سعرة", badge:"لحم", menuPrice:9000, photo:"./assets/sig-truffle.jpg", bunId:"bun-brioche", layers:["patty-iraqi","cheese-cheddar","sauce-truffle"]},
+];
+
+export function menuPrice(item: FixedBurgerPreset) {
+  return item.menuPrice ?? calcBurgerPrice(item.bunId, item.layers);
+}
+
 export const FIXED_BURGERS: FixedBurgerPreset[] = [
   {
     id: "sig-baghdad",
@@ -452,4 +466,13 @@ export function calcBurgerPrice(bunId: string, layerIds: string[]): number {
     0,
   );
   return base + extras;
+}
+
+// Keep the restaurant price when included toppings are left off.
+// A different bun or replacement protein starts a custom burger.
+export function presetAdjustment(original: FixedBurgerPreset | undefined, bun: string, layers: string[]) {
+  if (!original?.menuPrice || original.bunId !== bun) return 0;
+  const included = original.layers.filter(id => layers.includes(id));
+  if (!included.some(id => id.startsWith("patty-"))) return 0;
+  return original.menuPrice - calcBurgerPrice(bun, included);
 }
