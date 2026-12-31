@@ -60,15 +60,6 @@
   isolation: isolate;
   direction: ltr;
 }
-.gelato-glow {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(ellipse at 46% 48%, #ffffff91, #ffffff14 74%);
-  transition: background-color .4s ease;
-}
-@media (prefers-reduced-motion: reduce) {
-  .gelato-glow { transition: none; }
-}
 .icecream .sundae {
   pointer-events: none;
   transition: transform 0.42s cubic-bezier(0.2, 0.75, 0.2, 1);

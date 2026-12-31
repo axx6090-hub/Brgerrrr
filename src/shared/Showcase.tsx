@@ -1,3 +1,4 @@
+import { Backdrop } from "./Backdrop";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import { useLenis } from "lenis/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -109,15 +110,18 @@ export default function Showcase({
           if (Math.abs(d) > 45) jump(i + Math.sign(d));
         }}
       >
+        {shake && <Backdrop variant="shake" colour={color} selection={file} />}
         <div className="reel-art">
+          {food && <Backdrop variant="table" colour={color} selection={file} />}
           {shake && children?.(i)}
           {!shake && !food && i === 1 && (
             <img className="chunks" src={src("cookies/melt2.webp")} alt="" />
           )}
           {product ? (
             <motion.div className="reel-product" role="img" aria-label={name} key={file}
-              initial={reduce ? false : { opacity: 0, rotate: -18, scale: .92 }}
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}>
+              initial={reduce ? false : { opacity: .65, rotate: -13, scale: .87, x: "10%", y: "6%" }}
+              animate={{ opacity: 1, rotate: 0, scale: 1, x: 0, y: 0 }}
+              transition={{duration: .56, ease: [.2,.75,.2,1]}}>
               {product(i)}
             </motion.div>
           ) : <motion.img
@@ -130,8 +134,8 @@ export default function Showcase({
               reduce
                 ? false
                 : {
-                    rotate: shake ? 14 : -55,
-                    x: shake ? "70%" : 0,
+                    rotate: shake ? 7 : -55,
+                    x: shake ? "16%" : 0,
                     y: shake ? 0 : "28%",
                     opacity: 0,
                   }

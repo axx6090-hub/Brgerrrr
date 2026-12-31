@@ -1,3 +1,4 @@
+import { Backdrop } from "../../shared/Backdrop";
 import { FlavourAir } from "../../shared/FlavourAir";
 import "./style.css";
 import { useState, useRef } from "react";
@@ -176,11 +177,7 @@ export function IceCreamStudio() {
         .join(" · ")}
       stage={
         <>
-          <div
-            aria-hidden="true"
-            className="gelato-glow"
-            style={{ backgroundColor: accent }}
-          />
+          <Backdrop variant="gelato" colour={accent} selection={ids.join(":")} />
           {balls.length > 0 && <FlavourAir flavour={balls[balls.length - 1].slice(3)} />}
           <Sundae {...state} />
           <div className="scoop-strip">

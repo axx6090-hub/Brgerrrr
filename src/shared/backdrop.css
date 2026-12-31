@@ -1,0 +1,67 @@
+.scene-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: background-color .52s ease;
+  background-image: radial-gradient(ellipse at 48% 35%, #fff7, transparent 78%);
+}
+.scene-table { background-image: none; container-type: size; }
+.scene-shake, .scene-table { z-index: -1; }
+.reel > section { isolation: isolate; }
+.scene-change { position: absolute; inset: 0; }
+.cream-swell, .cream-wave, .table-disc {
+  position: absolute;
+  border-radius: 42% 58% 65% 35% / 43% 35% 65% 57%;
+}
+.cream-swell {
+  inset: 9% -8% 6%;
+  background: linear-gradient(140deg,#fff5,transparent 63%);
+  box-shadow: inset 0 1px 0 #fff4;
+  transform: rotate(-12deg);
+}
+.cream-wave {
+  width: 158%;
+  height: 88%;
+  left: -34%;
+  top: 60%;
+  background: linear-gradient(155deg,#fffa, #fff2 48%, transparent);
+  border-top: 2px solid #fff6;
+  transform: rotate(-11deg);
+}
+.cream-wave.echo { top: 68%; left: -12%; transform: rotate(14deg); opacity: .55; }
+.table-disc {
+  width: min(94cqw, 98cqh);
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border: 1px solid #a86c362b;
+  border-radius: 50%;
+  background: repeating-radial-gradient(ellipse at 40% 40%, #91603612 0 1px, transparent 2px 15px),
+    linear-gradient(80deg,#b1895926,#cda77655,#9e6c3c35);
+  box-shadow: inset 0 8px 12px #fff4, 0 -20px 45px #5f351b09;
+}
+@media(max-width:1023px) {
+  .table-disc { left: 50%; top: 50%; width: min(94cqw, 98cqh); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .scene-change { animation: settle-background .72s cubic-bezier(.22,.74,.21,1); }
+  .cream-wave { animation: sweep-cream .76s cubic-bezier(.25,.72,.2,1) both; }
+  .cream-wave.echo { animation-delay: .08s; }
+  .table-disc { animation: rotate-table .84s cubic-bezier(.24,.75,.25,1); }
+}
+@keyframes settle-background {
+  0% { scale: 1; opacity: .56; }
+  32% { scale: .9; }
+  100% { scale: 1; opacity: 1; }
+}
+@keyframes sweep-cream {
+  from { translate: -55% 32%; }
+  52% { translate: -10% -24%; }
+  to { translate: 0 0; }
+}
+@keyframes rotate-table {
+  from { rotate: -48deg; scale: .86; }
+  to { rotate: 0deg; scale: 1; }
+}
