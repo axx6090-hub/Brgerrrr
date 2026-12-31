@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { ShoppingBag } from "lucide-react";
 import { ShimmerButton } from "./magic/shimmer-button";
 import { BorderBeam } from "./magic/border-beam";
-import { PriceTicker } from "./PriceTicker";
 import { useAppStore } from "./store";
 import { STUDIO_THEMES, type StudioId } from "./types";
 import { playFoley } from "./foley";
@@ -41,9 +40,6 @@ export function Studio({
       <div className="display-pane">
         <div className="display-caption">
           <b dir="ltr">{label}</b>
-          <span className="font-bold">
-            <PriceTicker value={price} />
-          </span>
         </div>
         <div className="preview">{stage}</div>
         {hint && <p className="text-center text-sm text-black/65">{hint}</p>}
@@ -81,7 +77,7 @@ export function Studio({
             {disabled || (
               <>
                 <ShoppingBag size={18} />
-                أضف للسلة <PriceTicker value={price} />
+                أضف للسلة
               </>
             )}
           </ShimmerButton>
@@ -129,11 +125,9 @@ export function Tabs({
 export function Option({
   name,
   src,
-  price,
   selected,
   choose,
   quantity,
-  basePrice,
 }: {
   name: string;
   src?: string;
@@ -155,11 +149,6 @@ export function Option({
     >
       {src ? <img src={src} alt="" /> : <span className="no-cheese">بدون</span>}
       <strong>{name}</strong>
-      <small dir="ltr">
-        {price
-          ? (basePrice ? "" : "+") + price.toLocaleString("en-US")
-          : "بدون زيادة"}
-      </small>
       {selected && <b dir="ltr">{quantity ? quantity + "×" : "✓"}</b>}
     </button>
   );

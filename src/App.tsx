@@ -30,7 +30,6 @@ export function App() {
   const bagPulse = useAppStore((s) => s.bagPulse);
   const soundEnabled = useAppStore((s) => s.soundEnabled);
   const toggleSound = useAppStore((s) => s.toggleSound);
-  const activeOrder = useAppStore((s) => s.activeOrder);
 
   const reduced = useMotionPreference();
   const Active = studios[activeStudio];
@@ -73,7 +72,7 @@ export function App() {
                 className="mt-0.5 text-[10px] font-bold"
                 style={{ color: "var(--accent)" }}
               >
-                {STUDIO_THEMES[activeStudio].shortAr} · أسعار تجريبية
+                {STUDIO_THEMES[activeStudio].shortAr}
               </div>
             </button>
           </div>
@@ -141,18 +140,18 @@ export function App() {
             >
               <ShoppingBag className="h-4 w-4" />
               <span className="hidden sm:inline">
-                {activeOrder ? `طلب #${activeOrder.orderNumber}` : "السلة"}
+                السلة
               </span>
               <span
                 className="flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 text-[10px] font-black text-white"
                 style={{
                   backgroundColor:
-                    count > 0 || activeOrder
+                    count > 0
                       ? "var(--accent)"
                       : "rgba(255,255,255,0.22)",
                 }}
               >
-                {activeOrder ? "!" : count}
+                {count}
               </span>
             </motion.button>
           </div>

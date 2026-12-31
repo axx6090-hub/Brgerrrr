@@ -1,9 +1,6 @@
-import { useState } from "react";
+import { Checkout } from "./Checkout";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  Bell,
-  CheckCircle2,
-  ChefHat,
   Minus,
   Plus,
   ShoppingBag,
@@ -11,8 +8,7 @@ import {
   X,
 } from "lucide-react";
 import { useAppStore } from "./store";
-import { formatIQD, sumCartTotal } from "./pricing";
-import type { FulfillmentType } from "./types";
+import { formatIQD } from "./pricing";
 import { playFoley } from "./foley";
 
 const UPSELLS = [
@@ -49,34 +45,6 @@ export function CartCheckoutModal() {
   const updateQty = useAppStore((s) => s.updateQty);
   const removeItem = useAppStore((s) => s.removeItem);
   const addToCart = useAppStore((s) => s.addToCart);
-  const placeOrder = useAppStore((s) => s.placeOrder);
-  const activeOrder = useAppStore((s) => s.activeOrder);
-  const advanceOrderStatus = useAppStore((s) => s.advanceOrderStatus);
-  const cancelActiveOrder = useAppStore((s) => s.cancelActiveOrder);
-  const dismissActiveOrder = useAppStore((s) => s.dismissActiveOrder);
-
-  const [fulfillment, setFulfillment] = useState<FulfillmentType>("delivery");
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [note, setNote] = useState("");
-  const [placing, setPlacing] = useState(false);
-
-  const total = sumCartTotal(items);
-
-  const handleSubmit = () => {
-    if (items.length === 0 || placing) return;
-    setPlacing(true);
-    playFoley("success");
-    setTimeout(() => {
-      placeOrder({
-        fulfillment,
-        customerName: name,
-        customerPhone: phone,
-        note,
-      });
-      setPlacing(false);
-    }, 550);
-  };
 
   return (
     <AnimatePresence>
@@ -92,7 +60,7 @@ export function CartCheckoutModal() {
 
           <motion.section
             role="dialog"
-            aria-label="سلة الطلبات وتتبع الطلب"
+            aria-label="سلة الطلبات"
             initial={{ x: "-100%" }}
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
@@ -107,9 +75,7 @@ export function CartCheckoutModal() {
                   style={{ color: "var(--accent)" }}
                 />
                 <h2 className="font-display text-lg font-black">
-                  {activeOrder
-                    ? `معاينة الطلب #${activeOrder.orderNumber}`
-                    : "سلة طلباتك"}
+                  سلة طلباتك
                 </h2>
               </div>
               <button
@@ -130,139 +96,7 @@ export function CartCheckoutModal() {
               data-lenis-prevent
               className="flex-1 overflow-y-auto px-5 py-5"
             >
-              {activeOrder ? (
-                <div className="space-y-5">
-                  <div className="rounded-3xl border border-black/10 bg-white p-6 text-center shadow-sm">
-                    <div className="mb-1 text-xs font-bold text-black/45">
-                      محاكاة فقط، ما انرسل طلب فعلي
-                    </div>
-                    <div
-                      className="font-display text-5xl font-black"
-                      style={{ color: "var(--accent)" }}
-                    >
-                      No. {activeOrder.orderNumber}
-                    </div>
-                    <div className="mt-3 font-ui text-lg font-extrabold">
-                      {activeOrder.status === "sent" && "تم استلام طلبك"}
-                      {activeOrder.status === "preparing" && "طلبك قيد التجهيز"}
-                      {activeOrder.status === "ready" && "طلبك جاهز!"}
-                    </div>
-                    <div className="mt-1 text-xs text-black/50">
-                      أُرسل الساعة {activeOrder.createdAt} ·{" "}
-                      {activeOrder.customerName}
-                    </div>
-
-                    {/* 3-step live tracker (CRUST-inspired) */}
-                    <div className="mt-6 grid grid-cols-3 gap-2">
-                      {(
-                        [
-                          { id: "sent", label: "تم الإرسال" },
-                          { id: "preparing", label: "يتحضّر" },
-                          { id: "ready", label: "جاهز" },
-                        ] as const
-                      ).map((step, i) => {
-                        const orderIdx = ["sent", "preparing", "ready"].indexOf(
-                          activeOrder.status,
-                        );
-                        const done = i <= orderIdx;
-                        return (
-                          <div key={step.id} className="space-y-1.5">
-                            <div
-                              className="h-2 rounded-full transition-colors duration-500"
-                              style={{
-                                backgroundColor: done
-                                  ? "var(--accent)"
-                                  : "rgba(0,0,0,0.1)",
-                              }}
-                            />
-                            <div
-                              className={`text-[11px] font-bold ${done ? "text-[#161210]" : "text-black/35"}`}
-                            >
-                              {step.label}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    <div className="mt-5 flex flex-col gap-2">
-                      {activeOrder.status !== "ready" ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            playFoley("pop");
-                            advanceOrderStatus();
-                          }}
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#161210] px-4 py-3 text-sm font-bold text-white transition hover:opacity-90"
-                        >
-                          <ChefHat className="h-4 w-4" />
-                          المرحلة التالية
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={dismissActiveOrder}
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-sm font-bold text-white"
-                        >
-                          <CheckCircle2 className="h-4 w-4" />
-                          طلب جديد
-                        </button>
-                      )}
-
-                      <div className="flex items-center justify-between gap-2 pt-2">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] text-black/55">
-                          <Bell className="h-3.5 w-3.5" />
-                          مجاني للإلغاء قبل التحضير
-                        </span>
-                        {activeOrder.status === "sent" && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              playFoley("remove");
-                              cancelActiveOrder();
-                            }}
-                            className="rounded-full border border-red-300 px-3 py-1 text-xs font-bold text-red-600 transition hover:bg-red-50"
-                          >
-                            إلغاء الطلب
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rounded-2xl border border-black/10 bg-white p-4">
-                    <div className="mb-3 text-xs font-bold text-black/45">
-                      ملخص الطلب
-                    </div>
-                    <div className="space-y-2.5">
-                      {activeOrder.items.map((it) => (
-                        <div
-                          key={it.id}
-                          className="flex items-start justify-between gap-3 text-sm"
-                        >
-                          <div>
-                            <div className="font-bold">
-                              {it.qty}× {it.title}
-                            </div>
-                            <div className="text-xs text-black/55">
-                              {it.summary}
-                            </div>
-                          </div>
-                          <div className="shrink-0 font-bold tabular-nums">
-                            {formatIQD(it.unitPrice * it.qty)}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-3 flex items-center justify-between border-t border-black/10 pt-3 font-display font-black">
-                      <span>المجموع الكلي</span>
-                      <span className="tabular-nums">
-                        {formatIQD(activeOrder.total)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ) : items.length === 0 ? (
+              {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center py-16 text-center">
                   <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-black/5 text-black/40">
                     <ShoppingBag className="h-8 w-8" />
@@ -276,6 +110,7 @@ export function CartCheckoutModal() {
                 </div>
               ) : (
                 <div className="space-y-5">
+                  <h3 className="flex items-center gap-2 text-lg font-black"><span className="rounded-full bg-rose-50 px-3 text-[#8b2031]">1</span>طلبك</h3>
                   <div className="space-y-3">
                     {items.map((item) => (
                       <div
@@ -413,82 +248,10 @@ export function CartCheckoutModal() {
                     </div>
                   )}
 
-                  {/* Fulfillment Tabs (Carte) */}
-                  <div className="rounded-2xl border border-black/10 bg-white p-4">
-                    <div className="mb-2.5 text-xs font-extrabold text-black/60">
-                      شلون تحب تستلم طلبك؟ (معاينة فقط)
-                    </div>
-                    <div className="grid grid-cols-3 gap-1.5 rounded-full bg-black/5 p-1">
-                      {(
-                        [
-                          { id: "delivery", label: "توصيل" },
-                          { id: "pickup", label: "استلام" },
-                          { id: "dine-in", label: "داخل المطعم" },
-                        ] as const
-                      ).map((tab) => (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          onClick={() => {
-                            playFoley("tap");
-                            setFulfillment(tab.id);
-                          }}
-                          className={`rounded-full py-2 text-xs font-bold transition ${
-                            fulfillment === tab.id
-                              ? "bg-[#161210] text-white shadow"
-                              : "text-black/60 hover:text-black"
-                          }`}
-                        >
-                          {tab.label}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="mt-3 space-y-2.5">
-                      <input
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="الاسم (اختياري)"
-                        className="w-full rounded-xl border border-black/10 bg-[#FAF6F0] px-3.5 py-2.5 text-xs outline-none focus:border-black/40"
-                      />
-                      <input
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="رقم الموبايل للتواصل (اختياري)"
-                        className="w-full rounded-xl border border-black/10 bg-[#FAF6F0] px-3.5 py-2.5 text-xs outline-none focus:border-black/40"
-                      />
-                      <textarea
-                        rows={2}
-                        value={note}
-                        onChange={(e) => setNote(e.target.value)}
-                        placeholder="ملاحظة للمطبخ (اختياري)"
-                        className="w-full resize-none rounded-xl border border-black/10 bg-[#FAF6F0] px-3.5 py-2.5 text-xs outline-none focus:border-black/40"
-                      />
-                    </div>
-                  </div>
+                  <Checkout items={items} />
                 </div>
               )}
             </div>
-
-            {/* Bottom Sticky CTA */}
-            {!activeOrder && items.length > 0 && (
-              <div className="border-t border-black/10 bg-white px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
-                <div className="mb-3 flex items-center justify-between text-sm font-bold">
-                  <span className="text-black/55">المجموع الكلي</span>
-                  <span className="font-display text-lg font-black tabular-nums">
-                    {formatIQD(total)}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleSubmit}
-                  disabled={placing}
-                  className="flex w-full items-center justify-center gap-2 rounded-full py-3.5 font-ui text-sm font-black text-white shadow-lg transition hover:brightness-110 active:scale-[0.98] disabled:opacity-70"
-                  style={{ backgroundColor: "var(--accent)" }}
-                >
-                  {placing ? "لحظة..." : `جرّب الطلب — ${formatIQD(total)}`}
-                </button>
-              </div>
-            )}
           </motion.section>
         </>
       )}

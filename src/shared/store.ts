@@ -3,11 +3,8 @@ import { create } from "zustand";
 import type {
   CartItem,
   FlyPayload,
-  FulfillmentType,
-  OrderRecord,
   StudioId,
 } from "./types";
-import { sumCartTotal } from "./pricing";
 
 interface AppState {
   activeStudio: StudioId;
@@ -18,8 +15,6 @@ interface AppState {
   lastRemovedItem: CartItem | null;
   toast: { id: number; text: string; undoItemId?: string } | null;
   flyQueue: FlyPayload[];
-  activeOrder: OrderRecord | null;
-  nextOrderNumber: number;
   bagPulse: number;
 
   setStudio: (studio: StudioId) => void;
@@ -36,15 +31,7 @@ interface AppState {
   undoLastAdd: (itemId: string) => void;
   clearToast: () => void;
   consumeFly: (id: number) => void;
-  placeOrder: (payload: {
-    fulfillment: FulfillmentType;
-    customerName: string;
-    customerPhone: string;
-    note: string;
-  }) => void;
-  advanceOrderStatus: () => void;
-  cancelActiveOrder: () => void;
-  dismissActiveOrder: () => void;
+
 }
 
 let seq = 1;
@@ -58,8 +45,6 @@ export const useAppStore = create<AppState>((set, get) => ({
   lastRemovedItem: null,
   toast: null,
   flyQueue: [],
-  activeOrder: null,
-  nextOrderNumber: 5,
   bagPulse: 0,
 
   setStudio: (studio) => {
@@ -68,7 +53,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ activeStudio: studio, drawerOpen: false });
   },
   setDrawerOpen: (open) => set({ drawerOpen: open }),
-  setCartOpen: (open) => set({ cartOpen: open }),
+  setCartOpen: (open) => set(open ? { cartOpen: true, toast: null } : { cartOpen: false }),
   toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
 
   addToCart: (item, qty = 1, origin) => {
@@ -98,7 +83,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         items: nextItems,
         flyQueue: nextFly,
         bagPulse: state.bagPulse + 1,
-        toast: {
+        toast: state.cartOpen ? null : {
           id: toastId,
           text: `تمت إضافة «${item.title}» للسلة`,
           undoItemId: id,
@@ -134,53 +119,4 @@ export const useAppStore = create<AppState>((set, get) => ({
   clearToast: () => set({ toast: null }),
   consumeFly: (id) =>
     set((s) => ({ flyQueue: s.flyQueue.filter((f) => f.id !== id) })),
-
-  placeOrder: ({ fulfillment, customerName, customerPhone, note }) => {
-    const state = get();
-    if (state.items.length === 0) return;
-    const now = new Date();
-    const timeStr = now.toLocaleTimeString("ar-IQ", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    const order: OrderRecord = {
-      orderNumber: state.nextOrderNumber,
-      items: state.items,
-      total: sumCartTotal(state.items),
-      fulfillment,
-      customerName: customerName.trim() || "ضيفنا العزيز",
-      customerPhone: customerPhone.trim(),
-      note: note.trim(),
-      status: "sent",
-      createdAt: timeStr,
-    };
-    set({
-      activeOrder: order,
-      items: [],
-      nextOrderNumber: state.nextOrderNumber + 1,
-      toast: { id: ++seq, text: `معاينة الطلب رقم #${order.orderNumber}` },
-    });
-  },
-
-  advanceOrderStatus: () => {
-    set((state) => {
-      if (!state.activeOrder) return state;
-      const nextStatus =
-        state.activeOrder.status === "sent"
-          ? "preparing"
-          : state.activeOrder.status === "preparing"
-            ? "ready"
-            : "ready";
-      return { activeOrder: { ...state.activeOrder, status: nextStatus } };
-    });
-  },
-
-  cancelActiveOrder: () => {
-    set({
-      activeOrder: null,
-      toast: { id: ++seq, text: "تم إلغاء الطلب مجاناً قبل التحضير" },
-    });
-  },
-
-  dismissActiveOrder: () => set({ activeOrder: null, cartOpen: false }),
 }));

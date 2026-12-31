@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { useAppStore } from "../../shared/store";
-import { formatIQD } from "../../shared/pricing";
 
 const sauces = ["باربكيو","رانش","بوفالو","ديناميت","هني مسترد"];
 const heat = ["عادي","حار"];
 type Row = [string, string, number, string, string[][]?];
 const rows: Row[] = [
   ["البوكس","جو بوكس",20000,"رانش وهني مسترد، وياهم بطاطس محمّلة بالدجاج وقوطيتين بيبسي"],
-  ["مقبلات","بطاطس محملة",4000,"بطاطس بصوص جو وجبن", [["جبن","دجاج +1,500","لحم +2,500"],heat]],
+  ["مقبلات","بطاطس محملة",4000,"بطاطس بصوص جو وجبن", [["جبن","دجاج","لحم"],heat]],
   ["مقبلات","أجنحة",6500,"اختار صوص الأجنحة وصوص التغميس المجاني",[sauces,sauces]],
   ["مقبلات","تندر دجاج",6500,"أربع قطع دجاج ويا الصوص",[sauces]],
   ["مقبلات","ناشفيل كرسبي",6500,"خمس قطع ويا كول سلو وعسل",[heat]],
@@ -39,7 +38,6 @@ export function JoeExtras({group}:{group:string}) {
         </select>)}
       </div>
       <div className="mt-auto flex items-center justify-between border-t border-black/10 px-5 py-4 font-bold">
-        {formatIQD(price)}
         <button className="rounded-full bg-[#d9381e] px-5 py-2 text-sm text-white" onClick={()=>add({
           studio:"burger", id:"joe-extra-"+i+"-"+indices.join("-"),title:name,summary,unitPrice:price,accentColor:"#D9381E",badgeText:"جو برجر"
         },1)}>أضف</button>

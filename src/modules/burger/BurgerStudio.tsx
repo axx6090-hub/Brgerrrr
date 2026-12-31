@@ -29,7 +29,6 @@ import {
   type BurgerLayerEntry,
 } from "./BurgerBuilder";
 import { SteamEffect } from "../../shared/SteamEffect";
-import { formatIQD } from "../../shared/pricing";
 import { useAppStore } from "../../shared/store";
 import { playFoley } from "../../shared/foley";
 
@@ -305,7 +304,6 @@ function BurgerHome() {
           <div className="slide-label" aria-live="polite">
             <bdi dir="ltr">{String(slide + 1).padStart(2, "0")} / 07</bdi>
             <span>{featured?.name || "طبقات بغداد"}</span>
-            {featured && <bdi dir="ltr">{formatIQD(menuPrice(featured))}</bdi>}
           </div>
         </div>
       </section>
@@ -349,7 +347,7 @@ function BurgerHome() {
               className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2 text-xs font-extrabold transition hover:border-black/40"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
-              اصنع برگرك · من 3,000 د.ع
+              اصنع برگرك
             </button>
           </div>
 
@@ -360,7 +358,6 @@ function BurgerHome() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <JoeExtras group={group} />
             {(group === groups[0] || group === "بغداد كرافت") && collection.map((burger) => {
-              const price = menuPrice(burger) + sideSelection(orders[burger.id], true).price;
               return (
                 <article
                   key={burger.id}
@@ -408,7 +405,6 @@ function BurgerHome() {
                   <MealSides burger compact ids={orders[burger.id]} change={ids => setOrders(prev => ({...prev, [burger.id]: ids}))} />
                   <div className="mt-4 flex items-center justify-between gap-2 border-t border-black/10 px-5 py-4">
                     <div className="font-display text-lg font-black tabular-nums">
-                      {formatIQD(price)}
                     </div>
                     <div className="flex items-center gap-2">
                       <button

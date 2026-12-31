@@ -19,7 +19,6 @@ import {
 } from "./data";
 import { IngredientThumb } from "./BurgerVisuals";
 import { BurgerStage3D } from "./BurgerStage3D";
-import { PriceTicker } from "../../shared/PriceTicker";
 import { useAppStore } from "../../shared/store";
 import { playFoley } from "../../shared/foley";
 
@@ -266,12 +265,6 @@ export function BurgerBuilder({
           {/* 3D PLATE STAGE — Spotless white studio matching Carte video! */}
           <div className="plate-area min-w-0 flex flex-col items-center justify-between border-b border-black/10 bg-[#FAF7F2] px-4 pb-6 pt-5 lg:col-span-5 lg:border-b-0 lg:border-l lg:p-7">
             <div className="relative z-30 mb-6 flex w-full items-center justify-between gap-2 text-xs font-bold">
-              <span
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-white shadow"
-                style={{ backgroundColor: "var(--accent)" }}
-              >
-                <PriceTicker value={totalPrice} />
-              </span>
               <span className="truncate rounded-full bg-black/5 px-3 py-1 text-[11px] font-bold text-black/60">
                 {layers.length} طبقات
               </span>
@@ -418,14 +411,6 @@ export function BurgerBuilder({
                         {ing.name}
                       </div>
                       <div className="flex h-6 items-center gap-1.5">
-                        <span
-                          dir="ltr"
-                          className="text-[10px] font-bold text-black/50 tabular-nums"
-                        >
-                          {ing.price === 0
-                            ? "مجاني"
-                            : `+${ing.price.toLocaleString("en-US")}`}
-                        </span>
                         {qty > 0 && (
                           <button
                             type="button"
@@ -528,8 +513,7 @@ export function BurgerBuilder({
                     "اختار الحشوة أولاً"
                   ) : (
                     <>
-                      <span>أضف للسلة —</span>
-                      <PriceTicker value={totalPrice} />
+                      <span>أضف للسلة</span>
                     </>
                   )}
                 </button>

@@ -42,7 +42,7 @@ export function SiteFooter() {
           <div className="md:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-bold text-amber-300">
               <ShieldCheck className="h-3.5 w-3.5" />
-              الطلبات للمعاينة فقط
+              تأكيد الطلب عبر واتساب
             </div>
             <h3 className="mt-4 font-display text-2xl font-black md:text-3xl">
               على ذوقك، من بغداد.

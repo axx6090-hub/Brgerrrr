@@ -172,7 +172,7 @@ export function DrawerMenu() {
                 </span>
               </button>
               <div className="rounded-2xl bg-white/[0.04] px-4 py-3 text-[11px] leading-relaxed text-white/55">
-                الأسعار تجريبية والطلبات للمعاينة فقط.
+                المجموع بالسلة والتأكيد عبر واتساب.
               </div>
             </div>
           </motion.aside>

@@ -27,7 +27,7 @@ export function MealSides({ ids = [], change, compact, burger }: {
 }) {
   const title = "مشروبات وصوصات";
   const choices = <div className="meal-options">
-    {(burger ? burgerSides : mealSides).map(({ id, name, src, price }) => {
+    {(burger ? burgerSides : mealSides).map(({ id, name, src }) => {
       const picked = ids.includes(id);
       return <button type="button" key={id} aria-pressed={picked}
         onClick={() => {
@@ -36,7 +36,6 @@ export function MealSides({ ids = [], change, compact, burger }: {
         }}>
         <img src={src} alt="" draggable={false} />
         {name}
-        <small dir="ltr">+{price.toLocaleString("en-US")}</small>
       </button>;
     })}
   </div>;

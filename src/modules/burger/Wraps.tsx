@@ -223,7 +223,7 @@ export default function Wraps({ children }: { children: ReactNode }) {
                   );
                 }}
               >
-                أضف للسلة {filled && <small>{total.toLocaleString("en-US")} د.ع</small>}
+                أضف للسلة
               </button>
               <button
                 onClick={() => {

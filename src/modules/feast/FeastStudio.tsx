@@ -8,7 +8,7 @@ import { motion } from "motion/react";
 import { photo, Studio } from "../../shared/Studio";
 import { SteamEffect } from "../../shared/SteamEffect";
 import { playFoley } from "../../shared/foley";
-import { computeLayeredPrice, formatIQD } from "../../shared/pricing";
+import { computeLayeredPrice } from "../../shared/pricing";
 const dishes = [
   {
     id: "lamb",
@@ -177,7 +177,6 @@ export function FeastStudio() {
             >
               {plate(i)}
               {x.name}
-              <small dir="ltr">{formatIQD(x.price)}</small>
             </button>
           ))}
         </div>
@@ -188,7 +187,6 @@ export function FeastStudio() {
               <img src={img(x.id)} alt="" />
               <div>
                 {x.name}
-                <small dir="ltr">+{x.price.toLocaleString("en-US")}</small>
               </div>
               <div className="adjust">
                 <button

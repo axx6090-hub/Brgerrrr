@@ -103,7 +103,6 @@ export default function Clay() {
                   >
                     {k < 0 ? <Rice index={j} /> : <img alt="" src={img(k)} />}
                     {label}
-                    {g === 2 && <small dir="ltr">+{sidePrice(k).toLocaleString("en-US")}</small>}
                   </button>
                 );
               })}
@@ -131,7 +130,7 @@ export default function Clay() {
             )
           }
         >
-          أضف للسلة {meat >= 0 && base !== -1 && <span>{total.toLocaleString("en-US")} د.ع</span>}
+          أضف للسلة
         </button>
         <button
           onClick={() => {
