@@ -1,6 +1,6 @@
 {
-  "name": "بغداد كرافت",
-  "short_name": "بغداد كرافت",
+  "name": "أيمن كرافت",
+  "short_name": "أيمن",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#EFE9DE",
@@ -19,6 +19,17 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    }
+  ],
+  "scope": "./",
+  "shortcuts": [
+    {
+      "name": "اصنع برگر",
+      "url": "./#burger"
+    },
+    {
+      "name": "اصنع بيتزا",
+      "url": "./#pizza"
     }
   ]
 }

@@ -64,7 +64,7 @@ export function App() {
               className="text-right"
             >
               <div className="font-display text-lg font-black leading-none tracking-tight text-[#161210]">
-                بغداد كرافت
+                أيمن كرافت
               </div>
               <div
                 className="mt-0.5 text-[10px] font-bold"

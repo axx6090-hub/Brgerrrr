@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { sections } from "./sections";
 import { AnimatePresence, motion } from "motion/react";
 import { Volume2, VolumeX, X, ArrowLeft } from "lucide-react";
@@ -16,6 +17,20 @@ const STUDIO_ITEMS: { id: StudioId; photo: string; badge: string }[] = [
 ];
 
 export function DrawerMenu() {
+  const [install, setInstall] = useState<Event & { prompt(): Promise<void> }>();
+  useEffect(() => {
+    function available(event:Event) {
+      event.preventDefault();
+      setInstall(event as Event & { prompt(): Promise<void> });
+    }
+    function installed() { setInstall(undefined); }
+    window.addEventListener("beforeinstallprompt", available);
+    window.addEventListener("appinstalled", installed);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", available);
+      window.removeEventListener("appinstalled", installed);
+    };
+  }, []);
   const open = useAppStore((s) => s.drawerOpen);
   const setOpen = useAppStore((s) => s.setDrawerOpen);
   const activeStudio = useAppStore((s) => s.activeStudio);
@@ -54,7 +69,7 @@ export function DrawerMenu() {
               <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-5">
                 <div>
                   <div className="font-display text-2xl font-black tracking-tight">
-                    بغداد كرافت
+                    أيمن كرافت
                   </div>
                   <div className="text-xs text-white/60">
                     من سفرتك إلى خزانتك
@@ -77,6 +92,10 @@ export function DrawerMenu() {
                 اختار القسم
               </p>
 
+              {install && <button className="mb-4 w-full rounded-full bg-amber-300 p-3 font-bold text-black"
+                onClick={() => { void install.prompt(); setInstall(undefined); }}>
+                ثبّت أيمن كرافت
+              </button>}
               <nav className="space-y-2.5">
                 {STUDIO_ITEMS.filter((item) => sections.includes(item.id)).map(
                   (entry, idx) => {

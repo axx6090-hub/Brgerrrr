@@ -99,12 +99,12 @@ export function SiteFooter() {
             className="font-display text-[clamp(3.6rem,13vw,13rem)] font-black leading-[0.88] tracking-tight text-white/95"
             aria-hidden="true"
           >
-            بغداد كرافت
+            أيمن كرافت
           </div>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-2 border-t border-white/10 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 text-[11px] text-white/45 sm:flex-row">
-          <span>© 2026 بغداد كرافت</span>
+          <span>© 2026 أيمن كرافت</span>
           <span>الأسعار بالدينار العراقي</span>
         </div>
       </div>

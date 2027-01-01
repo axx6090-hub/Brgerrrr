@@ -19,7 +19,7 @@ const rows: Row[] = [
   ["مشروبات","مشروب غازي",1000,"قوطي بارد",[["بيبسي","بيبسي دايت","سفن أب","سفن أب دايت","ميرندا"]]],
   ["مشروبات","باربيكان",1750,"شعير بدون كحول · الفراولة غير متوفرة",[["أوريجينال"]]],
 ];
-export const groups = ["برگر جو", ...new Set(rows.map(row=>row[0])), "بغداد كرافت"];
+export const groups = ["برگر جو", ...new Set(rows.map(row=>row[0])), "أيمن كرافت"];
 export function JoeExtras({group}:{group:string}) {
   const add = useAppStore(s=>s.addToCart);
   const [choices, set] = useState<Record<string,number>>({});

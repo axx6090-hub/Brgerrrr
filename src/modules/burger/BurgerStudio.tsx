@@ -48,7 +48,7 @@ function BurgerHome() {
   const reduced = useMotionPreference();
   const [group, setGroup] = useState(groups[0]);
   const [original, setOriginal] = useState<FixedBurgerPreset>();
-  const collection = group === "بغداد كرافت" ? FIXED_BURGERS : JOE;
+  const collection = group === "أيمن كرافت" ? FIXED_BURGERS : JOE;
   const featured = collection[slide - 1];
   const changeSlide = (step: number) => {
     show(
@@ -208,7 +208,7 @@ function BurgerHome() {
       <section className="hero-shell">
         <div className="hero-type">
           <div dir="ltr" className="hero-word">
-            BAGHDAD CRAFT
+            AYMAN CRAFT
           </div>
           <h1 className="hero-word">
             برگرك، <br />
@@ -338,7 +338,7 @@ function BurgerHome() {
                 className="text-xs font-extrabold"
                 style={{ color: "var(--accent)" }}
               >
-                {group === "بغداد كرافت" ? "منيو بغداد كرافت" : "منيو جو برجر"}
+                {group === "أيمن كرافت" ? "منيو أيمن كرافت" : "منيو جو برجر"}
               </div>
               <h2 className="mt-1 font-display text-3xl font-black md:text-4xl">
                 اختيارات الشيف
@@ -361,7 +361,7 @@ function BurgerHome() {
           {group === "البوكسات" && <Boxes kind="burger" />}
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <JoeExtras group={group} />
-            {(group === groups[0] || group === "بغداد كرافت") && collection.map((burger) => {
+            {(group === groups[0] || group === "أيمن كرافت") && collection.map((burger) => {
               return (
                 <article
                   key={burger.id}
