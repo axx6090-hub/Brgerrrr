@@ -9,6 +9,7 @@ const files = (await readdir(root, {recursive:true}))
 let count = 0, before = 0, after = 0;
 async function prepare(name) {
   const key = name.replaceAll("\\","/");
+  if (key.startsWith("clinic/")) return;
   const layer = key.startsWith("studio/") && key.endsWith(".png");
   const input = sharp(join(root,name));
   const {width,height,pages} = await input.metadata();

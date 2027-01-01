@@ -39,10 +39,10 @@ export function App() {
   return (
     <div className="min-h-[100dvh] transition-colors">
       {/* Zero-JS CSS scroll-driven progress bar */}
-      <div className="scroll-progress-bar" />
+      {activeStudio !== "dental" && <div className="scroll-progress-bar" />}
 
       {/* Glass Sticky Header with 3-line Hamburger Menu (☰) in Corner */}
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-black/[0.08] bg-white/95 backdrop-blur-xl">
+      {activeStudio !== "dental" && <header className="fixed inset-x-0 top-0 z-40 border-b border-black/[0.08] bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-3 px-4 md:px-8">
           {/* Right corner (RTL start): 3-Lines Hamburger Menu + Brand */}
           <div className="flex items-center gap-3">
@@ -79,7 +79,7 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-2">
-            {activeStudio === "dental" ? <button onClick={()=>document.getElementById("book")?.scrollIntoView()} className="rounded-full bg-[#a31124] px-4 py-3 font-bold text-white text-sm">احجز موعد</button> : <motion.button
+            <motion.button
               id="header-bag-btn"
               key={bagPulse}
               initial={bagPulse > 0 ? { scale: 1.18 } : false}
@@ -108,14 +108,14 @@ export function App() {
               >
                 {count}
               </span>
-            </motion.button>}
+            </motion.button>
           </div>
         </div>
-      </header>
+      </header>}
 
       {/* Active Studio View */}
       <main>
-        {!reduced && (
+        {!reduced && activeStudio !== "dental" && (
           <div key={activeStudio} aria-hidden="true"
             className={"section-wash wash-" + activeStudio}
             style={{ backgroundColor: STUDIO_THEMES[activeStudio].accent }} />
@@ -133,7 +133,7 @@ export function App() {
         </AnimatePresence>
       </main>
 
-      <SiteFooter key={activeStudio} />
+      {activeStudio !== "dental" && <SiteFooter key={activeStudio} />}
       <DrawerMenu />
       <CookieNotice />
       <CartCheckoutModal />

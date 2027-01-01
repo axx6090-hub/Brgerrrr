@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#2460ed" />
+    <meta name="robots" content="noai, noimageai" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('basma-theme') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        document.querySelector('meta[name="theme-color"]').content =
+          document.documentElement.dataset.theme === 'dark' ? '#0d1424' : '#2460ed'
+      } catch (e) {}
+    </script>
+    <title>موقع تجريبي لدكتور أسنان | حجز موعد</title>
+    <link rel="icon" href="tooth.webp" />
+    <link rel="stylesheet" href="style.css?v=ayman2" />
+    <link rel="stylesheet" href="lenis.css" />
+    <script defer src="icons.js"></script>
+    <script defer src="lenis.js"></script>
+    <script defer src="gsap.js"></script>
+    <script defer src="scroll-trigger.js"></script>
+    <script src="api-config.js"></script>
+    <script defer src="app.js?v=ayman2"></script>
+
+    <script defer src="site-motion.js?v=ayman2"></script>
+  </head>
+  <body>
+    <header></header>
+    <main></main>
+    <footer id="clinic-footer" hidden></footer>
+    <dialog></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
