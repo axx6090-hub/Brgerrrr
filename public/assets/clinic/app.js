@@ -991,32 +991,13 @@ function renderClinicFooter() {
     const anchor = main.querySelector('.services') || register
     anchor.insertAdjacentHTML(
       'afterend',
-      '<section class="clinic-map panel" aria-label="موقع المركز">' +
-        '<h2>موقع المركز</h2>' +
-        '<p class="map-address">المسيب، داخل مجمع شيراز الطبي</p>' +
-        '<iframe title="خريطة المركز في المسيب" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" data-src="https://maps.google.com/maps?cid=5590200052483436936&amp;t=k&amp;z=17&amp;output=embed"></iframe>' +
+      '<section class="clinic-map panel" aria-label="البحث على الخريطة">' +
+        '<h2>ابحث على الخريطة</h2>' +
         '<div class="map-buttons">' +
-        '<a class="secondary map-btn-google" href="https://maps.app.goo.gl/EGbcw1sqK3UioayY9" target="_blank" rel="noopener noreferrer"><img src="maps-logo.png" width="28" height="28" alt="Google Maps"><b>Google Maps</b></a>' +
+        '<a class="secondary map-btn-google" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent('مركز صحي') + '" target="_blank" rel="noopener noreferrer"><img src="maps-logo.png" width="28" height="28" alt=""><b>Google Maps</b></a>' +
+        '<a class="secondary map-btn-waze" href="https://waze.com/ul?q=' + encodeURIComponent('مركز صحي') + '" target="_blank" rel="noopener noreferrer"><img src="waze-logo.png" width="28" height="28" alt=""><b>Waze</b></a>' +
         '</div></section>',
     )
-  }
-  const map = main.querySelector('.clinic-map iframe[data-src]')
-  if (map) {
-    const loadMap = () => {
-      map.src = map.dataset.src
-      map.removeAttribute('data-src')
-    }
-    if (!('IntersectionObserver' in window)) loadMap()
-    else if (!map.dataset.observed) {
-      map.dataset.observed='1'
-      const observer = new IntersectionObserver(entries=>{
-        if (!map.isConnected || entries.some(entry=>entry.isIntersecting)) {
-          observer.disconnect()
-          if (map.isConnected) loadMap()
-        }
-      },{rootMargin:'240px'})
-      observer.observe(map)
-    }
   }
   footer.innerHTML =
     '<button type="button" class="privacy-link" data-action="privacy">سياسة الخصوصية</button>' +
