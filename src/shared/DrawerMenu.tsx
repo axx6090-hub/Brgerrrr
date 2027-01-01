@@ -13,6 +13,7 @@ const STUDIO_ITEMS: { id: StudioId; photo: string; badge: string }[] = [
   { id: "pizza", photo: "pizza-hero.jpg", badge: "يدور" },
   { id: "icecream", photo: "studio/fl-strawberry.png", badge: "عجلة ذكية" },
   {id:"azbari",photo:"azbari/milk1.webp",badge:"ميلك شيك"},
+  {id:"dental",photo:"clinic/services/general.png",badge:"حجز"},
   {id:"cookies",photo:"cookies/melt8.webp",badge:"طازج"},
 ];
 
@@ -89,7 +90,7 @@ export function DrawerMenu() {
               </div>
 
               <p className="mb-3 text-xs font-semibold text-white/50">
-                اختار القسم
+                اختار مشروع
               </p>
 
               {install && <button className="mb-4 w-full rounded-full bg-amber-300 p-3 font-bold text-black"
@@ -191,7 +192,7 @@ export function DrawerMenu() {
                 </span>
               </button>
               <div className="rounded-2xl bg-white/[0.04] px-4 py-3 text-[11px] leading-relaxed text-white/55">
-                المجموع بالسلة والتأكيد عبر واتساب.
+                <a className="block text-center text-sm text-white" href="https://wa.me/9647832882348?text=أهلاً%20أيمن،%20أريد%20أحچي%20عن%20مشروعي">احچي ويا أيمن عن مشروعك ←</a>
               </div>
             </div>
           </motion.aside>

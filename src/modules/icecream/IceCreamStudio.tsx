@@ -1,8 +1,7 @@
-import { Fountain } from "./Fountain";
 import { Backdrop } from "../../shared/Backdrop";
 import { FlavourAir } from "../../shared/FlavourAir";
 import "./style.css";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Option, photo, Studio, Tabs } from "../../shared/Studio";
 import {
@@ -29,6 +28,7 @@ const initial: Mix = {
 const toggle = (a: string[], v: string) =>
   a.includes(v) ? a.filter((x) => x !== v) : [...a, v];
 function Sundae({ cup, balls, sauce, bits, finish }: Mix) {
+  const [tilt, setTilt] = useState(0);
   const cone = cup === "v-cone";
   const cream = finish.includes("fn-cream");
   const count = balls.length;
@@ -61,7 +61,7 @@ function Sundae({ cup, balls, sauce, bits, finish }: Mix) {
       src={photo(id)}
       className="absolute"
       initial={reduce ? false : { opacity: 0, y: -40 }}
-      animate={{ opacity: 1, y: 0, rotate: angle }}
+      animate={{ opacity: 1, y: 0, rotate: angle, z: reduce ? 0 : (z - 2) * 1.6 }}
       style={{
         left: cx - w / 2 + "%",
         top: top + "%",
@@ -75,9 +75,17 @@ function Sundae({ cup, balls, sauce, bits, finish }: Mix) {
   return (
     <div
       className="sundae"
+      onPointerMove={e=>{
+        if(reduce) return;
+        const rect=e.currentTarget.getBoundingClientRect();
+        setTilt(Math.max(-17,Math.min(17,34*((e.clientX-rect.left)/rect.width-.5))));
+      }}
+      onPointerLeave={()=>setTilt(0)}
+      onPointerUp={()=>setTilt(0)}
+      onPointerCancel={()=>setTilt(0)}
       style={{
         transform:
-          "translate(-7%," + (50 - center) * scale + "%) scale(" + scale + ")",
+          "translate(-7%," + (50 - center) * scale + "%) scale(" + scale + ") perspective(820px) rotateY(" + tilt + "deg)",
       }}
     >
       {cone ? image(cup, 50, 61, 23, 38, 2) : image(cup, 50, 55, 48, 36, 2)}
@@ -112,22 +120,7 @@ function Sundae({ cup, balls, sauce, bits, finish }: Mix) {
     </div>
   );
 }
-let visited = false;
-const introKey = "baghdad-crust-intro";
 export function IceCreamStudio() {
-  const [intro, setIntro] = useState(() => {
-    if (visited) return false;
-    try { return !sessionStorage.getItem(introKey); }
-    catch { return true; }
-  });
-  useEffect(() => {
-    if (!intro) return;
-    visited = true;
-    try { sessionStorage.setItem(introKey, "1"); }
-    catch { /* The in-memory flag still covers navigation. */ }
-    const timer = setTimeout(() => setIntro(false), 1700);
-    return () => clearTimeout(timer);
-  }, [intro]);
   const [offset, rotate] = useState(0);
   const dragged = useRef(false);
   const scoop = useRef<HTMLImageElement>(null);
@@ -142,7 +135,7 @@ export function IceCreamStudio() {
   const ids = [cup, ...balls, sauce, ...bits, ...finish].filter(Boolean);
   const price = calcIcePrice(cup, balls, sauce, bits, finish);
   const save = (change: Partial<Mix>) => {
-    setIntro(false);
+
     warn("");
     record([...history.slice(-30), { ...state, ...change }]);
   };
@@ -205,7 +198,7 @@ export function IceCreamStudio() {
         <>
           <Backdrop variant="gelato" colour={accent} selection={ids.join(":")} />
           {balls.length > 0 && <FlavourAir key={balls.join()} flavour={balls[balls.length - 1].slice(3)} />}
-          {intro && <Fountain colour="#85baff" />}
+
           <Sundae {...state} />
           <div className="scoop-strip">
             <b dir="ltr">{balls.length} / 3</b>

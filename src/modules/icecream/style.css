@@ -288,3 +288,7 @@
   color: #595765;
   margin-top: 4px;
 }
+.icecream .sundae {filter:none;transform-style:preserve-3d;pointer-events:auto;touch-action:pan-y;cursor:grab}
+.icecream .sundae img {pointer-events:none;filter:drop-shadow(0 4px 3px #46200624)}
+.icecream .scoop-strip,.icecream .flavour-wheel {z-index:4}
+@media(prefers-reduced-motion:reduce){.icecream .sundae,.icecream .sundae img{transition:none}}

@@ -76,7 +76,7 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-2">
-            <motion.button
+            {activeStudio === "dental" ? <a href="https://asnan-ten.vercel.app/#book" className="rounded-full bg-teal-800 px-4 py-3 font-bold text-white text-sm">احجز موعد</a> : <motion.button
               id="header-bag-btn"
               key={bagPulse}
               initial={bagPulse > 0 ? { scale: 1.18 } : false}
@@ -105,7 +105,7 @@ export function App() {
               >
                 {count}
               </span>
-            </motion.button>
+            </motion.button>}
           </div>
         </div>
       </header>
@@ -130,7 +130,7 @@ export function App() {
         </AnimatePresence>
       </main>
 
-      <SiteFooter />
+      {activeStudio !== "dental" && <SiteFooter />}
       <DrawerMenu />
       <CartCheckoutModal />
       <FlyToBagOverlay />
