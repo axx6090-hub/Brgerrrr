@@ -21,7 +21,6 @@ import {
 import {
   FIXED_BURGERS,
   recipe,
-  presetAdjustment,
   type FixedBurgerPreset,
 } from "./data";
 
@@ -47,7 +46,6 @@ function BurgerHome() {
   const [slide, show] = useState(0);
   const reduced = useMotionPreference();
   const [group, setGroup] = useState(groups[0]);
-  const [original, setOriginal] = useState<FixedBurgerPreset>();
   const collection = group === "أيمن كرافت" ? FIXED_BURGERS : JOE;
   const featured = collection[slide - 1];
   const changeSlide = (step: number) => {
@@ -122,21 +120,10 @@ function BurgerHome() {
   const [builderSides, setBuilderSides] = useState<string[]>([]);
   const startEmpty = () => {
     refresh((n) => n + 1);
-    setOriginal(undefined);
     setBuilderSides([]);
     setBunId("bun-brioche");
     setLayers([]);
     requestAnimationFrame(scrollToBuilder);
-  };
-
-  const loadPresetIntoBuilder = (preset: FixedBurgerPreset) => {
-    playFoley("pop");
-    refresh((n) => n + 1);
-    setOriginal(preset);
-    setBuilderSides(orders[preset.id] ?? []);
-    setBunId(preset.bunId);
-    setLayers(preset.layers.map((id) => ({ uid: makeLayerUid(id), id })));
-    scrollToBuilder();
   };
 
   const handleQuickAddPreset = (
@@ -163,7 +150,6 @@ function BurgerHome() {
   };
 
   const handleSurprise = () => {
-    setOriginal(undefined);
     const buns = ["bun-brioche", "bun-pretzel", "bun-sesame", "bun-potato"];
     const proteins = ["patty-iraqi", "patty-crispy", "patty-smash"];
     const cheeses = ["cheese-cheddar", "cheese-american", "cheese-swiss"];
@@ -221,9 +207,7 @@ function BurgerHome() {
           <div className="hero-actions hero-word">
             <ShimmerButton
               background="var(--accent)"
-              onClick={() =>
-                featured ? loadPresetIntoBuilder(featured) : startEmpty()
-              }
+              onClick={startEmpty}
             >
               اصنع بنفسك
             </ShimmerButton>
@@ -412,13 +396,7 @@ function BurgerHome() {
                     <div className="font-display text-lg font-black tabular-nums">
                     </div>
                     <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => loadPresetIntoBuilder(burger)}
-                        className="rounded-full border border-black/15 px-3 py-2 text-[11px] font-extrabold text-[#161210] transition hover:border-black/40"
-                      >
-                        عدّل عليه
-                      </button>
+
                       <button
                         type="button"
                         onClick={(e) => handleQuickAddPreset(burger, e)}
@@ -439,7 +417,6 @@ function BurgerHome() {
 
       {/* === FULL INTERACTIVE REAL-PHOTO BUILDER === */}
       <BurgerBuilder
-        adjustment={presetAdjustment(original, bunId, layers.map(layer => layer.id))}
         sideIds={builderSides} changeSides={setBuilderSides}
         key={version}
         bunId={bunId}
@@ -456,7 +433,6 @@ function BurgerHome() {
           })
         }
         onReset={() => {
-          setOriginal(undefined);
           setBuilderSides([]);
           setBunId("bun-brioche");
           setLayers([]);

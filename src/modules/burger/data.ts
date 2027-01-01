@@ -467,12 +467,3 @@ export function calcBurgerPrice(bunId: string, layerIds: string[]): number {
   );
   return base + extras;
 }
-
-// Keep the restaurant price when included toppings are left off.
-// A different bun or replacement protein starts a custom burger.
-export function presetAdjustment(original: FixedBurgerPreset | undefined, bun: string, layers: string[]) {
-  if (!original?.menuPrice || original.bunId !== bun) return 0;
-  const included = original.layers.filter(id => layers.includes(id));
-  if (!included.some(id => id.startsWith("patty-"))) return 0;
-  return original.menuPrice - calcBurgerPrice(bun, included);
-}

@@ -27,6 +27,8 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund --legacy-peer-deps
       - name: Type check & build production bundle
+        env:
+          VITE_METRICS_URL: ${{ vars.VITE_METRICS_URL }}
         run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -22,3 +22,14 @@ export function conserveData(){
   }).connection;
   return connection?.saveData || ["slow-2g","2g","3g"].includes(connection?.effectiveType ?? "");
 }
+
+export const metricsURL = import.meta.env.VITE_METRICS_URL || "";
+export function optedIn(){
+  try { return document.cookie.split("; ").includes("ayman_metrics=1"); }
+  catch { return false; }
+}
+export function setMetrics(value:boolean){
+  try {
+    document.cookie="ayman_metrics=1; SameSite=Lax; Secure; Path="+new URL(".", location.href).pathname+"; Max-Age="+(value?2592000:0);
+  } catch { /* Optional */ }
+}

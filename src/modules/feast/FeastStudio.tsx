@@ -54,16 +54,8 @@ const sides = [
 const img = (id: string) =>
   mealSides.find(item => item.id === id)?.src ?? photo(id, "jpg");
 export function FeastStudio() {
-  const [grain, setGrain] = useState(0);
+  const grain = 0;
   const plate = (i: number) => <Plate dish={dishes[i].id} index={grain} />;
-  const palette = (
-    <div className="rice-options" role="group" aria-label="لون التمن">
-      {rice.map((name, i) => (
-        <button key={name} aria-label={name} aria-pressed={i === grain}
-          onClick={() => setGrain(i)}>{name.slice(4)}</button>
-      ))}
-    </div>
-  );
   const [idx, select] = useState(0);
   const [qty, set] = useState<Record<string, number>>({ daqoos: 1, laban: 1 });
   const main = dishes[idx];
@@ -84,7 +76,6 @@ export function FeastStudio() {
           d.id,
         ])}
         product={plate}
-        options={palette}
         onChange={select}
       >
         {() => <SteamEffect intensity="heavy" />}
@@ -168,7 +159,6 @@ export function FeastStudio() {
             تصوير المنسف · Jktab
           </a>
         )}
-        {palette}
         <div className="dish-list">
           {dishes.map((x, i) => (
             <button

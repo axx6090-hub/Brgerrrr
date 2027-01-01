@@ -1,0 +1,31 @@
+.clinic{color:#162949}
+.clinic-intro{text-align:center;padding:14px 0 22px}
+.clinic-intro h1{font-size:clamp(21px,5vw,32px);letter-spacing:0}
+.clinic-intro p{max-width:none;color:#586681;font-size:14px}
+.clinic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.clinic-grid section{position:sticky;top:96px;flex-direction:column;text-align:center;background:radial-gradient(white,#e6eeff);padding:24px}
+.clinic-grid .tooth{width:min(90%,380px)}
+#book{scroll-margin-top:82px;background:linear-gradient(165deg,#fffef9,#fff6dc);border:2px solid #8f1523;box-shadow:inset 0 0 0 3px #d4b752,0 12px 26px #6c421112;border-radius:24px;padding:clamp(17px,4vw,30px);min-width:0}
+#book h2{display:flex;align-items:center;justify-content:center;gap:12px;font-size:23px;margin:4px auto 20px}
+#book h2 img{width:38px;height:42px;object-fit:contain}
+#book fieldset{display:grid;gap:14px;min-width:0;grid-template-columns:100%}
+#book fieldset>span,#book label span{display:flex;align-items:center;gap:7px;font-weight:800;color:#67101a;font-size:15px}
+#book svg{width:18px}
+#book :is(input,select,textarea){margin-top:7px;display:block;width:100%;height:49px;border-radius:13px;border:2px solid #b39845;background:white;padding:8px 13px;color:#231823;font-size:16px}
+#book textarea{height:72px}
+#book p{max-width:none;font-size:13px}
+.booking-month{background:linear-gradient(145deg,#94122b,#5e0818);border-radius:19px;color:white;border:3px double #e5bb49;padding:10px}
+.booking-month div:first-child{display:flex;align-items:center;justify-content:space-between;color:#ffe599;margin-bottom:10px}
+.booking-month div+div{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:5px;font-size:14px}
+.booking-month button,#slots button{border-radius:9px;background:white;color:#5d0919;min-height:37px;padding:3px;font-weight:bold}
+.booking-month button:disabled{background:#ffffff20;color:#ffffff88}
+#book [aria-pressed=true]{background:#215bec;color:white;box-shadow:0 0 0 2px #f2cf69}
+.booking-month div:first-child button{display:grid;place-items:center;width:37px;border-radius:50%;background:#ffffff14;color:inherit}
+#slots{display:flex;flex-wrap:wrap;gap:7px}
+#slots button{border:1px solid #c7ab62;flex:1 0 62px}
+#book [type=submit]{padding:13px;background:#006349;color:white;font-weight:800;border-radius:14px}
+#book [type=submit]:disabled{opacity:.56}
+#book a{color:#07553e;text-decoration:underline}
+@media(max-width:760px){.clinic-grid{grid-template-columns:100%}.clinic-grid section{position:relative;top:auto}.clinic-grid .tooth{width:85%}.clinic-intro p{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){#book h2 img{animation:enamel 4s ease-in-out infinite alternate}}
+@keyframes enamel{from{transform:perspective(220px) rotateY(-22deg) rotateZ(7deg)}to{transform:perspective(220px) rotateY(22deg) translateY(-3px)}}

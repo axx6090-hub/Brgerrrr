@@ -1,3 +1,4 @@
+import { useMetrics } from "./shared/useMetrics";
 import { CookieNotice } from "./shared/CookieNotice";
 import { useMotionPreference } from "./shared/useMotionPreference";
 import { AnimatePresence, motion } from "motion/react";
@@ -23,6 +24,7 @@ const studios = Object.fromEntries(
   ]),
 );
 export function App() {
+  useMetrics();
   const activeStudio = useAppStore((s) => s.activeStudio);
   const setStudio = useAppStore((s) => s.setStudio);
   const setDrawerOpen = useAppStore((s) => s.setDrawerOpen);
@@ -77,7 +79,7 @@ export function App() {
           </div>
 
           <div className="flex items-center gap-2">
-            {activeStudio === "dental" ? <a href="https://asnan-ten.vercel.app/#book" className="rounded-full bg-teal-800 px-4 py-3 font-bold text-white text-sm">احجز موعد</a> : <motion.button
+            {activeStudio === "dental" ? <button onClick={()=>document.getElementById("book")?.scrollIntoView()} className="rounded-full bg-[#a31124] px-4 py-3 font-bold text-white text-sm">احجز موعد</button> : <motion.button
               id="header-bag-btn"
               key={bagPulse}
               initial={bagPulse > 0 ? { scale: 1.18 } : false}

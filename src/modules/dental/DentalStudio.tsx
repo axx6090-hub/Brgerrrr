@@ -1,18 +1,19 @@
 import { conserveData } from "../../shared/preferences";
 import { useMotionPreference } from "../../shared/useMotionPreference";
 import { useState, useRef, useEffect } from "react";
+import Booking from "./Booking";
 import { ArrowUpLeft, MoveHorizontal } from "lucide-react";
 import "./clinic.css";
 
 const services = [
- ["general","فحص الأسنان"],["cleaning","تنظيف الأسنان"],["whitening","تبييض الأسنان"],
+ ["general","طب الأسنان العام"],["cleaning","التنظيف والتلميع"],["whitening","تبييض الأسنان"],
  ["braces","تقويم الأسنان"],["implant","زراعة الأسنان"],["fillings","حشوات الأسنان"],
- ["crowns","تيجان الأسنان"],["root-canal","علاج العصب"],["dentures","أطقم الأسنان"],["extraction","خلع الأسنان"]
+ ["crowns","تيجان والجسور"],["root-canal","معالجة قناة الجذر"],["dentures","أطقم الأسنان"],["extraction","استخراج سن"]
 ];
 const base="./assets/clinic/";
 export default function DentalStudio(){
- const detail=useRef<HTMLDialogElement>(null);
- const [[image,name],select]=useState(services[0]);
+
+ const [service,select]=useState("طب الأسنان العام");
  const [manual,setAngle]=useState(0);
  const [turn,setTurn]=useState(0);
  const [shown,show]=useState(0);
@@ -32,7 +33,9 @@ export default function DentalStudio(){
    function update(){
      frame=0;
      if(!node) return;
-     const progress=Math.min(1,Math.max(0,window.scrollY/node.offsetHeight));
+     const progress=window.innerWidth>760
+       ? Math.min(1,window.scrollY/740)
+       : Math.min(1,Math.max(0,(69-node.getBoundingClientRect().top+window.innerHeight*.55)/(node.offsetHeight+window.innerHeight*.55)));
      setTurn(Math.round(progress*15));
      node.style.setProperty("--travel",String(progress));
    }
@@ -54,6 +57,9 @@ export default function DentalStudio(){
  const start=useRef(0);
  const step=(n:number)=>setAngle((n%16+16)%16);
  return <div className="clinic" dir="rtl">
+  <div className="clinic-intro"><h1>احجز موعدك عند طبيب الأسنان</h1><p>املأ النموذج وسيتم تحويلك إلى واتساب لتأكيد الحجز مع العيادة.</p></div>
+  <div className="clinic-grid">
+  <Booking service={service} select={select}/>
   <section>
    <div className="tooth" ref={scene} onPointerDown={e=>{
      if(e.target!==e.currentTarget) return;
@@ -73,27 +79,15 @@ export default function DentalStudio(){
     <button onClick={()=>step(manual+1)}><MoveHorizontal size={18}/> مرّر أو اسحب لتدوير السنّ</button>
    </div>
    <div>
-    <small>عيادة أسنان · نموذج تجريبي</small>
-    <h1>ابتسامتك أحلى</h1>
- 
-    <a href="https://asnan-ten.vercel.app/#book">شوف المواعيد <ArrowUpLeft/></a>
+    <small>عيادة الدكتور بلال الشمري</small>
+    <h2>ابتسامتك تبدأ من هنا</h2>
    </div>
   </section>
+  </div>
   <h2>خدمات العيادة</h2>
-  <div className="care">{services.map(([id,label])=><button key={id} onClick={()=>{select([id,label]);detail.current?.showModal()}} aria-haspopup="dialog">
+  <div className="care">{services.map(([id,label])=><button key={id} onClick={()=>{select(label);document.getElementById("book")?.scrollIntoView()}}>
    <img src={base+"services/"+id+".png"} alt="" loading="lazy"/>{label}<ArrowUpLeft size={16}/>
   </button>)}</div>
-  <dialog ref={detail} aria-labelledby="care-name" onClick={e=>{if(e.target===e.currentTarget) detail.current?.close()}}>
-    <article>
-      <button aria-label="إغلاق" onClick={()=>detail.current?.close()}>×</button>
-      <img src={base+"services/"+image+".png"} alt=""/>
-      <h2 id="care-name">{name}</h2>
-      <p>بصفحة الحجز، اختار «{name}» من الخدمات، وحدّد اليوم والوقت المتاح، بعدها كمّل بياناتك.</p>
-      <a href="https://asnan-ten.vercel.app/#book">انتقل لحجز العيادة ←</a>
-    </article>
-  </dialog>
-  <a className="visit" href="https://asnan-ten.vercel.app/">استكشف موقع العيادة الكامل ←</a>
  </div>
 }
-
-
+import "./book.css";

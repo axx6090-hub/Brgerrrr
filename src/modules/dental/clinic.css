@@ -18,16 +18,6 @@
 @media(max-width:700px){.clinic section{flex-direction:column;text-align:center;padding-bottom:24px;background:radial-gradient(circle at 50% 23%,white,#bdeee6 37%,#e5faf5 77%)}.tooth{width:min(100%,34svh)}.clinic h1{margin:8px 0}.clinic section a{margin-top:4px;padding:10px 24px}}
 .clinic{padding-top:calc(69px + clamp(12px,3vw,32px))}
 
-.clinic dialog{margin:auto;border-radius:26px;color:inherit;width:min(90vw,390px);text-align:center}
-.clinic dialog::backdrop{background:#02252899;backdrop-filter:blur(5px)}
-.clinic article{padding:22px;background:linear-gradient(#d5f7ee,white 60%)}
-.clinic article button{position:absolute;top:10px;right:10px;font-size:24px;background:white;width:44px;height:44px;border-radius:50%}
-.clinic article img{width:70%;height:24svh;object-fit:contain;margin:auto}
-.clinic article p{margin:auto}
-.clinic article a{display:block;background:#00645f;color:white;margin-top:20px;padding:14px;border-radius:28px;font-weight:bold}
-@media(prefers-reduced-motion:no-preference){.clinic dialog[open] article img{animation:care-in .5s ease-out}}
-@keyframes care-in{from{transform:perspective(480px) rotateY(35deg) translateZ(-100px)}}
-
 @media(prefers-reduced-motion:no-preference){
   .tooth img{
     transform:perspective(700px) translateY(calc(var(--travel,0)*23%)) rotateX(calc(var(--travel,0)*-18deg)) rotateZ(calc(var(--travel,0)*14deg));

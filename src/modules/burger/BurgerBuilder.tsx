@@ -29,7 +29,6 @@ export interface BurgerLayerEntry {
 }
 
 interface BurgerBuilderProps {
-  adjustment: number;
   sideIds: string[];
   changeSides: (ids: string[]) => void;
   bunId: string;
@@ -47,7 +46,7 @@ export function makeLayerUid(id: string) {
 }
 
 export function BurgerBuilder({
-  sideIds, changeSides, adjustment,
+  sideIds, changeSides,
   bunId,
   layers,
   onSetBun,
@@ -56,7 +55,7 @@ export function BurgerBuilder({
   onReset,
   onSurprise,
 }: BurgerBuilderProps) {
-  const [activeCat, setActiveCat] = useState<BurgerCategory>("protein");
+  const [activeCat, setActiveCat] = useState<BurgerCategory>("bun");
   const [exploded, setExploded] = useState(false);
   const [sealed, setSealed] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -73,7 +72,7 @@ export function BurgerBuilder({
         layers.map((l) => l.id),
       ),
     [bunId, layers],
-  ) + sides.price + adjustment;
+  ) + sides.price;
 
   const countByCat = useMemo(() => {
     const map: Record<BurgerCategory, number> = {
@@ -100,7 +99,7 @@ export function BurgerBuilder({
 
   const proteinCount = countByCat.protein;
   const visibleIngredients = BURGER_INGREDIENTS.filter(
-    (i) => i.category === activeCat,
+    (i) => i.category === activeCat && i.id !== "bun-lettuce",
   );
 
   const tryAddIngredient = (ingId: string) => {
@@ -252,7 +251,7 @@ export function BurgerBuilder({
                 playFoley("remove");
                 warn("");
                 setSealed(false);
-                onReset();
+                setActiveCat("bun"); onReset();
               }}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-black/15 bg-white text-black/60 transition hover:border-black/40 hover:text-black"
             >
@@ -481,7 +480,7 @@ export function BurgerBuilder({
                       playFoley("tap");
                       warn("");
                       setSealed(false);
-                      onReset();
+                      setActiveCat("bun"); onReset();
                     }}
                     className="flex-1 rounded-full border border-black/15 bg-white py-3.5 text-sm font-extrabold text-[#161210] transition hover:bg-black/5"
                   >
