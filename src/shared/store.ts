@@ -1,3 +1,4 @@
+import { savedSound, rememberSound } from "./preferences";
 import { sections } from "./sections";
 import { create } from "zustand";
 import type {
@@ -10,6 +11,7 @@ interface AppState {
   activeStudio: StudioId;
   drawerOpen: boolean;
   cartOpen: boolean;
+  cookieOpen: boolean;
   soundEnabled: boolean;
   items: CartItem[];
   lastRemovedItem: CartItem | null;
@@ -40,7 +42,8 @@ export const useAppStore = create<AppState>((set, get) => ({
   activeStudio: sections.find(id => id === location.hash.slice(1)) ?? sections[0],
   drawerOpen: false,
   cartOpen: false,
-  soundEnabled: true,
+  cookieOpen: savedSound() === undefined,
+  soundEnabled: savedSound() ?? true,
   items: [],
   lastRemovedItem: null,
   toast: null,
@@ -54,7 +57,11 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
   setDrawerOpen: (open) => set({ drawerOpen: open }),
   setCartOpen: (open) => set(open ? { cartOpen: true, toast: null } : { cartOpen: false }),
-  toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
+  toggleSound: () => {
+    const soundEnabled = !get().soundEnabled;
+    if(savedSound() !== undefined) rememberSound(soundEnabled);
+    set({soundEnabled});
+  },
 
   addToCart: (item, qty = 1, origin) => {
     const id = item.id;

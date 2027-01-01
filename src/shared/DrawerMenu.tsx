@@ -169,6 +169,7 @@ export function DrawerMenu() {
             </div>
 
             <div className="space-y-3 border-t border-white/10 pt-5">
+              <button className="w-full rounded-2xl border border-white/10 px-4 py-3 text-sm" onClick={()=>useAppStore.setState({drawerOpen:false,cookieOpen:true})}>إعدادات الكوكيز</button>
               <button
                 type="button"
                 onClick={() => {

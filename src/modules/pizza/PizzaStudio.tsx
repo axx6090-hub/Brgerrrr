@@ -1,4 +1,3 @@
-import { RecipeGame } from "../../shared/RecipeGame";
 import { Boxes, BoxShortcut } from "../../shared/Boxes";
 import "./style.css";
 import { useState } from "react";
@@ -168,8 +167,6 @@ export function PizzaStudio() {
           فاجئني
         </button>
       </div>
-      <RecipeGame kind="pizza" selected={selected} options={lists.flat()}
-        reveal={id=>go(lists.findIndex(group=>group.some(item=>item.id===id)))} />
       <BoxShortcut kind="pizza" />
       <Tabs
         choices={["العجينة", "الصوص", "الجبن", "الإضافات"]}

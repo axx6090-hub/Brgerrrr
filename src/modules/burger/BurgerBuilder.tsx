@@ -1,4 +1,3 @@
-import { RecipeGame } from "../../shared/RecipeGame";
 import { formatIQD } from "../../shared/pricing";
 import { MealSides, sideSelection } from "../../shared/MealSides";
 import { useMemo, useRef, useState } from "react";
@@ -298,9 +297,6 @@ export function BurgerBuilder({
           {/* CONTROLS & CIRCULAR INGREDIENT DISCS */}
           <div className="flex min-w-0 flex-col justify-between p-4 sm:p-6 lg:col-span-7 lg:p-7">
             <div>
-              <RecipeGame kind="burger" selected={layers.map(layer=>layer.id)}
-                options={BURGER_INGREDIENTS}
-                reveal={id=>setActiveCat(INGREDIENT_MAP.get(id)!.category)} />
               {/* Category Tabs with live red count badges (Carte pattern!) */}
               <div className="no-scrollbar mb-5 flex gap-2 overflow-x-auto pb-1">
                 {BURGER_CATEGORIES.map((cat) => {

@@ -1,3 +1,4 @@
+import { CookieNotice } from "./shared/CookieNotice";
 import { useMotionPreference } from "./shared/useMotionPreference";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, ShoppingBag } from "lucide-react";
@@ -132,6 +133,7 @@ export function App() {
 
       <SiteFooter key={activeStudio} />
       <DrawerMenu />
+      <CookieNotice />
       <CartCheckoutModal />
       <FlyToBagOverlay />
     </div>
