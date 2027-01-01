@@ -92,3 +92,4 @@ The tool scans dist/assets and reports files above 512 KiB. This is an advisory 
 - Test method, result and limitations
 - Source URL, relative path or video timestamp
 - Previous guidance replaced, if applicable
+- DrawerMenu.tsx uses the same menuPrice and recipe functions as BurgerStudio.tsx. After searching for a preset name, expand its ingredients and verify the cart title and total. Test #shawarma and #saj both as fresh URLs and after switching tabs. In the clinic, verify the floating contact button disappears while the booking submit button is visible and returns after scrolling away.

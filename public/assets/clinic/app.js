@@ -977,6 +977,7 @@ function servicesSection() {
     '</div></section>'
   )
 }
+let bookingObserver
 function renderClinicFooter() {
   if (adminPage) return
   const footer = $('#clinic-footer')
@@ -1006,6 +1007,15 @@ function renderClinicFooter() {
       ? `<a class="floating-whatsapp" aria-label="راسل المركز على واتساب"
       href="${waLink(wa, 'السلام عليكم')}" target="_blank" rel="noopener noreferrer"><img src="whatsapp-logo.svg" width="24" height="24" alt=""></a>`
       : '')
+  bookingObserver?.disconnect()
+  const submitButton = $('#book button[type=submit]')
+  const floating = footer.querySelector('.floating-whatsapp')
+  if (submitButton && floating && 'IntersectionObserver' in window) {
+    bookingObserver = new IntersectionObserver(([entry])=>{
+      floating.style.display = entry.isIntersecting ? 'none' : ''
+    }, {rootMargin:'12px'})
+    bookingObserver.observe(submitButton)
+  }
   renderIcons()
   observeTooth()
 }

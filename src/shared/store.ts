@@ -7,6 +7,9 @@ import type {
   StudioId,
 } from "./types";
 
+export type WrapRoute = "shawarma" | "saj";
+const hash = location.hash.slice(1);
+const initial = (hash === "shawarma" || hash === "saj") ? "burger" : hash;
 interface AppState {
   activeStudio: StudioId;
   drawerOpen: boolean;
@@ -19,7 +22,7 @@ interface AppState {
   flyQueue: FlyPayload[];
   bagPulse: number;
 
-  setStudio: (studio: StudioId) => void;
+  setStudio: (studio: StudioId, wrap?: WrapRoute) => void;
   setDrawerOpen: (open: boolean) => void;
   setCartOpen: (open: boolean) => void;
   toggleSound: () => void;
@@ -39,7 +42,7 @@ interface AppState {
 let seq = 1;
 
 export const useAppStore = create<AppState>((set, get) => ({
-  activeStudio: sections.find(id => id === location.hash.slice(1)) ?? sections[0],
+  activeStudio: sections.find(id => id === initial) ?? sections[0],
   drawerOpen: false,
   cartOpen: false,
   cookieOpen: savedSound() === undefined,
@@ -50,8 +53,8 @@ export const useAppStore = create<AppState>((set, get) => ({
   flyQueue: [],
   bagPulse: 0,
 
-  setStudio: (studio) => {
-    history.replaceState(null, "", "#"+studio);
+  setStudio: (studio, wrap) => {
+    history.replaceState(null, "", "#"+(studio==="burger" && wrap ? wrap : studio));
     if (get().activeStudio === studio) window.scrollTo(0, 0);
     set({ activeStudio: studio, drawerOpen: false });
   },

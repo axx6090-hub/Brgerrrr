@@ -4,6 +4,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { Volume2, VolumeX, X, ArrowLeft, Search } from "lucide-react";
 import { useAppStore } from "./store";
 import { STUDIO_THEMES, type StudioId } from "./types";
+import { FIXED_BURGERS, JOE, recipe, menuPrice, type FixedBurgerPreset } from "../modules/burger/data";
+import { formatIQD } from "./pricing";
 import { playFoley } from "./foley";
 
 const STUDIO_ITEMS: { id: StudioId; photo: string; badge: string }[] = [
@@ -17,8 +19,9 @@ const STUDIO_ITEMS: { id: StudioId; photo: string; badge: string }[] = [
   {id:"cookies",photo:"cookies/melt8.webp",badge:"طازج"},
 ];
 
+const presets=[...JOE,...FIXED_BURGERS];
 const terms: Record<StudioId,string> = {
-  burger: "بركر برغر برگر شاورما صاج برجر بوكسات burger shawarma",
+  burger: "بركر برغر برگر شاورما شاورمه صاج saj برجر بوكسات burger shawarma",
   pizza: "بيتزا بوكسات pizza",
   feast: "مندي منسف صينية رز تمن دجاج لحم mandi",
   cookies: "كوكيز حلو حلويات cookies",
@@ -61,9 +64,22 @@ export function DrawerMenu() {
     const text=normalize([theme.nameAr,theme.subtitleAr,terms[id]].join(" "));
     return sections.includes(id) && words.every(word=>text.includes(word) || (word.startsWith("ال") && word.length>2 && text.includes(word.slice(2))));
   });
+  const wrap = words.some(w=>w.includes("شاورم") || w==="shawarma") ? "shawarma"
+    : words.some(w=>w.includes("صاج") || w==="saj") ? "saj" : undefined;
+  const products = query.trim() && sections.includes("burger") && !wrap ? presets.filter(item=>{
+    const text=normalize(item.name+" "+item.badge+" "+recipe(item.bunId,item.layers));
+    return words.every(word=>text.includes(word.replace(/بر[گكغ]ر/g,"برجر")));
+  }) : [];
+  function addProduct(item:FixedBurgerPreset){
+    const store=useAppStore.getState();
+    store.addToCart({id:item.id,studio:"burger",title:item.name,summary:recipe(item.bunId,item.layers),
+      unitPrice:menuPrice(item),accentColor:"#D9381E",badgeText:"برجر"},1);
+    setOpen(false);
+    store.setCartOpen(true);
+  }
   const pickStudio = (id: StudioId) => {
     playFoley("pop");
-    setStudio(id);
+    setStudio(id,id==="burger"?wrap:undefined);
   };
 
   return (
@@ -114,7 +130,7 @@ export function DrawerMenu() {
               <div className="mb-4 flex items-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-3 focus-within:border-amber-300">
                 <Search size={19} className="shrink-0 text-amber-300"/>
                 <input value={query} onChange={e=>search(e.target.value)}
-                  aria-label="ابحث في المشاريع" placeholder="ابحث عن قسم أو خدمة"
+                  aria-label="ابحث في المشاريع" placeholder="ابحث عن قسم، برگر أو خدمة"
                   className="w-full min-w-0 bg-transparent py-3 text-base outline-none placeholder:text-white/60"
                   enterKeyHint="search" onKeyDown={e=>{
                     if(e.key==="Enter" && query.trim() && results.length===1) pickStudio(results[0].id);
@@ -122,7 +138,7 @@ export function DrawerMenu() {
                   }}/>
                 {query && <button aria-label="مسح البحث" className="p-2" onClick={()=>search("")}><X size={18}/></button>}
               </div>
-              {results.length===0 && <p role="status" className="py-5 text-sm">ما لقينا هالقسم. جرّب كلمة ثانية.</p>}
+              {results.length===0 && !products.length && <p role="status" className="py-5 text-sm">ما لقينا نتيجة. جرّب كلمة ثانية.</p>}
 
               {install && <button className="mb-4 w-full rounded-full bg-amber-300 p-3 font-bold text-black"
                 onClick={() => { void install.prompt(); setInstall(undefined); }}>
@@ -133,6 +149,7 @@ export function DrawerMenu() {
                   (entry, idx) => {
                     const theme = STUDIO_THEMES[entry.id];
 
+                    const wrapName = entry.id==="burger" && wrap ? (wrap==="saj"?"صاج":"شاورما") : "";
                     const active = activeStudio === entry.id;
                     return (
                       <motion.button
@@ -166,7 +183,7 @@ export function DrawerMenu() {
                         </span>
                         <span className="flex-1">
                           <span className="flex items-center gap-2 font-ui text-base font-extrabold">
-                            <span className="leading-snug">{theme.nameAr}</span>
+                            <span className="leading-snug">{wrapName || theme.nameAr}</span>
                             <span
                               className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                                 active
@@ -184,7 +201,7 @@ export function DrawerMenu() {
                           <span
                             className={`block text-xs ${active ? "text-[#5E554D]" : "text-white/60"}`}
                           >
-                            {theme.subtitleAr}
+                            {wrapName ? "اختار الحشوة والإضافات" : theme.subtitleAr}
                           </span>
                         </span>
                         <ArrowLeft
@@ -197,6 +214,20 @@ export function DrawerMenu() {
                   },
                 )}
               </nav>
+              {!!products.length && <section aria-label="نتائج المنيو" className="mt-5">
+                <h3 className="mb-2 text-sm font-bold text-amber-300">من المنيو · {products.length}</h3>
+                {products.map(item=><div key={item.id} className="flex items-center gap-3 border-t border-white/10 py-3">
+                  <img alt="" loading="lazy" className="size-16 shrink-0 rounded-xl object-cover" src={item.photo}/>
+                  <div className="min-w-0 flex-1 text-sm">
+                    <strong>{item.name}</strong>
+                    <span className="block text-xs text-white/70">{formatIQD(menuPrice(item))}</span>
+                    <details className="text-xs text-white/75"><summary className="cursor-pointer py-1">المكونات</summary>
+                      {recipe(item.bunId,item.layers)}</details>
+                  </div>
+                  <button onClick={()=>addProduct(item)} aria-label={"أضف "+item.name+" للسلة"}
+                    className="rounded-full bg-amber-300 px-3 py-2.5 text-xs font-bold text-stone-950">أضف +</button>
+                </div>)}
+              </section>}
             </div>
 
             <div className="space-y-3 border-t border-white/10 pt-5">

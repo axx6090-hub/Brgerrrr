@@ -41,8 +41,16 @@ export default function Wraps({ children }: { children: ReactNode }) {
   const [ids, setIds] = useState<string[]>([]);
   // Selecting the burger section again in the drawer also resets the nested tab.
   useEffect(() => useAppStore.subscribe(state => {
-    if (state.activeStudio === "burger" && location.hash === "#burger") set(0);
-  }), []);
+    if (state.activeStudio !== "burger") return;
+    const next = routes.indexOf(location.hash.slice(1));
+    if (next >= 0 && next !== mode) {
+      setIds([]);
+      swap(null);
+      update([]);
+      fold(false);
+      set(next);
+    }
+  }), [mode]);
   const sides = sideSelection(ids);
   const reduce = useReducedMotion();
   const chicken = protein === 0;
