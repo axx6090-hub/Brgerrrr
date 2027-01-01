@@ -1,0 +1,28 @@
+namespace assetcheck
+
+priv fn heavy(size: u64) -> bool {
+    size > 512 * 1024
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    let input = std.sys.Stdio.read_all_bytes(8388608)?.to_str()?
+    let total: u64 = 0
+    let count: u64 = 0
+    for line in input.lines() {
+        if line.is_empty() { continue }
+        let fields = line.split("\t")
+        if fields.len() != 2 { fail std.Malformed { at: 0 } }
+        let size = std.num.parse_u64(fields[0])?
+        total += size
+        count += 1
+        if heavy(size) {
+            std.sys.Stdio.write_out("Over 512 KiB: $size bytes - ${fields[1]}\n")?
+        }
+    }
+    std.sys.Stdio.write_out("$count assets, $total bytes\n")?
+}
+
+test "asset threshold" {
+    assert !heavy(524288)
+    assert heavy(524289)
+}

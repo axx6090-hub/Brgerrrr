@@ -39,7 +39,10 @@ function BoxCard({id,add}:{id:keyof typeof boxes;add:ReturnType<typeof useAppSto
   }
   return <article className="box-card">
     <figure className={"box-shot box-shot--"+box.photo}>
-      <img src={"./assets/boxes/"+box.photo+".jpg"} loading="lazy" alt="صورة بوكسات التقديم"/>
+      <img src={id==="pizza" ? "./assets/boxes/pepperoni-1440.webp" : "./assets/boxes/"+box.photo+".jpg"}
+        srcSet={id==="pizza" ? "./assets/boxes/pepperoni-1080.webp 1080w, ./assets/boxes/pepperoni-1440.webp 1440w, ./assets/boxes/pepperoni-2160.webp 2160w" : undefined}
+        sizes={id==="pizza" ? "(max-width: 560px) 220vw, 1200px" : undefined}
+        decoding="async" loading="lazy" alt={id==="pizza"?"بيتزا ببروني":box.name}/>
       <span>يكفي {box.count===2?"شخصين":"٤ أشخاص"}</span>
     </figure>
     <div className="box-info">

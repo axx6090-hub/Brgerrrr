@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { sections } from "./sections";
 import { AnimatePresence, motion } from "motion/react";
-import { Volume2, VolumeX, X, ArrowLeft } from "lucide-react";
+import { Volume2, VolumeX, X, ArrowLeft, Search } from "lucide-react";
 import { useAppStore } from "./store";
 import { STUDIO_THEMES, type StudioId } from "./types";
 import { playFoley } from "./foley";
@@ -17,7 +17,22 @@ const STUDIO_ITEMS: { id: StudioId; photo: string; badge: string }[] = [
   {id:"cookies",photo:"cookies/melt8.webp",badge:"طازج"},
 ];
 
+const terms: Record<StudioId,string> = {
+  burger: "بركر برغر برگر شاورما صاج برجر بوكسات burger shawarma",
+  pizza: "بيتزا بوكسات pizza",
+  feast: "مندي منسف صينية رز تمن دجاج لحم mandi",
+  cookies: "كوكيز حلو حلويات cookies",
+  apparel: "ملابس فساتين هودي تيشيرت قميص clothes",
+  dental: "مركز صحي عيادة اسنان حجز موعد دكتور طبيب dental",
+  icecream: "ايس كريم مثلجات بوظة ice cream",
+  azbari: "ازبري عصير شيك مشروبات milkshake",
+};
+function normalize(text:string){
+  return text.toLowerCase().normalize("NFKD").replace(/[ـ\p{Mark}\s]/gu,"").replace(/ة/g,"ه");
+}
+
 export function DrawerMenu() {
+  const [query,search]=useState("");
   const [install, setInstall] = useState<Event & { prompt(): Promise<void> }>();
   useEffect(() => {
     function available(event:Event) {
@@ -39,6 +54,13 @@ export function DrawerMenu() {
   const soundEnabled = useAppStore((s) => s.soundEnabled);
   const toggleSound = useAppStore((s) => s.toggleSound);
 
+  useEffect(()=>{if(!open) search("")},[open]);
+  const words=query.trim().split(/\s+/).map(normalize);
+  const results=STUDIO_ITEMS.filter(({id})=>{
+    const theme=STUDIO_THEMES[id];
+    const text=normalize([theme.nameAr,theme.subtitleAr,terms[id]].join(" "));
+    return sections.includes(id) && words.every(word=>text.includes(word) || (word.startsWith("ال") && word.length>2 && text.includes(word.slice(2))));
+  });
   const pickStudio = (id: StudioId) => {
     playFoley("pop");
     setStudio(id);
@@ -67,13 +89,13 @@ export function DrawerMenu() {
             className="fixed overflow-y-auto inset-y-0 right-0 z-50 flex w-[min(92vw,390px)] flex-col justify-between bg-[#14110F] p-6 text-[#FAF6F0] shadow-2xl"
           >
             <div>
-              <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-5">
+              <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
                   <div className="font-display text-2xl font-black tracking-tight">
                     أيمن كرافت
                   </div>
                   <div className="text-xs text-white/60">
-                    من سفرتك إلى خزانتك
+                    معرض المشاريع
                   </div>
                 </div>
                 <button
@@ -89,16 +111,25 @@ export function DrawerMenu() {
                 </button>
               </div>
 
-              <p className="mb-3 text-xs font-semibold text-white/50">
-                اختار مشروع
-              </p>
+              <div className="mb-4 flex items-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-3 focus-within:border-amber-300">
+                <Search size={19} className="shrink-0 text-amber-300"/>
+                <input value={query} onChange={e=>search(e.target.value)}
+                  aria-label="ابحث في المشاريع" placeholder="ابحث عن قسم أو خدمة"
+                  className="w-full min-w-0 bg-transparent py-3 text-base outline-none placeholder:text-white/60"
+                  enterKeyHint="search" onKeyDown={e=>{
+                    if(e.key==="Enter" && query.trim() && results.length===1) pickStudio(results[0].id);
+                    if(e.key==="Escape") search("");
+                  }}/>
+                {query && <button aria-label="مسح البحث" className="p-2" onClick={()=>search("")}><X size={18}/></button>}
+              </div>
+              {results.length===0 && <p role="status" className="py-5 text-sm">ما لقينا هالقسم. جرّب كلمة ثانية.</p>}
 
               {install && <button className="mb-4 w-full rounded-full bg-amber-300 p-3 font-bold text-black"
                 onClick={() => { void install.prompt(); setInstall(undefined); }}>
                 ثبّت أيمن كرافت
               </button>}
               <nav className="space-y-2.5">
-                {STUDIO_ITEMS.filter((item) => sections.includes(item.id)).map(
+                {results.map(
                   (entry, idx) => {
                     const theme = STUDIO_THEMES[entry.id];
 
@@ -110,7 +141,7 @@ export function DrawerMenu() {
                         type="button"
                         initial={{ opacity: 0, x: 24 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.05 + 0.05 }}
+                        transition={{ delay: query ? 0 : idx * 0.025 }}
                         onClick={() => pickStudio(entry.id)}
                         className={`group flex w-full items-center gap-4 rounded-2xl border p-4 text-right transition ${
                           active
