@@ -1,6 +1,6 @@
 # بغداد كرافت
 
-اقرأ هذا الملف كاملاً ثم اقرأ ملف Skills من جذر المستودع قبل بدء العمل. عند كل تسليم، وثّق القرار الجديد هنا وحدّث Skills بالخبرات القابلة لإعادة الاستخدام وطرق الاختبار ومراجع المواقع والفيديوهات التي استعملتها فعلاً. حافظ عليه ملفاً واحداً بهذا الاسم دون امتداد.
+Read AGENTS.md in full and then read Skills at the repository root before starting. Keep Skills as a single English file without an extension. For each delivery, record new decisions here and update Skills in English with verified lessons, tests, sources, and any website or video references actually used.
 
 - اعمل على main وراجع git status قبل التعديل. استخدم Node 22 و npm ci --legacy-peer-deps ثم npm run lint و npm run build و npm run preview.
 - النشر على GitHub Pages فقط بالمسار /Brgerrrr/. تحقق من نجاح Deploy to GitHub Pages لنفس الالتزام وافحص النسخة الحية.
