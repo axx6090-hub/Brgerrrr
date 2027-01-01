@@ -1,3 +1,4 @@
+import { rate } from "../catalog";
 import { formatIQD } from "./pricing";
 import { Backdrop } from "./Backdrop";
 import { useState, useRef, useEffect, type ReactNode } from "react";
@@ -8,8 +9,8 @@ import { useAppStore } from "./store";
 import { playFoley } from "./foley";
 import "./showcase.css";
 
-const shakePrice = 6000;
-const cookiePrice = 3000;
+const shakePrice = rate("shake");
+const cookiePrice = rate("cookie");
 
 type Slide = [string, string, string, string];
 export default function Showcase({

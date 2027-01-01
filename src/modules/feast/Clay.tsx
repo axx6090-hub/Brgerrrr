@@ -1,3 +1,4 @@
+import { rate } from "../../catalog";
 import { formatIQD } from "../../shared/pricing";
 import { mealSides } from "../../shared/MealSides";
 import { useState } from "react";
@@ -6,7 +7,7 @@ import { useAppStore } from "../../shared/store";
 import { playFoley } from "../../shared/foley";
 import { Rice, rice, halfPrice } from "./Plate";
 const added = mealSides.filter(item => item.id !== "seven");
-const sidePrice = (k: number) => added[k - 9]?.price ?? 1000;
+const sidePrice = (k: number) => added[k - 9]?.price ?? (k === 4 ? rate("seven") : rate("clay-side"));
 const extras = [
     "دجاجة كاملة",
     "نص دجاجة",
@@ -38,7 +39,7 @@ export default function Clay() {
   const [base, choose] = useState(-1),
     [meat, pick] = useState(-1),
     [sides, set] = useState<number[]>([]);
-  const total = ([18500, halfPrice, 28000][meat] ?? 0) + sides.reduce((sum,k) => sum + sidePrice(k), 0);
+  const total = ([rate("chicken"), halfPrice, rate("lamb")][meat] ?? 0) + sides.reduce((sum,k) => sum + sidePrice(k), 0);
   const add = useAppStore((s) => s.addToCart);
   function toggle(k: number) {
     playFoley("pop");

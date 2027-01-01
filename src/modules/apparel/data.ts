@@ -1,3 +1,4 @@
+import { rate } from "../../catalog";
 export type ApparelCategory = 'hoodie' | 'pants' | 'dress';
 
 export type ApparelSize = 'S' | 'M' | 'L' | 'XL' | '2XL' | '3XL';
@@ -52,7 +53,7 @@ export const APPAREL_ITEMS: ApparelItem[] = [
     category: 'hoodie',
     name: 'هودي بغداد فحمي',
     code: '01 / 06',
-    price: 45000,
+    price: rate("hd-ink"),
     fabric: 'قطن مصفح ثقيل 470gsm · قصة أوفرسايز مريحة',
     defaultColorId: 'ink',
   },
@@ -61,7 +62,7 @@ export const APPAREL_ITEMS: ApparelItem[] = [
     category: 'hoodie',
     name: 'هودي كوبالت ملكي',
     code: '02 / 06',
-    price: 48000,
+    price: rate("hd-cobalt"),
     fabric: 'فليس ناعم من الداخل · أكتاف ساقطة وقبعة مبطنة',
     defaultColorId: 'cobalt',
   },
@@ -70,7 +71,7 @@ export const APPAREL_ITEMS: ApparelItem[] = [
     category: 'hoodie',
     name: 'هودي أوف داي زيتي',
     code: '03 / 06',
-    price: 46000,
+    price: rate("hd-forest"),
     fabric: 'صباغة ألوان هادئة ثابتة · أكمام مضلعة متينة',
     defaultColorId: 'forest',
   },
@@ -79,7 +80,7 @@ export const APPAREL_ITEMS: ApparelItem[] = [
     category: 'hoodie',
     name: 'هودي هيذر رمادي',
     code: '04 / 06',
-    price: 44000,
+    price: rate("hd-ash"),
     fabric: 'قطن مصفح خفيف التموج · مثالي يومياً',
     defaultColorId: 'ash',
   },
@@ -88,7 +89,7 @@ export const APPAREL_ITEMS: ApparelItem[] = [
     category: 'hoodie',
     name: 'هودي شوفان كريمي',
     code: '05 / 06',
-    price: 46000,
+    price: rate("hd-oat"),
     fabric: 'لون بيج دافي · خامة 470gsm فاخرة',
     defaultColorId: 'oat',
   },
@@ -97,7 +98,7 @@ export const APPAREL_ITEMS: ApparelItem[] = [
     category: 'hoodie',
     name: 'هودي عنابي فاخر',
     code: '06 / 06',
-    price: 49000,
+    price: rate("hd-wine"),
     fabric: 'لون عنابي عميق · خياطة مزدوجة متينة',
     defaultColorId: 'wine',
   },

@@ -1,3 +1,4 @@
+import { rate } from "../../catalog";
 import { formatIQD } from "../../shared/pricing";
 import { Boxes, BoxShortcut } from "../../shared/Boxes";
 import { MealSides, sideSelection } from "../../shared/MealSides";
@@ -54,7 +55,7 @@ export default function Wraps({ children }: { children: ReactNode }) {
   const sides = sideSelection(ids);
   const reduce = useReducedMotion();
   const chicken = protein === 0;
-  const total = (chicken ? 4500 : 6000) + sides.price;
+  const total = (chicken ? rate("wrap-chicken") : rate("wrap-beef")) + sides.price;
   const filled = protein !== null;
   const bread = useRef<HTMLButtonElement>(null);
   function choose(index: number, dropped = false) {

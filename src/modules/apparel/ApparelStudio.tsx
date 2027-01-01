@@ -1,3 +1,4 @@
+import { rate } from "../../catalog";
 import { useMotionPreference } from "../../shared/useMotionPreference";
 import "./style.css";
 import { useState } from "react";
@@ -17,19 +18,19 @@ const groups = [
     {
       key: "cargo",
       name: "بنطلون كارغو زيتي",
-      price: 38000,
+      price: rate("cargo"),
       desc: "جيوب جانبية واسعة",
     },
     {
       key: "sweat",
       name: "بنطلون سويت رمادي",
-      price: 32000,
+      price: rate("sweat"),
       desc: "خصر مطاطي ورباط قابل للتعديل",
     },
     {
       key: "jeans",
       name: "جينز أزرق",
-      price: 42000,
+      price: rate("jeans"),
       desc: "قصّة مستقيمة بلون النيلي",
     },
   ].map((x) => ({ ...x, src: photo(x.key, "jpg") })),
@@ -37,31 +38,31 @@ const groups = [
     {
       key: "emerald",
       name: "فستان زمردي",
-      price: 89000,
+      price: rate("emerald"),
       desc: "ساتان منسدل وثنيات عند الخصر",
     },
     {
       key: "rose",
       name: "فستان وردي",
-      price: 85000,
+      price: rate("rose"),
       desc: "تنورة بليسيه وأكمام طويلة شفافة",
     },
     {
       key: "burgundy",
       name: "فستان سهرة عنابي",
-      price: 85000,
+      price: rate("burgundy"),
       desc: "ساتان بلمعة ناعمة",
     },
     {
       key: "cream",
       name: "فستان سهرة كريمي",
-      price: 89000,
+      price: rate("cream"),
       desc: "ثنيات جانبية وقصّة انسيابية",
     },
     {
       key: "black",
       name: "فستان سهرة أسود",
-      price: 94000,
+      price: rate("black"),
       desc: "دانتيل مع تنورة طويلة",
     },
   ].map((x) => ({ ...x, src: photo(x.key, "jpg") })),

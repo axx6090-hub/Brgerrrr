@@ -1,16 +1,17 @@
+import { rate } from "../catalog";
 import { formatIQD } from "./pricing";
 import { playFoley } from "./foley";
 import "./MealSides.css";
 
 export const mealSides = [
-  { id: "pepsi", name: "بيبسي بغداد", price: 500 },
-  { id: "seven", name: "سفن أب", price: 1000 },
-  { id: "water", name: "بطل مي", price: 500 },
-  { id: "hummus", name: "حمص", price: 1000 },
-  { id: "tahini", name: "طحينة", price: 1000 },
+  { id: "pepsi", name: "بيبسي بغداد", price: rate("pepsi") },
+  { id: "seven", name: "سفن أب", price: rate("seven") },
+  { id: "water", name: "بطل مي", price: rate("water") },
+  { id: "hummus", name: "حمص", price: rate("hummus") },
+  { id: "tahini", name: "طحينة", price: rate("tahini") },
 ].map(item => ({ ...item, src: "./assets/feast/" + (item.id === "seven" ? "toppings4" : item.id) + ".webp" }));
 
-const burgerSides = mealSides.map(item => item.id === "pepsi" ? {...item, price:1000} : item);
+const burgerSides = mealSides.map(item => item.id === "pepsi" ? {...item, price:rate("burger-pepsi")} : item);
 export function sideSelection(ids: string[] = [], burger = false) {
   const items = (burger ? burgerSides : mealSides).filter(item => ids.includes(item.id));
   return {

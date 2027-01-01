@@ -1,0 +1,33 @@
+name: Publish prices
+on:
+  issues:
+    types: [opened]
+permissions: {}
+jobs:
+  prices:
+    if: github.repository == 'axx6090-hub/Brgerrrr' && github.event.sender.id == 323300384 && github.event.issue.user.id == 323300384 && github.event.issue.title == 'Catalog update'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    concurrency: public-catalog
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: catalog
+          path: price-store
+      - run: python3 tools/catalog.py price-store
+      - working-directory: price-store
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add prices.json prices.sqlite
+          git commit -m "Publish verified prices"
+          git push origin HEAD:catalog
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue close "$NUMBER" --repo axx6090-hub/Brgerrrr

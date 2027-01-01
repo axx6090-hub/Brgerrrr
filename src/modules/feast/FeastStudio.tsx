@@ -1,3 +1,4 @@
+import { rate } from "../../catalog";
 import { formatIQD } from "../../shared/pricing";
 import { mealSides } from "../../shared/MealSides";
 import { Plate, rice, halfPrice } from "./Plate";
@@ -14,13 +15,13 @@ const dishes = [
   {
     id: "lamb",
     name: "مندي لحم ضاني",
-    price: 28000,
+    price: rate("lamb"),
     desc: "ضاني مدخّن على تمن بسمتي متبّل",
   },
   {
     id: "chicken",
     name: "مندي دجاج كامل",
-    price: 18500,
+    price: rate("chicken"),
     desc: "دجاجة كاملة مشوية فوق تمن على ذوقك",
   },
   {
@@ -32,24 +33,24 @@ const dishes = [
   {
     id: "mansaf",
     name: "منسف بالجميد واللوز",
-    price: 32000,
+    price: rate("mansaf"),
     desc: "لحم طري مع لبن الجميد وخبز الشراك واللوز المحمّص",
   },
   {
     id: "mix",
     name: "مندي لحم ودجاج",
-    price: 28000,
+    price: rate("mix"),
     desc: "صينية لحم ودجاج على تمن متبّل مع الدقوس واللبن",
   },
 ];
 const sides = [
   ...mealSides,
-  { id: "daqoos", name: "دقوس حار", price: 1500 },
-  { id: "laban", name: "لبن بالخيار", price: 2000 },
-  { id: "kunafa", name: "كنافة نابلسية", price: 6500 },
-  { id: "bread", name: "خبز شراك", price: 1500 },
-  { id: "ayran", name: "شنينة بالنعناع", price: 1500 },
-  { id: "nuts", name: "لوز وزبيب", price: 2500 },
+  { id: "daqoos", name: "دقوس حار", price: rate("daqoos") },
+  { id: "laban", name: "لبن بالخيار", price: rate("laban") },
+  { id: "kunafa", name: "كنافة نابلسية", price: rate("kunafa") },
+  { id: "bread", name: "خبز شراك", price: rate("bread") },
+  { id: "ayran", name: "شنينة بالنعناع", price: rate("ayran") },
+  { id: "nuts", name: "لوز وزبيب", price: rate("nuts") },
 ];
 const img = (id: string) =>
   mealSides.find(item => item.id === id)?.src ?? photo(id, "jpg");

@@ -1,5 +1,6 @@
+import { rate } from "../../catalog";
 export const rice = ["تمن أصفر", "تمن برتقالي"];
-export const halfPrice = 11000;
+export const halfPrice = rate("half-roast");
 const tones = ["gold", "orange"];
 
 export function Rice({ index }: { index: number }) {

@@ -255,6 +255,7 @@ export function DrawerMenu() {
                 </span>
               </button>
               <div className="rounded-2xl bg-white/[0.04] px-4 py-3 text-[11px] leading-relaxed text-white/55">
+                <a className="block py-3 text-center text-sm text-white" href="./?admin=1">إدارة الأسعار</a>
                 <a className="block text-center text-sm text-white" href="https://wa.me/9647832882348?text=أهلاً%20أيمن،%20أريد%20أحچي%20عن%20مشروعي">احچي ويا أيمن عن مشروعك ←</a>
               </div>
             </div>

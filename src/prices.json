@@ -1,0 +1,642 @@
+{
+  "bun-brioche": {
+    "group": "البرجر",
+    "name": "خبز بريوش",
+    "price": 3000
+  },
+  "bun-sesame": {
+    "group": "البرجر",
+    "name": "خبز سمسم",
+    "price": 2500
+  },
+  "bun-pretzel": {
+    "group": "البرجر",
+    "name": "خبز بريتزل",
+    "price": 3500
+  },
+  "bun-potato": {
+    "group": "البرجر",
+    "name": "خبز بطاطا",
+    "price": 3000
+  },
+  "bun-lettuce": {
+    "group": "البرجر",
+    "name": "لفافة خس",
+    "price": 2000
+  },
+  "patty-iraqi": {
+    "group": "البرجر",
+    "name": "لحم عراقي مشوي",
+    "price": 3500
+  },
+  "patty-smash": {
+    "group": "البرجر",
+    "name": "سماش لحم مقرمش",
+    "price": 3000
+  },
+  "patty-crispy": {
+    "group": "البرجر",
+    "name": "كرسبي صدر دجاج",
+    "price": 3500
+  },
+  "patty-grilled": {
+    "group": "البرجر",
+    "name": "دجاج مشوي بالأعشاب",
+    "price": 3250
+  },
+  "patty-veggie": {
+    "group": "البرجر",
+    "name": "فطيرة خضار مقرمشة",
+    "price": 2750
+  },
+  "cheese-american": {
+    "group": "البرجر",
+    "name": "جبن أمريكي",
+    "price": 1000
+  },
+  "cheese-cheddar": {
+    "group": "البرجر",
+    "name": "جبن تشيدر معتق",
+    "price": 1000
+  },
+  "cheese-swiss": {
+    "group": "البرجر",
+    "name": "جبن سويسري",
+    "price": 1000
+  },
+  "sauce-classic": {
+    "group": "البرجر",
+    "name": "صلصة كلاسيك",
+    "price": 1000
+  },
+  "sauce-dynamite": {
+    "group": "البرجر",
+    "name": "صلصة ديناميت",
+    "price": 1000
+  },
+  "sauce-cheddar": {
+    "group": "البرجر",
+    "name": "صلصة تشيدر",
+    "price": 1000
+  },
+  "sauce-bbq": {
+    "group": "البرجر",
+    "name": "مايو باربكيو",
+    "price": 1000
+  },
+  "sauce-garlic": {
+    "group": "البرجر",
+    "name": "مايو ثوم",
+    "price": 1000
+  },
+  "sauce-buffalo": {
+    "group": "البرجر",
+    "name": "صلصة بوفالو",
+    "price": 1000
+  },
+  "sauce-truffle": {
+    "group": "البرجر",
+    "name": "صلصة ترافل",
+    "price": 1000
+  },
+  "sauce-honey": {
+    "group": "البرجر",
+    "name": "عسل وخردل",
+    "price": 1000
+  },
+  "sauce-ranch": {
+    "group": "البرجر",
+    "name": "صلصة رانش",
+    "price": 1000
+  },
+  "veg-lettuce": {
+    "group": "البرجر",
+    "name": "خس مقرمش",
+    "price": 0
+  },
+  "veg-tomato": {
+    "group": "البرجر",
+    "name": "طماطم طازجة",
+    "price": 0
+  },
+  "veg-jalapeno": {
+    "group": "البرجر",
+    "name": "هالابينو حار",
+    "price": 0
+  },
+  "veg-onion": {
+    "group": "البرجر",
+    "name": "بصل أحمر",
+    "price": 0
+  },
+  "veg-pickles": {
+    "group": "البرجر",
+    "name": "مخلل خيار",
+    "price": 0
+  },
+  "veg-coleslaw": {
+    "group": "البرجر",
+    "name": "كول سلو",
+    "price": 500
+  },
+  "veg-rings": {
+    "group": "البرجر",
+    "name": "حلقات بصل مقرمشة",
+    "price": 1000
+  },
+  "veg-avocado": {
+    "group": "البرجر",
+    "name": "شرائح أفوكادو",
+    "price": 1250
+  },
+  "veg-egg": {
+    "group": "البرجر",
+    "name": "بيض مقلي",
+    "price": 1000
+  },
+  "joe-fire": {
+    "group": "البرجر",
+    "name": "برجر لوسي",
+    "price": 7500
+  },
+  "joe-ranch": {
+    "group": "البرجر",
+    "name": "برجر موسي",
+    "price": 6500
+  },
+  "joe-honey": {
+    "group": "البرجر",
+    "name": "برجر هوني",
+    "price": 7000
+  },
+  "joe-nashville": {
+    "group": "البرجر",
+    "name": "برجر روكي",
+    "price": 7500
+  },
+  "joe-classic": {
+    "group": "البرجر",
+    "name": "برجر روني",
+    "price": 8000
+  },
+  "joe-truffle": {
+    "group": "البرجر",
+    "name": "برجر توني",
+    "price": 9000
+  },
+  "crust-classic": {
+    "group": "البيتزا",
+    "name": "نابولي كلاسيك",
+    "price": 7000
+  },
+  "crust-stuffed": {
+    "group": "البيتزا",
+    "name": "أطراف محشوة جبن",
+    "price": 9000
+  },
+  "crust-thin": {
+    "group": "البيتزا",
+    "name": "إيطالية رفيعة",
+    "price": 6500
+  },
+  "ps-tomato": {
+    "group": "البيتزا",
+    "name": "طماطم سان مارزانو",
+    "price": 0
+  },
+  "ps-bbq": {
+    "group": "البيتزا",
+    "name": "باربكيو مدخن",
+    "price": 1000
+  },
+  "ps-pesto": {
+    "group": "البيتزا",
+    "name": "بيستو ريحان",
+    "price": 1250
+  },
+  "ps-alfredo": {
+    "group": "البيتزا",
+    "name": "ألفريدو كريمي",
+    "price": 1000
+  },
+  "pc-mozz": {
+    "group": "البيتزا",
+    "name": "موزاريلا طازجة",
+    "price": 1000
+  },
+  "pc-four": {
+    "group": "البيتزا",
+    "name": "أربع أجبان فخمة",
+    "price": 2000
+  },
+  "pc-none": {
+    "group": "البيتزا",
+    "name": "بدون جبن",
+    "price": 0
+  },
+  "pt-pepperoni": {
+    "group": "البيتزا",
+    "name": "بيبروني مقرمش",
+    "price": 2000
+  },
+  "pt-chicken": {
+    "group": "البيتزا",
+    "name": "دجاج مشوي",
+    "price": 2000
+  },
+  "pt-mushroom": {
+    "group": "البيتزا",
+    "name": "فطر طازج",
+    "price": 1000
+  },
+  "pt-olive": {
+    "group": "البيتزا",
+    "name": "زيتون أسود",
+    "price": 750
+  },
+  "pt-pepper": {
+    "group": "البيتزا",
+    "name": "فلفل أخضر",
+    "price": 500
+  },
+  "pt-jalapeno": {
+    "group": "البيتزا",
+    "name": "هالابينو حار",
+    "price": 750
+  },
+  "pt-basil": {
+    "group": "البيتزا",
+    "name": "ريحان طازج",
+    "price": 500
+  },
+  "pt-tomato": {
+    "group": "البيتزا",
+    "name": "طماطم كرزية",
+    "price": 750
+  },
+  "v-cup": {
+    "group": "الآيسكريم",
+    "name": "كوب كراست",
+    "price": 2000
+  },
+  "v-cone": {
+    "group": "الآيسكريم",
+    "name": "بسكوتة شوكولاتة",
+    "price": 2500
+  },
+  "fl-vanilla": {
+    "group": "الآيسكريم",
+    "name": "فانيلا أصلية",
+    "price": 1500
+  },
+  "fl-choco": {
+    "group": "الآيسكريم",
+    "name": "شوكولاتة داكنة",
+    "price": 1750
+  },
+  "fl-pistachio": {
+    "group": "الآيسكريم",
+    "name": "فستق حلبي",
+    "price": 2000
+  },
+  "fl-strawberry": {
+    "group": "الآيسكريم",
+    "name": "فراولة طازجة",
+    "price": 1500
+  },
+  "fl-hazelnut": {
+    "group": "الآيسكريم",
+    "name": "بندق محمّص",
+    "price": 1750
+  },
+  "fl-mango": {
+    "group": "الآيسكريم",
+    "name": "مانجو استوائي",
+    "price": 1750
+  },
+  "sc-straw": {
+    "group": "الآيسكريم",
+    "name": "صوص فراولة",
+    "price": 750
+  },
+  "sc-caramel": {
+    "group": "الآيسكريم",
+    "name": "صوص كراميل",
+    "price": 750
+  },
+  "sc-choco": {
+    "group": "الآيسكريم",
+    "name": "صوص شوكولاتة",
+    "price": 750
+  },
+  "sc-pistachio": {
+    "group": "الآيسكريم",
+    "name": "كريمة فستق",
+    "price": 1000
+  },
+  "tp-sprinkles": {
+    "group": "الآيسكريم",
+    "name": "رشة ألوان",
+    "price": 500
+  },
+  "tp-crumble": {
+    "group": "الآيسكريم",
+    "name": "كوكيز مفتت",
+    "price": 750
+  },
+  "tp-mallow": {
+    "group": "الآيسكريم",
+    "name": "مارشميلو صغير",
+    "price": 750
+  },
+  "fn-cream": {
+    "group": "الآيسكريم",
+    "name": "كريمة مخفوقة",
+    "price": 750
+  },
+  "fn-cherry": {
+    "group": "الآيسكريم",
+    "name": "كرزة حمراء",
+    "price": 500
+  },
+  "fn-wafer": {
+    "group": "الآيسكريم",
+    "name": "ويفر رول",
+    "price": 750
+  },
+  "hd-ink": {
+    "group": "الملابس",
+    "name": "هودي بغداد فحمي",
+    "price": 45000
+  },
+  "hd-cobalt": {
+    "group": "الملابس",
+    "name": "هودي كوبالت ملكي",
+    "price": 48000
+  },
+  "hd-forest": {
+    "group": "الملابس",
+    "name": "هودي أوف داي زيتي",
+    "price": 46000
+  },
+  "hd-ash": {
+    "group": "الملابس",
+    "name": "هودي هيذر رمادي",
+    "price": 44000
+  },
+  "hd-oat": {
+    "group": "الملابس",
+    "name": "هودي شوفان كريمي",
+    "price": 46000
+  },
+  "hd-wine": {
+    "group": "الملابس",
+    "name": "هودي عنابي فاخر",
+    "price": 49000
+  },
+  "cargo": {
+    "group": "الملابس",
+    "name": "بنطلون كارغو زيتي",
+    "price": 38000
+  },
+  "sweat": {
+    "group": "الملابس",
+    "name": "بنطلون سويت رمادي",
+    "price": 32000
+  },
+  "jeans": {
+    "group": "الملابس",
+    "name": "جينز أزرق",
+    "price": 42000
+  },
+  "emerald": {
+    "group": "الملابس",
+    "name": "فستان زمردي",
+    "price": 89000
+  },
+  "rose": {
+    "group": "الملابس",
+    "name": "فستان وردي",
+    "price": 85000
+  },
+  "burgundy": {
+    "group": "الملابس",
+    "name": "فستان سهرة عنابي",
+    "price": 85000
+  },
+  "cream": {
+    "group": "الملابس",
+    "name": "فستان سهرة كريمي",
+    "price": 89000
+  },
+  "black": {
+    "group": "الملابس",
+    "name": "فستان سهرة أسود",
+    "price": 94000
+  },
+  "lamb": {
+    "group": "المندي",
+    "name": "مندي لحم ضاني",
+    "price": 28000
+  },
+  "chicken": {
+    "group": "المندي",
+    "name": "مندي دجاج كامل",
+    "price": 18500
+  },
+  "mansaf": {
+    "group": "المندي",
+    "name": "منسف بالجميد واللوز",
+    "price": 32000
+  },
+  "mix": {
+    "group": "المندي",
+    "name": "مندي لحم ودجاج",
+    "price": 28000
+  },
+  "daqoos": {
+    "group": "المندي",
+    "name": "دقوس حار",
+    "price": 1500
+  },
+  "laban": {
+    "group": "المندي",
+    "name": "لبن بالخيار",
+    "price": 2000
+  },
+  "kunafa": {
+    "group": "المندي",
+    "name": "كنافة نابلسية",
+    "price": 6500
+  },
+  "bread": {
+    "group": "المندي",
+    "name": "خبز شراك",
+    "price": 1500
+  },
+  "ayran": {
+    "group": "المندي",
+    "name": "شنينة بالنعناع",
+    "price": 1500
+  },
+  "nuts": {
+    "group": "المندي",
+    "name": "لوز وزبيب",
+    "price": 2500
+  },
+  "burger-pepsi": {
+    "group": "الإضافات",
+    "name": "بيبسي للبرجر والبوكس",
+    "price": 1000
+  },
+  "pepsi": {
+    "group": "الإضافات",
+    "name": "بيبسي بغداد",
+    "price": 500
+  },
+  "seven": {
+    "group": "الإضافات",
+    "name": "سفن أب",
+    "price": 1000
+  },
+  "water": {
+    "group": "الإضافات",
+    "name": "بطل مي",
+    "price": 500
+  },
+  "hummus": {
+    "group": "الإضافات",
+    "name": "حمص",
+    "price": 1000
+  },
+  "tahini": {
+    "group": "الإضافات",
+    "name": "طحينة",
+    "price": 1000
+  },
+  "upsell-fries": {
+    "group": "السلة",
+    "name": "بطاطا كرافت مقرمشة",
+    "price": 2500
+  },
+  "upsell-drink": {
+    "group": "السلة",
+    "name": "كولا مثلجة بالنعناع",
+    "price": 1500
+  },
+  "upsell-cookie": {
+    "group": "السلة",
+    "name": "كوكيز شوكولاتة دافي",
+    "price": 3000
+  },
+  "box-burger": {
+    "group": "البوكسات",
+    "name": "بوكس البرگر",
+    "price": 18000
+  },
+  "box-shawarma": {
+    "group": "البوكسات",
+    "name": "بوكس الشاورما",
+    "price": 12000
+  },
+  "box-pizza": {
+    "group": "البوكسات",
+    "name": "بوكس البيتزا",
+    "price": 14000
+  },
+  "box-mixed": {
+    "group": "البوكسات",
+    "name": "بوكس اللّمّة",
+    "price": 29000
+  },
+  "extra-110": {
+    "group": "الجانبيات",
+    "name": "جو بوكس",
+    "price": 20000
+  },
+  "extra-111": {
+    "group": "الجانبيات",
+    "name": "بطاطس محملة",
+    "price": 4000
+  },
+  "extra-112": {
+    "group": "الجانبيات",
+    "name": "أجنحة",
+    "price": 6500
+  },
+  "extra-113": {
+    "group": "الجانبيات",
+    "name": "تندر دجاج",
+    "price": 6500
+  },
+  "extra-114": {
+    "group": "الجانبيات",
+    "name": "ناشفيل كرسبي",
+    "price": 6500
+  },
+  "extra-115": {
+    "group": "الجانبيات",
+    "name": "سلطة سيزر",
+    "price": 5500
+  },
+  "extra-116": {
+    "group": "الجانبيات",
+    "name": "سلطة يونانية",
+    "price": 5500
+  },
+  "extra-117": {
+    "group": "الجانبيات",
+    "name": "تشيز كيك",
+    "price": 4500
+  },
+  "extra-118": {
+    "group": "الجانبيات",
+    "name": "بطاطس",
+    "price": 3500
+  },
+  "extra-119": {
+    "group": "الجانبيات",
+    "name": "صلصة إضافية",
+    "price": 1500
+  },
+  "extra-120": {
+    "group": "الجانبيات",
+    "name": "مشروب غازي",
+    "price": 1000
+  },
+  "extra-121": {
+    "group": "الجانبيات",
+    "name": "باربيكان",
+    "price": 1750
+  },
+  "wrap-chicken": {
+    "group": "الشاورما",
+    "name": "لفّة دجاج",
+    "price": 4500
+  },
+  "wrap-beef": {
+    "group": "الشاورما",
+    "name": "لفّة لحم",
+    "price": 6000
+  },
+  "shake": {
+    "group": "الحلويات",
+    "name": "الأزبري",
+    "price": 6000
+  },
+  "cookie": {
+    "group": "الحلويات",
+    "name": "كوكيز",
+    "price": 3000
+  },
+  "half-roast": {
+    "group": "المندي",
+    "name": "مندي نص دجاجة",
+    "price": 11000
+  },
+  "clay-side": {
+    "group": "المندي",
+    "name": "إضافة صينية عادية",
+    "price": 1000
+  }
+}

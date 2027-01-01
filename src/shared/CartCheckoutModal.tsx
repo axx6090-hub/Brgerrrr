@@ -1,3 +1,4 @@
+import { rate } from "../catalog";
 import { Package } from "lucide-react";
 import { Checkout } from "./Checkout";
 import { AnimatePresence, motion } from "motion/react";
@@ -17,7 +18,7 @@ const UPSELLS = [
     id: "upsell-fries",
     title: "بطاطا كرافت مقرمشة",
     summary: "بهارات بابريكا + صوص ثوم",
-    unitPrice: 2500,
+    unitPrice: rate("upsell-fries"),
     accentColor: "#E08E1B",
     badgeText: "بطاطا",
   },
@@ -25,7 +26,7 @@ const UPSELLS = [
     id: "upsell-drink",
     title: "كولا مثلجة بالنعناع",
     summary: "مشروب بارد",
-    unitPrice: 1500,
+    unitPrice: rate("upsell-drink"),
     accentColor: "#1E293B",
     badgeText: "بارد",
   },
@@ -33,7 +34,7 @@ const UPSELLS = [
     id: "upsell-cookie",
     title: "كوكيز شوكولاتة دافي",
     summary: "قطع شوكولاتة داكنة ذايبة",
-    unitPrice: 3000,
+    unitPrice: rate("upsell-cookie"),
     accentColor: "#7C3F23",
     badgeText: "حلى",
   },
