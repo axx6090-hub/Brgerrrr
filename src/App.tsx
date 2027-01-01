@@ -130,7 +130,7 @@ export function App() {
         </AnimatePresence>
       </main>
 
-      {activeStudio !== "dental" && <SiteFooter />}
+      <SiteFooter key={activeStudio} />
       <DrawerMenu />
       <CartCheckoutModal />
       <FlyToBagOverlay />

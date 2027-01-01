@@ -7,6 +7,19 @@ import { STUDIO_THEMES, type StudioId } from "./types";
 import { playFoley } from "./foley";
 
 export function SiteFooter() {
+  const project = useAppStore(s=>s.activeStudio);
+  const title = STUDIO_THEMES[project].nameAr;
+  const url = location.origin + location.pathname + "#" + project;
+  const [feedback,setFeedback]=useState("");
+  async function share(){
+    try {
+      if(navigator.share) return await navigator.share({title:"أيمن كرافت · "+title,url});
+      await navigator.clipboard.writeText(url);
+      setFeedback("تم نسخ الرابط");
+    } catch(e) {
+      if(!(e instanceof Error && e.name==="AbortError")) setFeedback(url);
+    }
+  }
   const lenis = useLenis();
   const setStudio = useAppStore((s) => s.setStudio);
   const [baghdadTime, setBaghdadTime] = useState("");
@@ -42,13 +55,15 @@ export function SiteFooter() {
           <div className="md:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-bold text-amber-300">
               <ShieldCheck className="h-3.5 w-3.5" />
-              تأكيد الطلب عبر واتساب
+              معرض مشاريع أيمن
             </div>
             <h3 className="mt-4 font-display text-2xl font-black md:text-3xl">
-              على ذوقك، من بغداد.
+              {title}
             </h3>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-white/60">
-              جرّب الخيارات وشوف التفاصيل قبل ما تضيف اختياراتك للسلة.
+              <button className="rounded-full border border-white/40 px-4 py-3 text-white" onClick={share}>شارك المشروع</button>
+              <a className="inline-block px-4 py-3 text-amber-300" href={"https://wa.me/9647832882348?text="+encodeURIComponent("هلا أيمن، عجبني مشروع "+title+" وأريد موقع مشابه "+url)}>اطلب موقع مشابه ←</a>
+              <span role="status" className="block break-all select-text">{feedback}</span>
             </p>
           </div>
 
@@ -79,6 +94,7 @@ export function SiteFooter() {
               type="button"
               onClick={() => {
                 playFoley("tap");
+                if(!lenis) window.scrollTo(0,0);
                 lenis?.scrollTo(0, {
                   immediate: matchMedia("(prefers-reduced-motion: reduce)")
                     .matches,
@@ -105,7 +121,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col items-center justify-between gap-2 border-t border-white/10 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 text-[11px] text-white/45 sm:flex-row">
           <span>© 2026 أيمن كرافت</span>
-          <span>الأسعار بالدينار العراقي</span>
+          <span>{project==='dental'?'الحجز عبر موقع العيادة':'الأسعار بالدينار العراقي'}</span>
         </div>
       </div>
     </footer>

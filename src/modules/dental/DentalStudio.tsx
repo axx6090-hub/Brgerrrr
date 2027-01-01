@@ -9,6 +9,8 @@ const services = [
 ];
 const base="./assets/clinic/";
 export default function DentalStudio(){
+ const detail=useRef<HTMLDialogElement>(null);
+ const [[image,name],select]=useState(services[0]);
  const [angle,setAngle]=useState(0);
  const start=useRef(0);
  const step=(n:number)=>setAngle((n%16+16)%16);
@@ -32,9 +34,18 @@ export default function DentalStudio(){
    </div>
   </section>
   <h2>خدمات العيادة</h2>
-  <div className="care">{services.map(([id,label])=><a key={id} href="https://asnan-ten.vercel.app/#book" aria-label={"افتح حجز العيادة واختر "+label}>
+  <div className="care">{services.map(([id,label])=><button key={id} onClick={()=>{select([id,label]);detail.current?.showModal()}} aria-haspopup="dialog">
    <img src={base+"services/"+id+".png"} alt="" loading="lazy"/>{label}<ArrowUpLeft size={16}/>
-  </a>)}</div>
+  </button>)}</div>
+  <dialog ref={detail} aria-labelledby="care-name" onClick={e=>{if(e.target===e.currentTarget) detail.current?.close()}}>
+    <article>
+      <button aria-label="إغلاق" onClick={()=>detail.current?.close()}>×</button>
+      <img src={base+"services/"+image+".png"} alt=""/>
+      <h2 id="care-name">{name}</h2>
+      <p>بصفحة الحجز، اختار «{name}» من الخدمات، وحدّد اليوم والوقت المتاح، بعدها كمّل بياناتك.</p>
+      <a href="https://asnan-ten.vercel.app/#book">انتقل لحجز العيادة ←</a>
+    </article>
+  </dialog>
   <a className="visit" href="https://asnan-ten.vercel.app/">استكشف موقع العيادة الكامل ←</a>
  </div>
 }
