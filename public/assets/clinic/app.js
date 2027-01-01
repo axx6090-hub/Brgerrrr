@@ -23,7 +23,7 @@ const tooth =
 const mirror =
   '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="10" stroke="currentColor" stroke-width="2.5"/><circle cx="15" cy="15" r="6" fill="currentColor" opacity=".28"/><path d="M22.5 22.5 27 27" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M27 27l12.5 12.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
 const brand = () =>
-  '<a href="../../" target="_top" class="brand" aria-label="فتح قائمة الأقسام">' + tooth + '<div>' + esc(state.clinic) + '<small>نسخة تجريبية</small></div></a>'
+  '<a href="../../" target="_top" class="brand" aria-label="فتح قائمة الأقسام">' + tooth + '<div>' + 'مركز صحي' + '<small>نسخة تجريبية</small></div></a>'
 const num = (n) => String(n).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776)
 const dt = (ts, time = false) =>
   new Intl.DateTimeFormat('ar-IQ', {
@@ -97,14 +97,11 @@ function initTooth3d() {
   if (!img || img.dataset.viewer) return
   img.dataset.viewer = '1'
   const top = img.parentElement.querySelector('.tooth-3d-next')
-  // تحميل كسول للإطارات: أول 4 إطارات فقط فوراً (تكفي بداية الدوران)،
-  // والباقي عند خمول المتصفح أو أول تفاعل — حتى لا تثقل 16 صورة
-  // (~800KB) تحميل الصفحة الأولى.
   const frameUrl = (i) => 'tooth-3d/frame-' + String(i).padStart(2, '0') + '.png'
   const frames = []
   for (let i = 0; i < TOOTH_FRAMES; i++) {
     const f = new Image()
-    if (i < 4) f.src = frameUrl(i)
+    if (i === 0) f.src = frameUrl(i)
     frames.push(f)
   }
   const ensureFrame = (i) => {
@@ -115,12 +112,18 @@ function initTooth3d() {
   const preloadRestFrames = () => {
     if (restPreloaded) return
     restPreloaded = true
-    for (let i = 4; i < TOOTH_FRAMES; i++) ensureFrame(i)
+    for (let i = 1; i < TOOTH_FRAMES; i++) ensureFrame(i)
   }
-  if (typeof requestIdleCallback === 'function')
-    requestIdleCallback(preloadRestFrames, { timeout: 4000 })
-  else setTimeout(preloadRestFrames, 2000)
   const art = img.closest('.molar-art')
+  if ('IntersectionObserver' in window && !reducedMotion.matches && !navigator.connection?.saveData) {
+    const observer = new IntersectionObserver(entries=>{
+      if (!art.isConnected || entries.some(entry=>entry.isIntersecting)) {
+        observer.disconnect()
+        if (art.isConnected) preloadRestFrames()
+      }
+    },{rootMargin:'150px'})
+    observer.observe(art)
+  }
   let frame = 0
   let pending = -1
   let frac = 0
@@ -132,6 +135,8 @@ function initTooth3d() {
   const show = (f) => {
     const idx = ((Math.round(f) % TOOTH_FRAMES) + TOOTH_FRAMES) % TOOTH_FRAMES
     if (idx === frame || idx === pending) return
+    const image = ensureFrame(idx)
+    if (!dragging && (!image.complete || !image.naturalWidth)) return
     if (dragging || !top) {
       // أثناء السحب: تبديل فوري بلا تلاشٍ حتى يبقى السحب مستجيباً.
       clearTimeout(fadeTimer)
@@ -234,7 +239,7 @@ async function api(url, data) {
       credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store', signal:ctrl.signal,
       ...(data ? {method:'POST',body:JSON.stringify({...data,route})} : {})
     })
-    if (!response.ok) throw Error('تعذّر الاتصال بالعيادة')
+    if (!response.ok) throw Error('تعذّر الاتصال بالمركز')
     const result = await response.json()
     if (result.error) throw Error(result.error)
     if (route==='slots' && !Array.isArray(result)) throw Error('تعذّر تحميل الأوقات')
@@ -242,7 +247,7 @@ async function api(url, data) {
     return result
   } catch(e) {
     if (data && (ctrl.signal.aborted || e instanceof TypeError || e instanceof SyntaxError))
-      throw Error('تعذّر التحقق من الحجز. تواصل مع العيادة قبل إعادة الطلب.')
+      throw Error('تعذّر التحقق من الحجز. تواصل مع المركز قبل إعادة الطلب.')
     throw e
   } finally { clearTimeout(timer) }
 }
@@ -502,7 +507,7 @@ function home(skeleton) {
   const rememberedService = services.includes(remembered.service) ? remembered.service : ''
   const rememberedPhone = remembered.phone && remembered.phone.length === 11 ? remembered.phone : '07'
   main.innerHTML =
-    '<div class="intro"><h1>احجز موعدك عند طبيب الأسنان</h1><p>املأ النموذج وسيتم تحويلك إلى واتساب لتأكيد الحجز مع العيادة.</p></div>' +
+    '<div class="intro"><h1>احجز موعدك في قسم الأسنان</h1><p>املأ النموذج وسيتم تحويلك إلى واتساب لتأكيد الحجز مع المركز.</p></div>' +
     '<div class="register"><form class="panel pad stack" id="book"><div class="book-title"><span class="dental-ic" aria-hidden="true">' +
       tooth +
       '</span><h2>حجز موعد</h2><span class="dental-ic flip" aria-hidden="true">' +
@@ -525,11 +530,11 @@ function home(skeleton) {
     '<input type="hidden" name="date" value="' + pickerDate + '">' +
     '<div class="date-picker" id="date-picker"></div></div>' +
     '<label><span class="flabel">' + icon('clock', 17) + 'الأوقات المتاحة بتوقيت بغداد</span></label><div id="slots"></div>' +
-    '<label><span class="flabel">' + icon('message-square', 17) + 'ملاحظة (اختياري)</span><textarea name="note" maxlength="200" placeholder="اكتب أي تفاصيل تريد إخبار العيادة بها">' + esc(remembered.note) + '</textarea></label>' +
-    '<p class="consent">بالضغط على «إرسال طلب الحجز» فأنت توافق على حفظ اسمك ورقم موبايلك لدى العيادة لغرض الحجز والتواصل معك لتأكيد موعد زيارة طبيب الأسنان. اقرأ سياسة الخصوصية في أسفل الصفحة.</p>' +
+    '<label><span class="flabel">' + icon('message-square', 17) + 'ملاحظة (اختياري)</span><textarea name="note" maxlength="200" placeholder="اكتب أي تفاصيل تريد إخبار المركز بها">' + esc(remembered.note) + '</textarea></label>' +
+    '<p class="consent">بالضغط على «إرسال طلب الحجز» فأنت توافق على حفظ اسمك ورقم موبايلك لدى المركز لغرض الحجز والتواصل معك لتأكيد موعد الزيارة. اقرأ سياسة الخصوصية في أسفل الصفحة.</p>' +
     submit('إرسال طلب الحجز', 'green', 'send') +
     '</form><div><section class="panel tooth-hero"><div class="molar molar-art" aria-hidden="true"><img class="tooth-3d" src="tooth-3d/frame-00.png" draggable="false" alt=""><img class="tooth-3d tooth-3d-next" src="tooth-3d/frame-00.png" draggable="false" alt="" aria-hidden="true"><img class="star-pulse star-one" src="tooth-layer-1.webp" alt=""><img class="star-pulse star-two" src="tooth-layer-2.webp" alt=""></div><h2>' +
-    esc(state.clinic) +
+    'مركز صحي' +
     '</h2><p>ابتسامتك تبدأ من هنا — احجز موعدك بضغطة واحدة.</p></section>' +
     '<section class="panel info">' +
     badge('clock') +
@@ -538,7 +543,7 @@ function home(skeleton) {
     '</p></div></section>' +
     '<section class="panel info">' +
     badge('calendar-check') +
-    '<div class="grow"><h3>تأكيد الحجز</h3><p>بعد إرسال الطلب سيتم تحويلك إلى واتساب لإرسال تفاصيل الحجز إلى العيادة وتأكيده.</p></div></section>' +
+    '<div class="grow"><h3>تأكيد الحجز</h3><p>بعد إرسال الطلب سيتم تحويلك إلى واتساب لإرسال تفاصيل الحجز إلى المركز وتأكيده.</p></div></section>' +
     '</div></div>'
   const ph = main.querySelector('[name=phone]')
   if (ph)
@@ -695,7 +700,7 @@ function showConfirmation(b) {
   header()
   const wa = clinicNumber
   main.innerHTML =
-    '<div class="intro"><h1>تم استلام حجزك</h1><p>حجزك بانتظار التأكيد من العيادة.</p></div>' +
+    '<div class="intro"><h1>تم استلام حجزك</h1><p>حجزك بانتظار التأكيد من المركز.</p></div>' +
     '<section class="panel pad stack confirm"><div class="listrow">' +
     badge('calendar-check') +
     '<div class="grow"><b>' + esc(b.name) + '</b><small>' + esc(b.service) + '</small></div>' +
@@ -707,9 +712,9 @@ function showConfirmation(b) {
     (wa
       ? '<a class="primary full" target="_blank" rel="noopener noreferrer" href="' +
         waLink(wa, bookingWaText(b)) +
-        '">' + icon('message-circle', 18) + 'إرسال الحجز واتساب للعيادة</a>' +
-        '<p class="center"><small>أرسل الحجز واتساب ليصل للعيادة فوراً.</small></p>'
-      : '<p class="center">ستتصل بك العيادة على رقمك لتأكيد الحجز.</p>') +
+        '">' + icon('message-circle', 18) + 'إرسال الحجز واتساب للمركز</a>' +
+        '<p class="center"><small>أرسل الحجز واتساب ليصل للمركز فوراً.</small></p>'
+      : '<p class="center">سيتصل بك المركز على رقمك لتأكيد الحجز.</p>') +
     '<a class="secondary full" target="_blank" rel="noopener noreferrer" href="' +
     gcalLink(b, state.settings.slot) +
     '">' + icon('calendar-plus', 18) + 'أضف إلى تقويم كوكل</a>' +
@@ -721,7 +726,7 @@ function showConfirmation(b) {
 // إعدادات افتراضية للعرض الفوري قبل وصول الإعدادات الحقيقية من الخادم
 // (نفس افتراضيات الخادم، فلا يظهر فرق عادةً عند التحديث).
 const provisionalState = () => ({
-  clinic: 'موقع تجريبي لدكتور أسنان',
+  clinic: 'مركز صحي',
   local: localNow(),
   admin: false,
   needsSetup: true,
@@ -731,7 +736,9 @@ const provisionalState = () => ({
 // جلب أولي واحد: مسار «init» يرجع الإعدادات + أول يوم مفتوح + أوقاته
 // في استدعاء واحد، بدل استدعاءين متسلسلين (كل استدعاء ~4.5 ثوانٍ بارداً).
 async function fetchInit() {
-  const init = await api('init')
+  const request = window.clinicInit
+  window.clinicInit = null
+  const init = await (request || api('init'))
   if (!init || !init.settings || !Array.isArray(init.slots) || !init.firstOpen)
     throw Error('تعذّر الاتصال بالخادم')
   return init
@@ -772,7 +779,7 @@ async function refresh() {
       const today = state.local.slice(0, 10)
       const guess = firstOpenFrom(state.settings, today)
       const [st, sl] = await Promise.all([api('state'), api('slots?date=' + guess)])
-      if (!st.settings || !st.local) throw Error('تعذّر تحميل إعدادات العيادة')
+      if (!st.settings || !st.local) throw Error('تعذّر تحميل إعدادات المركز')
       initData = { ...st, slots: sl, firstOpen: guess }
     } catch (e) {
       // الخادم مضبوط لكن تعذّر الوصول إليه: لا تترك الصفحة على هيكل
@@ -784,13 +791,25 @@ async function refresh() {
   if ($('#book')?.dataset.submitting) return
   pendingForm = snapshotForm()
   if (initData) {
+    const current = state.settings
+    const next = initData.settings
+    const sameCalendar = state.local.slice(0,10) === initData.local.slice(0,10) &&
+      ['off','open','close','slot'].every(key=>String(current[key])===String(next[key])) &&
+      JSON.stringify(current.services)===JSON.stringify(next.services)
     slotsLoadError=false
     state = initData
     cacheState(initData)
+    // Keep focus, animations and the existing form when only availability changed.
+    if (sameCalendar && pickerDate===initData.firstOpen && $('#slots')) {
+      pendingForm=null
+      cacheSlots(pickerDate,initData.slots)
+      renderSlots($('#slots'),pickerDate,initData.slots)
+      return
+    }
     pendingSlots = initData.slots
     pendingFirstOpen = initData.firstOpen
   }
-  document.title = state.clinic + ' | ' + (adminPage ? 'لوحة الإدارة' : 'حجز موعد')
+  document.title = 'مركز صحي' + ' | ' + (adminPage ? 'لوحة الإدارة' : 'حجز موعد')
   if (adminPage) return
   home()
 }
@@ -816,7 +835,7 @@ async function handle(a, id) {
   if (a === 'privacy')
     return modal(
       'سياسة الخصوصية',
-      '<p>تستخدم العيادة اسمك ورقم هاتفك للحجوزات والتواصل معك لتأكيد موعد زيارة طبيب الأسنان وتذكيرك به. تبقى بياناتك لدى العيادة فقط ولا تُشارك أو تُباع.</p><p>يستخدم الموقع ملفات تعريف الارتباط (الكوكيز) المحفوظة في متصفحك فقط لتسريع التصفح وتذكّر اختياراتك؛ ويمكنك مسحها من إعدادات المتصفح في أي وقت.</p><p>يمكنك طلب تصحيح بياناتك أو حذفها من الاستقبال.</p><p>ممنوع نقل الموقع أو نسخه أو تقليده باستخدام الذكاء الاصطناعي أو بأي وسيلة أخرى، لأي سبب كان. للتواصل مع مالك الموقع يرجى استخدام بيانات التواصل في الموقع.</p><p><small>© 2026 موقع تجريبي لدكتور أسنان — جميع الحقوق محفوظة.</small></p>',
+      '<p>يستخدم المركز اسمك ورقم هاتفك للحجوزات والتواصل معك لتأكيد موعد الزيارة وتذكيرك به. تبقى بياناتك لدى المركز فقط ولا تُشارك أو تُباع.</p><p>يستخدم الموقع ملفات تعريف الارتباط (الكوكيز) المحفوظة في متصفحك فقط لتسريع التصفح وتذكّر اختياراتك؛ ويمكنك مسحها من إعدادات المتصفح في أي وقت.</p><p>يمكنك طلب تصحيح بياناتك أو حذفها من الاستقبال.</p><p>ممنوع نقل الموقع أو نسخه أو تقليده باستخدام الذكاء الاصطناعي أو بأي وسيلة أخرى، لأي سبب كان. للتواصل مع مالك الموقع يرجى استخدام بيانات التواصل في الموقع.</p><p><small>© 2026 مركز صحي — جميع الحقوق محفوظة.</small></p>',
     )
   if (a === 'theme') {
     setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')
@@ -915,7 +934,7 @@ document.addEventListener('submit', async (e) => {
 })
 window.addEventListener('DOMContentLoaded', () => start().catch(failUI))
 
-// خدمات العيادة — نفس خدمات موقع كراون دنتال (الصور والعناوين)، بدون روابط التفاصيل.
+// خدمات المركز — نفس خدمات موقع كراون دنتال (الصور والعناوين)، بدون روابط التفاصيل.
 // الضغط على بطاقة يختار الخدمة في استمارة الحجز وينتقل إليها.
 const SERVICES = [
   { img: 'general', title: 'طب الأسنان العام', desc: 'الفحوصات الدورية والرعاية اليومية للحفاظ على صحة فمك بالكامل.', pick: 'طب الأسنان العام' },
@@ -950,7 +969,7 @@ function servicesSection() {
       '</button>',
   ).join('')
   return (
-    '<section class="services" aria-label="خدمات العيادة">' +
+    '<section class="services" aria-label="خدمات المركز">' +
     '<h2>الخدمات</h2>' +
     '<p class="services-sub">اضغط على أي خدمة لاختيارها في استمارة الحجز</p>' +
     '<div class="services-grid">' +
@@ -972,21 +991,38 @@ function renderClinicFooter() {
     const anchor = main.querySelector('.services') || register
     anchor.insertAdjacentHTML(
       'afterend',
-      '<section class="clinic-map panel" aria-label="موقع مركز د. بلال الشمري">' +
-        '<h2>موقع العيادة</h2>' +
-        '<p class="map-address">مركز د. بلال الشمري لعلاجات الأسنان التخصصية — المسيب، داخل مجمع شيراز الطبي</p>' +
-        '<iframe title="خريطة مركز د. بلال الشمري في المسيب" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" src="https://maps.google.com/maps?cid=5590200052483436936&amp;t=k&amp;z=17&amp;output=embed"></iframe>' +
+      '<section class="clinic-map panel" aria-label="موقع المركز">' +
+        '<h2>موقع المركز</h2>' +
+        '<p class="map-address">المسيب، داخل مجمع شيراز الطبي</p>' +
+        '<iframe title="خريطة المركز في المسيب" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin" data-src="https://maps.google.com/maps?cid=5590200052483436936&amp;t=k&amp;z=17&amp;output=embed"></iframe>' +
         '<div class="map-buttons">' +
         '<a class="secondary map-btn-google" href="https://maps.app.goo.gl/EGbcw1sqK3UioayY9" target="_blank" rel="noopener noreferrer"><img src="maps-logo.png" width="28" height="28" alt="Google Maps"><b>Google Maps</b></a>' +
-        '<a class="secondary map-btn-waze" href="https://waze.com/ul?ll=32.7744566%2C44.2871951&amp;navigate=yes" target="_blank" rel="noopener noreferrer"><img src="waze-logo.png" width="28" height="28" alt="Waze"><b>Waze</b></a>' +
         '</div></section>',
     )
+  }
+  const map = main.querySelector('.clinic-map iframe[data-src]')
+  if (map) {
+    const loadMap = () => {
+      map.src = map.dataset.src
+      map.removeAttribute('data-src')
+    }
+    if (!('IntersectionObserver' in window)) loadMap()
+    else if (!map.dataset.observed) {
+      map.dataset.observed='1'
+      const observer = new IntersectionObserver(entries=>{
+        if (!map.isConnected || entries.some(entry=>entry.isIntersecting)) {
+          observer.disconnect()
+          if (map.isConnected) loadMap()
+        }
+      },{rootMargin:'240px'})
+      observer.observe(map)
+    }
   }
   footer.innerHTML =
     '<button type="button" class="privacy-link" data-action="privacy">سياسة الخصوصية</button>' +
     '<p class="copy-note">ممنوع نقل الموقع أو نسخه أو تقليده باستخدام الذكاء الاصطناعي أو بأي وسيلة أخرى.</p>' +
     (wa
-      ? `<a class="floating-whatsapp" aria-label="راسل العيادة على واتساب"
+      ? `<a class="floating-whatsapp" aria-label="راسل المركز على واتساب"
       href="${waLink(wa, 'السلام عليكم')}" target="_blank" rel="noopener noreferrer"><img src="whatsapp-logo.svg" width="24" height="24" alt=""></a>`
       : '')
   renderIcons()

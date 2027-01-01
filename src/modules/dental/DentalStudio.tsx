@@ -13,5 +13,5 @@ export default function DentalStudio() {
     return () => window.removeEventListener("message", message);
   }, [open]);
   return <iframe ref={frame} title="عيادة الأسنان" data-lenis-prevent
-    className="block h-[100dvh] w-full border-0" src="./assets/clinic/index.html?v=ayman2" />;
+    className="block h-[100dvh] w-full border-0" src="./assets/clinic/index.html?v=ayman3" />;
 }
