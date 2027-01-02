@@ -13,7 +13,7 @@ export function SiteFooter() {
   const [feedback,setFeedback]=useState("");
   async function share(){
     try {
-      if(navigator.share) return await navigator.share({title:"أيمن كرافت · "+title,url});
+      if(navigator.share) return await navigator.share({title:"مندي بركر · "+title,url});
       await navigator.clipboard.writeText(url);
       setFeedback("تم نسخ الرابط");
     } catch(e) {
@@ -115,12 +115,12 @@ export function SiteFooter() {
             className="font-display text-[clamp(3.6rem,13vw,13rem)] font-black leading-[0.88] tracking-tight text-white/95"
             aria-hidden="true"
           >
-            أيمن كرافت
+            مندي بركر
           </div>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-2 border-t border-white/10 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 text-[11px] text-white/45 sm:flex-row">
-          <span>© 2026 أيمن كرافت</span>
+          <span>© 2027 مندي بركر</span>
           <span>{project==='dental'?'الحجز عبر موقع العيادة':'الأسعار بالدينار العراقي'}</span>
         </div>
       </div>

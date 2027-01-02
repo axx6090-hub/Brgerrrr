@@ -108,7 +108,7 @@ export function DrawerMenu() {
               <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
                   <div className="font-display text-2xl font-black tracking-tight">
-                    أيمن كرافت
+                    مندي بركر
                   </div>
                   <div className="text-xs text-white/60">
                     معرض المشاريع
@@ -142,7 +142,7 @@ export function DrawerMenu() {
 
               {install && <button className="mb-4 w-full rounded-full bg-amber-300 p-3 font-bold text-black"
                 onClick={() => { void install.prompt(); setInstall(undefined); }}>
-                ثبّت أيمن كرافت
+                ثبّت مندي بركر
               </button>}
               <nav className="space-y-2.5">
                 {results.map(

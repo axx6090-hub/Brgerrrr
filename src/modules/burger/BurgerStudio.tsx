@@ -46,7 +46,7 @@ function BurgerHome() {
   const [slide, show] = useState(0);
   const reduced = useMotionPreference();
   const [group, setGroup] = useState(groups[0]);
-  const collection = group === "أيمن كرافت" ? FIXED_BURGERS : JOE;
+  const collection = group === "مندي بركر" ? FIXED_BURGERS : JOE;
   const featured = collection[slide - 1];
   const changeSlide = (step: number) => {
     show(
@@ -322,7 +322,7 @@ function BurgerHome() {
                 className="text-xs font-extrabold"
                 style={{ color: "var(--accent)" }}
               >
-                {group === "أيمن كرافت" ? "منيو أيمن كرافت" : "منيو جو برجر"}
+                {group === "مندي بركر" ? "منيو مندي بركر" : "منيو جو برجر"}
               </div>
               <h2 className="mt-1 font-display text-3xl font-black md:text-4xl">
                 اختيارات الشيف
@@ -345,7 +345,7 @@ function BurgerHome() {
           {group === "البوكسات" && <Boxes kind="burger" />}
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <JoeExtras group={group} />
-            {(group === groups[0] || group === "أيمن كرافت") && collection.map((burger) => {
+            {(group === groups[0] || group === "مندي بركر") && collection.map((burger) => {
               return (
                 <article
                   key={burger.id}
