@@ -194,7 +194,7 @@ function BurgerHome() {
       <section className="hero-shell">
         <div className="hero-type">
           <div dir="ltr" className="hero-word">
-            AYMAN CRAFT
+            MANDI BURGER
           </div>
           <h1 className="hero-word">
             برگرك، <br />

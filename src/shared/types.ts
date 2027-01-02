@@ -50,7 +50,7 @@ export interface StudioTheme {
 export const STUDIO_THEMES: Record<StudioId, StudioTheme> = {
   burger: {
     id: 'burger',
-    nameAr: 'برجر كرافت',
+    nameAr: 'مندي بركر',
     shortAr: 'البرجر',
     subtitleAr: 'اختار من القائمة أو سوّي برجرك بنفسك',
     surfaceBg: '#EFE9DE',

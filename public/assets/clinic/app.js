@@ -531,7 +531,7 @@ function home(skeleton) {
     '<div class="date-picker" id="date-picker"></div></div>' +
     '<label><span class="flabel">' + icon('clock', 17) + 'الأوقات المتاحة بتوقيت بغداد</span></label><div id="slots"></div>' +
     '<label><span class="flabel">' + icon('message-square', 17) + 'ملاحظة (اختياري)</span><textarea name="note" maxlength="200" placeholder="اكتب أي تفاصيل تريد إخبار المركز بها">' + esc(remembered.note) + '</textarea></label>' +
-    '<p class="consent">بالضغط على «إرسال طلب الحجز» فأنت توافق على حفظ اسمك ورقم موبايلك لدى المركز لغرض الحجز والتواصل معك لتأكيد موعد الزيارة. اقرأ سياسة الخصوصية في أسفل الصفحة.</p>' +
+    '<p class="consent">بالضغط على «إرسال طلب الحجز» فأنت توافق على إرسال اسمك ورقم موبايلك والخدمة والتاريخ والوقت والملاحظة الاختيارية إلى خدمة المواعيد عبر Google Apps Script والمركز لغرض الحجز والتواصل معك. بعد قبول الحجز يفتح واتساب برسالة جاهزة؛ أنت تختار إرسالها. <a href="../../privacy.html" target="_blank" rel="noopener noreferrer">اقرأ سياسة الخصوصية والجهات ومدة الاحتفاظ</a>.</p>' +
     submit('إرسال طلب الحجز', 'green', 'send') +
     '</form><div><section class="panel tooth-hero"><div class="molar molar-art" aria-hidden="true"><img class="tooth-3d" src="tooth-3d/frame-00.png" draggable="false" alt=""><img class="tooth-3d tooth-3d-next" src="tooth-3d/frame-00.png" draggable="false" alt="" aria-hidden="true"><img class="star-pulse star-one" src="tooth-layer-1.webp" alt=""><img class="star-pulse star-two" src="tooth-layer-2.webp" alt=""></div><h2>' +
     'مركز صحي' +
@@ -835,7 +835,7 @@ async function handle(a, id) {
   if (a === 'privacy')
     return modal(
       'سياسة الخصوصية',
-      '<p>يستخدم المركز اسمك ورقم هاتفك للحجوزات والتواصل معك لتأكيد موعد الزيارة وتذكيرك به. تبقى بياناتك لدى المركز فقط ولا تُشارك أو تُباع.</p><p>يستخدم الموقع ملفات تعريف الارتباط (الكوكيز) المحفوظة في متصفحك فقط لتسريع التصفح وتذكّر اختياراتك؛ ويمكنك مسحها من إعدادات المتصفح في أي وقت.</p><p>يمكنك طلب تصحيح بياناتك أو حذفها من الاستقبال.</p><p>ممنوع نقل الموقع أو نسخه أو تقليده باستخدام الذكاء الاصطناعي أو بأي وسيلة أخرى، لأي سبب كان. للتواصل مع مالك الموقع يرجى استخدام بيانات التواصل في الموقع.</p><p><small>© 2026 مركز صحي — جميع الحقوق محفوظة.</small></p>',
+      '<p>نموذج الحجز يرسل اسمك ورقم هاتفك والخدمة والتاريخ والوقت والملاحظة الاختيارية إلى خدمة المواعيد عبر Google Apps Script والمركز. إذا قُبل الحجز، يفتح واتساب برسالة جاهزة ولا تُرسل إلا إذا ضغطت زر الإرسال فيه.</p><p>مدة الاحتفاظ لدى مشغل الخدمة والمركز غير مؤكدة لدينا. لطلب الوصول إلى بياناتك أو تصحيحها أو حذفها، تواصل مع المركز أو راجع <a href="../../privacy.html" target="_blank" rel="noopener noreferrer">سياسة الخصوصية الكاملة</a>. تجنّب كتابة تفاصيل صحية غير ضرورية في الملاحظة.</p><p>يستخدم الموقع ملفات تعريف الارتباط (الكوكيز) المحفوظة في متصفحك فقط لتسريع التصفح وتذكّر اختياراتك؛ ويمكنك مسحها من إعدادات المتصفح في أي وقت.</p><p>سياسة Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>. سياسة WhatsApp: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">whatsapp.com/legal/privacy-policy</a>.</p><p><small>© 2026 مركز صحي — جميع الحقوق محفوظة.</small></p>',
     )
   if (a === 'theme') {
     setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')
